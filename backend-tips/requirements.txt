@@ -1,0 +1,29 @@
+# Audio Processing
+librosa>=0.10.0
+webrtcvad>=2.0.10
+faster-whisper>=0.10.0
+soundfile>=0.12.0
+
+# Video Processing
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+
+# LLM / NLP
+transformers>=4.35.0
+torch>=2.0.0
+accelerate>=0.25.0
+bitsandbytes>=0.41.0  # For 4-bit quantization
+openai>=1.101.0  # Groq API client for stages 4+5
+
+# Data Handling
+numpy>=1.24.0
+scipy>=1.11.0
+pydantic>=2.5.0
+
+# CLI
+typer>=0.9.0
+
+# API
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-dotenv>=1.0.0

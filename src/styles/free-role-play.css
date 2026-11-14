@@ -1,0 +1,1115 @@
+.free-role-play-content {
+  max-width: 1280px;
+}
+
+.free-role-play-header,
+.role-play-section-heading,
+.role-play-step-heading,
+.role-play-live-heading,
+.role-play-report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.free-role-play-header {
+  margin-bottom: 22px;
+}
+
+.free-role-play-header h1 {
+  margin: 5px 0 6px;
+  color: #123447;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -0.04em;
+}
+
+.free-role-play-header p,
+.role-play-step-heading p {
+  color: #617986;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.free-role-play-header .eyebrow,
+.role-play-step-heading .eyebrow,
+.role-play-report-header .eyebrow,
+.role-play-section-heading .eyebrow {
+  color: #0a9b89;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.role-play-tabs {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 20px;
+  padding: 5px;
+  width: fit-content;
+  border: 1px solid #dce9ec;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.role-play-tabs button,
+.role-play-secondary-btn,
+.role-play-primary-btn,
+.role-play-end-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.role-play-tabs button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: #607984;
+  background: transparent;
+}
+
+.role-play-tabs button.active {
+  color: #087f79;
+  background: #e9f8f5;
+  box-shadow: inset 0 0 0 1px #cdece5;
+}
+
+.role-play-tabs button span {
+  display: grid;
+  min-width: 21px;
+  height: 21px;
+  place-items: center;
+  border-radius: 11px;
+  color: #087f79;
+  background: #d6f1ea;
+  font-size: 10px;
+}
+
+.role-play-primary-btn,
+.role-play-end-btn {
+  min-height: 42px;
+  padding: 0 16px;
+  color: #fff;
+  background: linear-gradient(100deg, #0ebd92, #0caec7);
+  box-shadow: 0 6px 16px rgba(9, 175, 167, 0.17);
+}
+
+.role-play-primary-btn:hover,
+.role-play-end-btn:hover,
+.role-play-secondary-btn:hover {
+  transform: translateY(-1px);
+}
+
+.role-play-primary-btn:disabled,
+.role-play-secondary-btn:disabled,
+.role-play-end-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.role-play-secondary-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d9e6e9;
+  color: #375764;
+  background: #fff;
+}
+
+.role-play-error {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #f1caca;
+  border-radius: 10px;
+  color: #923b3b;
+  background: #fff3f2;
+  font-size: 13px;
+}
+
+.role-play-setup-card,
+.role-play-guidance-card,
+.role-play-report-card,
+.role-play-live,
+.role-play-library-section {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgba(204, 224, 228, 0.82);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 42px rgba(22, 77, 91, 0.06);
+}
+
+.role-play-step-heading {
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.role-play-step-icon,
+.role-play-card-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 13px;
+  color: #078b80;
+  background: #e6f8f3;
+}
+
+.role-play-step-heading h2,
+.role-play-section-heading h2,
+.role-play-live-heading h2,
+.role-play-report-header h2 {
+  margin: 4px 0 7px;
+  color: #153848;
+  font-size: clamp(20px, 2.2vw, 25px);
+  letter-spacing: -0.025em;
+}
+
+.role-play-step-heading p {
+  max-width: 760px;
+}
+
+.role-play-chat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 140px;
+  max-height: 430px;
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid #e5eef0;
+  border-radius: 14px;
+  background: #f8fbfc;
+}
+
+.role-play-chat-bubble {
+  max-width: min(78%, 700px);
+  padding: 12px 15px;
+  border-radius: 13px;
+}
+
+.role-play-chat-bubble.assistant {
+  align-self: flex-start;
+  border: 1px solid #e4edef;
+  background: #fff;
+}
+
+.role-play-chat-bubble.user {
+  align-self: flex-end;
+  color: #154b4d;
+  background: #e8f7f3;
+}
+
+.role-play-chat-bubble > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #67818c;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.role-play-chat-bubble p,
+.role-play-example-prompts,
+.role-play-chat-bubble p {
+  color: #294a59;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.role-play-example-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.role-play-example-prompts > span {
+  flex-basis: 100%;
+  color: #71858e;
+  font-size: 12px;
+}
+
+.role-play-example-prompts button {
+  padding: 9px 11px;
+  border: 1px solid #dce9eb;
+  border-radius: 10px;
+  color: #46626e;
+  background: #fff;
+  font-size: 12px;
+  text-align: left;
+}
+
+.role-play-example-prompts button:hover {
+  border-color: #9bd9cd;
+  background: #f0fbf8;
+}
+
+.role-play-composer,
+.role-play-live-composer {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #dce8eb;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.role-play-composer textarea,
+.role-play-live-composer textarea,
+.role-play-field input,
+.role-play-field textarea,
+.role-play-field select {
+  width: 100%;
+  border: 1px solid #dce8eb;
+  border-radius: 10px;
+  outline: none;
+  color: #234653;
+  background: #fff;
+  font-size: 13px;
+}
+
+.role-play-composer textarea,
+.role-play-live-composer textarea {
+  resize: vertical;
+  border: 0;
+  padding: 5px;
+}
+
+.role-play-composer textarea:focus,
+.role-play-live-composer textarea:focus,
+.role-play-field input:focus,
+.role-play-field textarea:focus,
+.role-play-field select:focus {
+  border-color: #59c9b0;
+  box-shadow: 0 0 0 3px rgba(56, 189, 160, 0.1);
+}
+
+.role-play-composer > div,
+.role-play-live-composer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #edf2f3;
+}
+
+.role-play-composer > div > span {
+  color: #7a9099;
+  font-size: 11px;
+}
+
+.role-play-privacy-note,
+.role-play-session-privacy {
+  margin-top: 12px;
+  color: #7a9099;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.role-play-scenario-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.role-play-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #506c78;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.role-play-field-wide {
+  grid-column: 1 / -1;
+}
+
+.role-play-field input,
+.role-play-field textarea,
+.role-play-field select {
+  min-height: 41px;
+  padding: 10px 12px;
+  font-weight: 450;
+}
+
+.role-play-field textarea {
+  resize: vertical;
+}
+
+.role-play-save-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 17px 0 20px;
+  color: #45626d;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.role-play-save-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #08a98b;
+}
+
+.role-play-save-toggle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.role-play-format-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e3ecee;
+  border-radius: 13px;
+  background: #f8fbfc;
+}
+
+.role-play-format-picker > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.role-play-format-picker > div strong {
+  color: #274b59;
+  font-size: 13px;
+}
+
+.role-play-format-picker > div span,
+.role-play-format-picker button small {
+  color: #71858e;
+  font-size: 10px;
+}
+
+.role-play-format-picker button {
+  display: grid;
+  grid-template-columns: 20px auto;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 146px;
+  padding: 10px;
+  border: 1px solid #dce7e9;
+  border-radius: 10px;
+  color: #42616c;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.role-play-format-picker button small {
+  grid-column: 2;
+  font-weight: 450;
+}
+
+.role-play-format-picker button.selected {
+  border-color: #56c5ac;
+  color: #087e76;
+  background: #effaf7;
+  box-shadow: 0 0 0 2px rgba(26, 181, 150, 0.08);
+}
+
+.role-play-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.role-play-guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.role-play-guidance-grid article {
+  padding: 15px;
+  border: 1px solid #e3ecee;
+  border-radius: 12px;
+  background: #f9fcfc;
+}
+
+.role-play-guidance-grid h3,
+.role-play-evidence-section h3,
+.role-play-report-columns h3 {
+  margin-bottom: 7px;
+  color: #244958;
+  font-size: 13px;
+}
+
+.role-play-guidance-grid p,
+.role-play-report-reason p,
+.role-play-evidence-section li,
+.role-play-report-columns li {
+  color: #5a7480;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.role-play-live {
+  padding: 0;
+  overflow: hidden;
+}
+
+.role-play-live-heading {
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5edef;
+}
+
+.role-play-live-heading h2 {
+  font-size: 19px;
+}
+
+.role-play-live-heading p {
+  color: #71858e;
+  font-size: 12px;
+}
+
+.role-play-end-btn {
+  flex: 0 0 auto;
+  background: #b74949;
+}
+
+.role-play-live-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 1fr);
+  min-height: 560px;
+}
+
+.role-play-live.audio .role-play-live-grid {
+  grid-template-columns: minmax(0, 0.8fr) minmax(380px, 1.2fr);
+}
+
+.role-play-camera-panel,
+.role-play-audio-panel {
+  position: relative;
+  display: flex;
+  min-height: 430px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  color: #e4f3f5;
+  background: #183843;
+}
+
+.role-play-camera-panel video {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.role-play-analysis-canvas {
+  display: none;
+}
+
+.role-play-camera-panel > .role-play-camera-placeholder {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  color: #b6ced5;
+}
+
+.role-play-media-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 6px;
+}
+
+.role-play-media-controls button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  color: #f0f8f8;
+  background: rgba(8, 28, 36, 0.75);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.role-play-audio-mute {
+  position: static;
+  margin-top: 8px;
+}
+
+.role-play-media-status {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 20px;
+  color: #ecf7f8;
+  background: rgba(8, 28, 36, 0.7);
+  font-size: 10px;
+}
+
+.role-play-media-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #29d5a0;
+}
+
+.role-play-audio-panel {
+  gap: 12px;
+  padding: 30px;
+  text-align: center;
+}
+
+.role-play-audio-panel h3 {
+  font-size: 19px;
+}
+
+.role-play-audio-panel > p {
+  max-width: 270px;
+  color: #aac2c9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.role-play-audio-panel .role-play-media-status {
+  position: static;
+  margin-top: 10px;
+}
+
+.role-play-audio-pulse {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 1px solid rgba(88, 220, 188, 0.35);
+  border-radius: 50%;
+  color: #65dfbc;
+  background: rgba(56, 205, 174, 0.12);
+  box-shadow: 0 0 0 12px rgba(56, 205, 174, 0.05);
+}
+
+.role-play-conversation-panel {
+  display: flex;
+  min-height: 430px;
+  flex-direction: column;
+  padding: 17px;
+  background: #fff;
+}
+
+.role-play-conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 11px;
+  overflow: auto;
+  max-height: 480px;
+  padding: 2px 3px 12px;
+}
+
+.role-play-turn {
+  max-width: 90%;
+  padding: 10px 12px;
+  border-radius: 11px;
+}
+
+.role-play-turn.assistant {
+  align-self: flex-start;
+  border: 1px solid #e5edef;
+  background: #f8fbfc;
+}
+
+.role-play-turn.user {
+  align-self: flex-end;
+  background: #e9f8f4;
+}
+
+.role-play-turn > span {
+  color: #71858e;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.role-play-turn p {
+  margin-top: 4px;
+  color: #345561;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.role-play-live-composer {
+  margin-top: auto;
+}
+
+.role-play-live-composer > div {
+  justify-content: flex-end;
+}
+
+.role-play-mic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  margin-right: auto;
+  padding: 0 11px;
+  border: 1px solid #dce8eb;
+  border-radius: 9px;
+  color: #41616c;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.role-play-mic-btn:hover {
+  color: #087e76;
+  border-color: #9ad9cc;
+}
+
+.role-play-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  color: #69828d;
+  font-size: 11px;
+}
+
+.role-play-report-header {
+  align-items: center;
+}
+
+.role-play-report-header p {
+  color: #6b818b;
+  font-size: 12px;
+}
+
+.role-play-outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 170px;
+  padding: 12px 15px;
+  border: 1px solid #ebdfc7;
+  border-radius: 12px;
+  color: #806a3e;
+  background: #fff9e9;
+}
+
+.role-play-outcome.achieved {
+  color: #167963;
+  border-color: #c7ebdc;
+  background: #effaf5;
+}
+
+.role-play-outcome span {
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.role-play-outcome strong {
+  font-size: 14px;
+}
+
+.role-play-report-overview {
+  margin: 22px 0 13px;
+  color: #365763;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.role-play-report-reason {
+  padding: 14px;
+  border-left: 3px solid #3ac2a3;
+  border-radius: 0 10px 10px 0;
+  background: #f2faf8;
+}
+
+.role-play-report-reason strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #24545a;
+  font-size: 12px;
+}
+
+.role-play-report-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 17px 0;
+}
+
+.role-play-report-columns > section,
+.role-play-evidence-section {
+  padding: 15px;
+  border: 1px solid #e5edef;
+  border-radius: 12px;
+  background: #fcfefe;
+}
+
+.role-play-report-columns ul,
+.role-play-evidence-section ul {
+  display: grid;
+  gap: 6px;
+  padding-left: 17px;
+}
+
+.role-play-evidence-section {
+  margin-top: 12px;
+}
+
+.role-play-evidence-section blockquote,
+.role-play-alternative {
+  margin-top: 9px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f7fafb;
+}
+
+.role-play-evidence-section blockquote p,
+.role-play-alternative p {
+  color: #365763;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.role-play-evidence-section blockquote cite {
+  display: block;
+  margin-top: 5px;
+  color: #728891;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.role-play-visual-observation {
+  margin: 7px 0;
+  color: #45636e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.role-play-visual-caveat {
+  margin-top: 10px;
+  color: #7a8e96;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.role-play-alternative p + p {
+  margin-top: 7px;
+}
+
+.role-play-report-limitation {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  color: #637982;
+  background: #f3f7f8;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.role-play-report-actions {
+  justify-content: flex-start;
+}
+
+.role-play-transcript-details {
+  margin-top: 16px;
+  border-top: 1px solid #e5edef;
+  color: #4b6773;
+  font-size: 12px;
+}
+
+.role-play-transcript-details summary {
+  padding: 14px 0;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.role-play-transcript-details p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+
+.role-play-library {
+  display: grid;
+  gap: 18px;
+}
+
+.role-play-section-heading {
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.role-play-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.role-play-scenario-card {
+  padding: 17px;
+  border: 1px solid #e1ebed;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.role-play-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.role-play-card-icon {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+}
+
+.role-play-updated {
+  color: #7d929a;
+  font-size: 10px;
+}
+
+.role-play-scenario-card h3 {
+  margin: 12px 0 5px;
+  color: #254957;
+  font-size: 15px;
+}
+
+.role-play-scenario-card > p {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #6b818a;
+  font-size: 12px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.role-play-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.role-play-card-meta span {
+  padding: 4px 7px;
+  border-radius: 12px;
+  color: #55727c;
+  background: #f0f6f7;
+  font-size: 10px;
+}
+
+.role-play-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.role-play-card-actions button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 1px solid #e0eaec;
+  border-radius: 8px;
+  color: #52707b;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.role-play-card-actions button:first-child {
+  color: #087f79;
+  border-color: #cdebe3;
+  background: #effaf7;
+}
+
+.role-play-card-actions button:last-child:hover {
+  color: #a94444;
+  background: #fff4f3;
+}
+
+.role-play-prior-sessions {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #edf2f3;
+}
+
+.role-play-prior-sessions > strong {
+  color: #45636e;
+  font-size: 11px;
+}
+
+.role-play-prior-sessions button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  color: #66808a;
+  background: none;
+  font-size: 10px;
+  text-align: left;
+}
+
+.role-play-prior-sessions button span:last-child {
+  color: #078a7e;
+  font-weight: 700;
+}
+
+.role-play-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 30px 18px;
+  border: 1px dashed #d7e5e8;
+  border-radius: 13px;
+  color: #77909a;
+  text-align: center;
+}
+
+.role-play-empty h3 {
+  color: #345561;
+  font-size: 15px;
+}
+
+.role-play-empty p,
+.role-play-no-sessions {
+  color: #71868e;
+  font-size: 12px;
+}
+
+.role-play-session-list {
+  display: grid;
+}
+
+.role-play-session-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf2f3;
+}
+
+.role-play-session-row > div {
+  display: grid;
+  gap: 4px;
+}
+
+.role-play-session-row strong {
+  color: #31515e;
+  font-size: 13px;
+}
+
+.role-play-session-row span {
+  color: #788c94;
+  font-size: 11px;
+}
+
+.role-play-spin {
+  animation: role-play-spin 1s linear infinite;
+}
+
+@keyframes role-play-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .role-play-live-grid,
+  .role-play-live.audio .role-play-live-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .role-play-camera-panel,
+  .role-play-camera-panel video {
+    min-height: 320px;
+    max-height: 420px;
+  }
+
+  .role-play-audio-panel {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 650px) {
+  .free-role-play-header,
+  .role-play-live-heading,
+  .role-play-report-header,
+  .role-play-session-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .role-play-tabs {
+    width: 100%;
+  }
+
+  .role-play-tabs button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .role-play-scenario-form,
+  .role-play-guidance-grid,
+  .role-play-report-columns,
+  .role-play-scenario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .role-play-format-picker {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .role-play-format-picker button {
+    width: 100%;
+  }
+
+  .role-play-outcome {
+    min-width: 0;
+  }
+
+  .role-play-actions > button {
+    flex: 1 1 auto;
+  }
+
+  .role-play-session-row .role-play-secondary-btn {
+    width: fit-content;
+  }
+}

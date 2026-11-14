@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vision-agents-plugins-voicetut"
+version = "0.0.0"
+description = "VoiceTut-TTS (Egyptian Arabic) integration for Vision Agents"
+requires-python = ">=3.10"
+dependencies = [
+    "vision-agents",
+    "voicetut-tts",
+    "numpy>=1.26.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["vision_agents"]

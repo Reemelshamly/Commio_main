@@ -1,0 +1,78 @@
+[project]
+name = "aceview-backend"
+version = "0.0.0"
+requires-python = ">=3.12,<3.14"
+
+dependencies = [
+  "python-dotenv>=1.0",
+  "vision-agents-plugins-elevenlabs",
+  "vision-agents-plugins-anthropic",
+  "vision-agents-plugins-getstream",
+  "vision-agents-plugins-openai",
+  "vision-agents-plugins-smart-turn",
+  "vision-agents-plugins-gemini",
+  "vision-agents-plugins-vogent",
+  "vision-agents-plugins-ultralytics",
+  "vision-agents-plugins-voicetut",
+  "vision-agents",
+  "openai>=1.101.0",
+  "google-genai>=1.33.0",
+  "pytest>=8.0",
+  "pyjwt>=2.11.0",
+  "fastapi>=0.133.0",
+  "uvicorn>=0.41.0",
+  "pydantic>=2.12.5",
+  # Speech recognition layer (Arabic-English code-switched interview ASR).
+  "torch>=2.6.0",
+  "omnivoice @ git+https://github.com/k2-fsa/OmniVoice.git",
+  "accelerate>=0.34.0",
+  "soundfile>=0.12.1",
+  "numpy>=1.26.0",
+  "python-multipart>=0.0.18",
+  "pypdf>=5.0.0",
+  # Content pipeline (backend_TIPS) requirements. The TIPS runner executes in
+  # this environment, so these must be declared here: `uv run` re-syncs the
+  # venv to this lockfile, and an ad-hoc `uv pip install` of a locked package
+  # is silently reverted on the next start.
+  "mediapipe>=0.10.0",
+  "faster-whisper>=0.10.0",
+  "librosa>=0.10.0",
+  "opencv-python>=4.8.0",
+  "scipy>=1.11.0",
+  # backend_TIPS/requirements.txt asks for webrtcvad>=2.10.0, which does not
+  # exist on PyPI (newest is 2.0.10, and 2.0.10 has no Python 3.13 wheel).
+  # webrtcvad-wheels provides the same `webrtcvad` module as a prebuilt wheel.
+  "webrtcvad-wheels>=2.0.14",
+  "bitsandbytes>=0.41.0",
+  "typer>=0.9.0",
+  # TIPS calls librosa, which resolves to 0.10.1 here (vision-agents-plugins-
+  # vogent pins that exact version). That release imports pkg_resources, which
+  # setuptools 81+ no longer ships, so setuptools is held below 81.
+  "setuptools<81",
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+torchaudio = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+torchvision = [
+  { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+"vision-agents-plugins-elevenlabs" = {path = "../vision-agents/plugins/elevenlabs", editable=true}
+"vision-agents-plugins-anthropic" = {path = "../vision-agents/plugins/anthropic", editable=true}
+"vision-agents-plugins-getstream" = {path = "../vision-agents/plugins/getstream", editable=true}
+"vision-agents-plugins-openai" = {path = "../vision-agents/plugins/openai", editable=true}
+"vision-agents-plugins-smart-turn" = {path = "../vision-agents/plugins/smart_turn", editable=true}
+"vision-agents-plugins-gemini" = {path = "../vision-agents/plugins/gemini", editable=true}
+"vision-agents-plugins-vogent" = {path = "../vision-agents/plugins/vogent", editable=true}
+"vision-agents-plugins-ultralytics" = {path = "../vision-agents/plugins/ultralytics", editable=true}
+"vision-agents-plugins-voicetut" = {path = "../vision-agents/plugins/voicetut", editable=true}
+"vision-agents" = {path = "../vision-agents/agents-core", editable=true}
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

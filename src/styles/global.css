@@ -1,0 +1,51 @@
+@import "./brand-logo.css";
+@import "./sidebar.css";
+@import "./theme.css";
+@import "./dashboard.css";
+@import "./auth.css";
+@import "./workspace-pages.css";
+@import "./org.css";
+
+/* App Reset & Font Baseline */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    background: #f4f9fc;
+    color: #102d3d;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}

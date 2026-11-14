@@ -1,0 +1,991 @@
+.workspace-content {
+    max-width: 1420px;
+}
+
+.workspace-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #079c8c;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.workspace-content > .header {
+    margin-bottom: 28px;
+}
+
+.workspace-content > .header h1 {
+    margin-bottom: 7px;
+}
+
+.workspace-content > .header p {
+    color: #718894;
+}
+
+.workspace-section {
+    margin: 28px 0;
+}
+
+.workspace-section-heading,
+.workspace-progress-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+.workspace-section-heading h2,
+.workspace-overview h2,
+.workspace-coach-hero h2 {
+    color: #173445;
+    font-size: 19px;
+    font-weight: 720;
+}
+
+.workspace-section-heading p,
+.workspace-overview p,
+.workspace-coach-hero p {
+    margin-top: 5px;
+    color: #718894;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.workspace-text-link,
+.workspace-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    color: #078f89;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.workspace-text-link:hover,
+.workspace-text-button:hover {
+    color: #06736f;
+}
+
+.workspace-overview,
+.workspace-card,
+.workspace-settings-card,
+.workspace-hero,
+.workspace-coach-hero {
+    border: 1px solid rgba(188, 219, 222, .75);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .84);
+    box-shadow: 0 12px 32px rgba(23, 65, 80, .045);
+    backdrop-filter: blur(12px);
+}
+
+.workspace-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 23px 26px;
+}
+
+.workspace-overview-copy {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.workspace-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 14px;
+    color: #0b9d91;
+    background: linear-gradient(135deg, #e8faf3, #e7f8fc);
+}
+
+.workspace-overview-progress {
+    width: min(360px, 42%);
+}
+
+.workspace-progress-heading,
+.workspace-metric-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: #617985;
+    font-size: 12px;
+}
+
+.workspace-progress-heading strong,
+.workspace-metric-heading span {
+    color: #078f89;
+    font-size: 13px;
+}
+
+.workspace-progress-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #e9f0f2;
+}
+
+.workspace-progress-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #10c796, #10b8e4);
+}
+
+.workspace-caption,
+.workspace-target {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    color: #8498a1;
+    font-size: 11px;
+}
+
+.workspace-metric-grid,
+.workspace-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.workspace-card {
+    padding: 20px;
+}
+
+.workspace-metric h3,
+.workspace-module h3,
+.workspace-exercise-card h3,
+.workspace-skill-row h3,
+.workspace-coaching-card h3,
+.workspace-coach-focus h3 {
+    color: #173445;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.workspace-target {
+    display: block;
+    margin: 0 0 17px;
+}
+
+.workspace-metric-value {
+    margin-bottom: 13px;
+    color: #173445;
+    font-size: 29px;
+    font-weight: 760;
+}
+
+.workspace-metric-value small {
+    margin-left: 5px;
+    color: #8498a1;
+    font-size: 11px;
+    font-weight: 550;
+}
+
+.workspace-module-list,
+.workspace-skill-list {
+    display: grid;
+    gap: 11px;
+}
+
+.workspace-module {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 19px;
+}
+
+.workspace-module-number {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.priority-high.workspace-module-number { color: #b56b42; background: #fff2e8; }
+.priority-medium.workspace-module-number { color: #ae8728; background: #fff8dd; }
+.priority-low.workspace-module-number { color: #138b73; background: #e9f8f0; }
+
+.workspace-module-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.workspace-module-copy p,
+.workspace-exercise-card p,
+.workspace-coaching-card p,
+.workspace-coach-focus p,
+.workspace-skill-row p {
+    margin-top: 5px;
+    color: #718894;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.workspace-module-copy .workspace-caption {
+    margin-top: 8px;
+}
+
+.workspace-priority {
+    padding: 6px 10px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.workspace-priority.priority-high { color: #ae6338; background: #fff0e4; }
+.workspace-priority.priority-medium { color: #9d7b20; background: #fff7da; }
+.workspace-priority.priority-low { color: #168268; background: #e9f8f0; }
+
+.workspace-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    white-space: nowrap;
+}
+
+.workspace-button:hover {
+    transform: translateY(-1px);
+}
+
+.workspace-button-primary {
+    color: #fff;
+    background: linear-gradient(100deg, #10bc91, #0baed0);
+    box-shadow: 0 7px 18px rgba(13, 181, 164, .16);
+}
+
+.workspace-button-secondary {
+    color: #078f89;
+    border-color: #cfe9e5;
+    background: #f5fcfa;
+}
+
+.workspace-button-done {
+    color: #168268;
+    border-color: #c9ebdc;
+    background: #eaf8f1;
+}
+
+.workspace-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: #718894;
+    font-size: 11px;
+}
+
+.workspace-hero,
+.workspace-coach-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 210px;
+    padding: 29px 34px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 78% 35%, rgba(155, 232, 223, .34), transparent 34%),
+        linear-gradient(115deg, rgba(255, 255, 255, .96), rgba(237, 250, 248, .91));
+}
+
+.workspace-hero > div:first-child,
+.workspace-coach-hero > div:last-child {
+    max-width: 610px;
+}
+
+.workspace-hero h2 {
+    margin: 1px 0 8px;
+    color: #173445;
+    font-size: clamp(22px, 2.8vw, 30px);
+}
+
+.workspace-hero p {
+    max-width: 560px;
+    margin-bottom: 17px;
+    color: #718894;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.workspace-hero-art {
+    position: relative;
+    width: 205px;
+    height: 145px;
+    flex: 0 0 205px;
+}
+
+.workspace-hero-art span {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 94px;
+    height: 76px;
+    border: 2px solid #9acfc8;
+    border-radius: 25px;
+    color: #0b9d91;
+    background: rgba(255, 255, 255, .82);
+    box-shadow: 0 13px 28px rgba(25, 119, 128, .1);
+}
+
+.workspace-hero-art span:first-child { top: 9px; right: 13px; }
+.workspace-hero-art span:nth-child(2) { bottom: 10px; left: 2px; color: #0baed0; }
+.workspace-hero-art i {
+    position: absolute;
+    right: 36px;
+    bottom: 34px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #10c796;
+    box-shadow: -22px 0 #10b8e4, -44px 0 #10c796;
+}
+
+.workspace-exercises-heading {
+    align-items: end;
+}
+
+.workspace-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: min(330px, 100%);
+    padding: 10px 12px;
+    border: 1px solid #dce9ed;
+    border-radius: 12px;
+    color: #80949d;
+    background: rgba(255, 255, 255, .86);
+}
+
+.workspace-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: #173445;
+    background: transparent;
+    font-size: 12px;
+}
+
+.workspace-filter-list,
+.workspace-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.workspace-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid #dce9ed;
+    border-radius: 99px;
+    color: #617985;
+    background: rgba(255, 255, 255, .82);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.workspace-filter:hover,
+.workspace-filter.selected {
+    color: #078f89;
+    border-color: #a9ded5;
+    background: #eaf9f5;
+}
+
+.workspace-exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.workspace-exercise-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 205px;
+}
+
+.workspace-exercise-top,
+.workspace-exercise-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.workspace-category {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 99px;
+    color: #078f89;
+    background: #eaf9f5;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.workspace-exercise-card h3 {
+    margin-top: 16px;
+}
+
+.workspace-exercise-card > p {
+    flex: 1;
+}
+
+.workspace-exercise-footer {
+    margin-top: 16px;
+}
+
+.workspace-exercise-footer .workspace-caption {
+    margin: 0;
+}
+
+.workspace-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    margin-top: 15px;
+    padding: 42px 20px;
+    border: 1px dashed #cbdde1;
+    border-radius: 16px;
+    color: #80949d;
+    text-align: center;
+}
+
+.workspace-empty-state h3 { color: #173445; font-size: 14px; }
+.workspace-empty-state p { font-size: 12px; }
+
+.workspace-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(12, 31, 40, .42);
+    backdrop-filter: blur(4px);
+}
+
+.workspace-modal {
+    position: relative;
+    width: min(470px, 100%);
+    padding: 27px;
+    border: 1px solid rgba(188, 219, 222, .75);
+    border-radius: 20px;
+    color: #173445;
+    background: #fff;
+    box-shadow: 0 22px 70px rgba(12, 31, 40, .22);
+}
+
+.workspace-modal-close {
+    position: absolute;
+    top: 13px;
+    right: 15px;
+    color: #718894;
+    background: transparent;
+    font-size: 24px;
+}
+
+.workspace-modal > .workspace-category { display: block; width: fit-content; margin-top: 15px; }
+.workspace-modal h2 { margin-top: 12px; font-size: 20px; }
+.workspace-modal > p { margin-top: 8px; color: #718894; font-size: 13px; line-height: 1.6; }
+
+.workspace-practice-prompt {
+    display: grid;
+    gap: 6px;
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 12px;
+    color: #617985;
+    background: #f1faf8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.workspace-practice-prompt strong { color: #173445; }
+.workspace-modal-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; }
+
+.workspace-progress-toolbar {
+    margin-bottom: 16px;
+}
+
+.workspace-progress-toolbar > .workspace-caption {
+    margin: 0;
+}
+
+.workspace-summary-card {
+    display: grid;
+    justify-items: start;
+    gap: 7px;
+}
+
+.workspace-summary-card > strong {
+    color: #173445;
+    font-size: 29px;
+    line-height: 1.1;
+}
+
+.workspace-summary-card > strong small {
+    color: #8498a1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.workspace-summary-card .workspace-caption {
+    margin: 0;
+}
+
+.workspace-positive,
+.workspace-attention {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #138b73;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.workspace-attention { color: #a57920; }
+
+.workspace-chart-card {
+    margin-top: 22px;
+}
+
+.workspace-chart-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #718894;
+    font-size: 11px;
+}
+
+.workspace-chart-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10bc91;
+}
+
+.workspace-chart {
+    display: flex;
+    gap: 12px;
+    height: 230px;
+    padding: 10px 4px 27px 0;
+}
+
+.workspace-chart-y-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #91a2a9;
+    font-size: 10px;
+}
+
+.workspace-chart-plot {
+    position: relative;
+    flex: 1;
+    height: 180px;
+}
+
+.workspace-chart-gridline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed #e3edef;
+}
+
+.workspace-chart-plot > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.workspace-chart-x-labels {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    color: #91a2a9;
+    font-size: 10px;
+}
+
+.workspace-skill-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.workspace-skill-row {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+}
+
+.workspace-skill-row .workspace-progress-track { align-self: end; }
+
+.workspace-coach-hero {
+    justify-content: flex-start;
+    gap: 25px;
+    min-height: 220px;
+}
+
+.workspace-coach-orb {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    color: #078f89;
+    background: linear-gradient(135deg, #e6faf1, #e5f7fd);
+}
+
+.workspace-coach-orb > svg:last-child {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #10b8e4;
+}
+
+.workspace-coach-hero h2 {
+    margin: 0 0 7px;
+    font-size: 25px;
+}
+
+.workspace-coach-hero p {
+    max-width: 600px;
+    margin-bottom: 15px;
+}
+
+.workspace-coaching-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+}
+
+.workspace-coaching-card h3 {
+    margin-top: 11px;
+    font-size: 17px;
+}
+
+.workspace-coaching-card p {
+    max-width: 740px;
+    font-size: 13px;
+}
+
+.workspace-coaching-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.workspace-coach-focus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.workspace-coach-focus {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: start;
+    gap: 0 13px;
+}
+
+.workspace-coach-focus > div { grid-column: 2; grid-row: 1 / span 2; }
+.workspace-coach-focus > .workspace-positive,
+.workspace-coach-focus > .workspace-text-link { grid-column: 2; margin-top: 11px; }
+
+.workspace-settings-card {
+    overflow: hidden;
+}
+
+.workspace-settings-group {
+    padding: 22px 25px 8px;
+    border-bottom: 1px solid #e5eef0;
+}
+
+.workspace-settings-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+    color: #078f89;
+}
+
+.workspace-settings-title h2 {
+    color: #173445;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.workspace-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 67px;
+    padding: 12px 0;
+    border-top: 1px solid #edf2f3;
+}
+
+.workspace-setting-row > div:first-child {
+    display: grid;
+    gap: 4px;
+}
+
+.workspace-setting-row strong {
+    color: #254554;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.workspace-setting-row span {
+    color: #82959e;
+    font-size: 11px;
+}
+
+.workspace-select {
+    min-width: 120px;
+    padding: 8px 11px;
+    border: 1px solid #d9e6e9;
+    border-radius: 10px;
+    color: #3d5b68;
+    background: #fff;
+    font-size: 12px;
+}
+
+.workspace-switch {
+    position: relative;
+    width: 40px;
+    height: 23px;
+    flex: 0 0 40px;
+}
+
+.workspace-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.workspace-switch > span {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: #cbd8dc;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.workspace-switch > span::before {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    content: "";
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+    transition: transform .2s ease;
+}
+
+.workspace-switch input:checked + span { background: #10b996; }
+.workspace-switch input:checked + span::before { transform: translateX(17px); }
+.workspace-switch input:focus-visible + span { outline: 2px solid #078f89; outline-offset: 2px; }
+
+.workspace-settings-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #82959e;
+    font-size: 11px;
+}
+
+.workspace-setting-status { color: #0a9e83; }
+
+.workspace-settings-saved {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 14px 25px;
+    color: #168268;
+    background: rgba(235, 249, 244, .65);
+    font-size: 11px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+body.dark-mode .workspace-overview,
+body.dark-mode .workspace-card,
+body.dark-mode .workspace-settings-card,
+body.dark-mode .workspace-modal {
+    color: #e2eef1;
+    border-color: #223c4a;
+    background: rgba(18, 32, 42, .92);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, .28);
+}
+
+body.dark-mode .workspace-hero,
+body.dark-mode .workspace-coach-hero {
+    border-color: #223c4a;
+    background:
+        radial-gradient(circle at 78% 35%, rgba(13, 110, 125, .25), transparent 34%),
+        linear-gradient(115deg, rgba(18, 32, 42, .96), rgba(16, 38, 45, .92));
+}
+
+body.dark-mode .workspace-section-heading h2,
+body.dark-mode .workspace-overview h2,
+body.dark-mode .workspace-coach-hero h2,
+body.dark-mode .workspace-hero h2,
+body.dark-mode .workspace-metric h3,
+body.dark-mode .workspace-module h3,
+body.dark-mode .workspace-exercise-card h3,
+body.dark-mode .workspace-skill-row h3,
+body.dark-mode .workspace-coaching-card h3,
+body.dark-mode .workspace-coach-focus h3,
+body.dark-mode .workspace-summary-card > strong,
+body.dark-mode .workspace-setting-row strong,
+body.dark-mode .workspace-settings-title h2,
+body.dark-mode .workspace-empty-state h3,
+body.dark-mode .workspace-practice-prompt strong,
+body.dark-mode .workspace-modal h2 {
+    color: #f4fbfc;
+}
+
+body.dark-mode .workspace-section-heading p,
+body.dark-mode .workspace-overview p,
+body.dark-mode .workspace-coach-hero p,
+body.dark-mode .workspace-hero p,
+body.dark-mode .workspace-module-copy p,
+body.dark-mode .workspace-exercise-card p,
+body.dark-mode .workspace-coaching-card p,
+body.dark-mode .workspace-coach-focus p,
+body.dark-mode .workspace-skill-row p,
+body.dark-mode .workspace-caption,
+body.dark-mode .workspace-target,
+body.dark-mode .workspace-settings-note,
+body.dark-mode .workspace-setting-row span,
+body.dark-mode .workspace-empty-state,
+body.dark-mode .workspace-modal > p {
+    color: #91a8b1;
+}
+
+body.dark-mode .workspace-setting-row,
+body.dark-mode .workspace-settings-group {
+    border-color: #223c4a;
+}
+
+body.dark-mode .workspace-settings-title h2 { color: #e2eef1; }
+body.dark-mode .workspace-search,
+body.dark-mode .workspace-filter,
+body.dark-mode .workspace-select {
+    color: #c2d6dd;
+    border-color: #29424e;
+    background: #12232d;
+}
+
+body.dark-mode .workspace-search input { color: #e2eef1; }
+body.dark-mode .workspace-filter.selected { color: #55d4bc; background: #173a3c; border-color: #286359; }
+body.dark-mode .workspace-practice-prompt { color: #9ab1ba; background: #122b31; }
+body.dark-mode .workspace-settings-saved { color: #71d9b6; background: rgba(16, 64, 55, .35); }
+body.dark-mode .workspace-chart-gridline { border-color: #29424e; }
+body.dark-mode .workspace-chart-legend,
+body.dark-mode .workspace-chart-y-labels,
+body.dark-mode .workspace-chart-x-labels { color: #91a8b1; }
+body.dark-mode .workspace-button-secondary { color: #61d3bf; border-color: #286359; background: #153336; }
+body.dark-mode .workspace-button-done { color: #71d9b6; border-color: #286359; background: #153b34; }
+
+@media (max-width: 900px) {
+    .workspace-exercise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workspace-skill-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+    .workspace-overview,
+    .workspace-section-heading,
+    .workspace-progress-toolbar,
+    .workspace-module,
+    .workspace-exercises-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .workspace-overview-progress { width: 100%; }
+    .workspace-metric-grid,
+    .workspace-summary-grid,
+    .workspace-exercise-grid,
+    .workspace-coach-focus-grid { grid-template-columns: 1fr; }
+    .workspace-module { display: grid; grid-template-columns: 38px minmax(0, 1fr); }
+    .workspace-module-copy { grid-column: 2; grid-row: 1 / span 2; }
+    .workspace-module > .workspace-priority,
+    .workspace-module > .workspace-button { grid-column: 2; width: fit-content; }
+    .workspace-hero-art { display: none; }
+    .workspace-hero,
+    .workspace-coach-hero { padding: 23px; }
+    .workspace-coach-hero { align-items: flex-start; }
+    .workspace-coach-orb { width: 54px; height: 54px; flex-basis: 54px; border-radius: 17px; }
+    .workspace-chart-card { padding: 16px; }
+    .workspace-chart { height: 205px; }
+    .workspace-chart-plot { height: 155px; }
+    .workspace-settings-group { padding-right: 17px; padding-left: 17px; }
+    .workspace-settings-saved { padding-right: 17px; padding-left: 17px; }
+    .workspace-setting-row { align-items: flex-start; }
+    .workspace-settings-note { max-width: 145px; text-align: right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workspace-button,
+    .workspace-switch > span,
+    .workspace-switch > span::before { transition: none; }
+}
