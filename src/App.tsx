@@ -8,12 +8,12 @@ import { SignIn } from "./pages/SignIn";
 import { PersonalRegister } from "./pages/PersonalRegister";
 import { OrgRegister } from "./pages/OrgRegister";
 import { PersonalInterview } from "./pages/PersonalInterview";
-import { PlaceholderPage } from "./pages/PlaceholderPage";
 import { LearningPlan } from "./pages/LearningPlan";
 import { Exercises } from "./pages/Exercises";
 import { Progress } from "./pages/Progress";
 import { Coaching } from "./pages/Coaching";
 import { Settings } from "./pages/Settings";
+import { PersonalProfile } from "./pages/PersonalProfile";
 import { AnalysisDeepDive } from "./pages/AnalysisDeepDive";
 import { OrganizationPortal } from "./pages/OrganizationPortal";
 import { ApplicationThankYouPage, PublicJobApplication } from "./pages/OrganizationPortal";
@@ -65,15 +65,7 @@ export const App: React.FC = () => {
           <Route path="/exercises" element={<Exercises />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="/coaching" element={<Coaching />} />
-          <Route
-            path="/profile"
-            element={
-              <PlaceholderPage
-                title="Personal Profile"
-                subtitle="Manage your personal preferences, account details and acoustic calibration."
-              />
-            }
-          />
+          <Route path="/profile" element={<PersonalProfile />} />
           <Route path="/settings" element={<Settings />} />
           <Route
             path="/org-dashboard"
