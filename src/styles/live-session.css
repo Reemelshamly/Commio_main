@@ -428,6 +428,127 @@
   gap: 12px;
 }
 
+.live-report-overview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(145px, 1fr);
+  gap: 10px;
+}
+
+.live-report .live-report-card.live-report-overview-card {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  overflow: hidden;
+  padding: clamp(12px, 1.4vw, 18px);
+}
+
+.live-report-overview-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+}
+
+.live-report-overview-score > strong {
+  color: var(--primary);
+  font: 800 clamp(30px, 3.5vw, 42px) Manrope, sans-serif;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.live-report-overview-score > span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.live-report-overview-score > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin-left: 8px;
+}
+
+.live-report-overview-score b {
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+}
+
+.live-report-overview-score small,
+.live-report-overview-card > small {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.live-report .live-report-overview-card .live-report-overview-copy {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--foreground);
+  font-size: 12px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.live-report .live-report-overview-outcome .live-report-overview-copy {
+  -webkit-line-clamp: 2;
+}
+
+.live-report .live-report-overview-note {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: auto;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.live-report-overview-questions > strong {
+  color: var(--primary);
+  font: 800 clamp(30px, 3.5vw, 42px) Manrope, sans-serif;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.live-report .live-report-overview-questions > p {
+  margin: 0;
+  font-size: 11px;
+}
+
+.live-report-overview-card > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  color: var(--primary);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.live-report-overview-card > button:hover {
+  text-decoration: underline;
+}
+
+.live-report .live-report-overview-practice {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .live-report-score-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1110,7 +1231,7 @@
 @container live-report (min-width: 1050px) {
   .live-report-layout {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: start;
+    align-items: stretch;
   }
 
   .live-report-video-col {
@@ -1118,11 +1239,33 @@
     top: 16px;
     align-self: start;
   }
+
+  .live-report-content-col {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .live-report-tabs {
+    flex-shrink: 0;
+  }
+
+  .live-report-overview {
+    min-height: 0;
+    flex: 1;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @container report-content (max-width: 620px) {
   .live-report-score-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-report-overview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    grid-template-rows: none;
   }
 
   .live-report-verdict-card {

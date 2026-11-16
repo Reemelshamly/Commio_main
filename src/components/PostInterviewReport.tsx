@@ -273,105 +273,64 @@ export function PostInterviewReport({
           </nav>
 
           {activeTab === 'overview' && (
-            <div className="live-report-content">
-              <article className="live-report-card live-report-hero">
-                <div className="live-report-hero-gauge">
-                  <svg className="live-report-gauge-svg" viewBox="0 0 120 120">
-                    <circle className="live-report-gauge-track" cx="60" cy="60" r="50" />
-                    <circle
-                      className="live-report-gauge-fill"
-                      cx="60"
-                      cy="60"
-                      r="50"
-                      strokeDasharray={`${
-                        report.overallScore !== undefined
-                          ? (Math.min(100, Math.max(0, report.overallScore)) / 100) * 314.16
-                          : 0
-                      } 314.16`}
-                    />
-                  </svg>
-                  <div className="live-report-gauge-label">
-                    <strong>{report.overallScore !== undefined ? report.overallScore : '—'}</strong>
-                    {report.overallScore !== undefined && <small>/100</small>}
+            <div className="live-report-content live-report-overview">
+              <article className="live-report-card live-report-overview-card live-report-overview-outcome">
+                <span className="eyebrow">SESSION RESULT</span>
+                <div className="live-report-overview-score">
+                  <strong>{report.overallScore !== undefined ? report.overallScore : '—'}</strong>
+                  {report.overallScore !== undefined && <span>/100</span>}
+                  <div>
+                    <b>{report.verdict || 'Interview practice review'}</b>
+                    {report.confidence && <small>Analysis confidence: {report.confidence}</small>}
                   </div>
                 </div>
-                <div className="live-report-hero-body">
-                  <span className="eyebrow">PRACTICE SNAPSHOT</span>
-                  <h2 className="live-report-hero-verdict">
-                    Interview practice review
-                    {report.confidence && (
-                      <span className="badge-info text-xs ml-2 font-normal">
-                        Analysis confidence: {report.confidence}
-                      </span>
-                    )}
-                  </h2>
-                  <p>{report.verdictReason || report.summary || 'Your interview analysis is complete.'}</p>
-                  {report.overallScore !== undefined && (
-                    <p className="live-report-note">
-                      {report.scoreDescription && `${report.scoreDescription} `}
-                      This score is a practice signal for this session, not a hiring decision.
-                    </p>
-                  )}
-                  {report.overallScore === undefined && (
-                    <p className="live-report-note">
-                      Not enough reliable data was available for an overall score; unavailable data is not counted as zero.
-                    </p>
-                  )}
-                </div>
+                <p className="live-report-overview-copy">
+                  {report.verdictReason || report.summary || 'Your interview analysis is complete.'}
+                </p>
+                <small className="live-report-overview-note">
+                  {report.overallScore !== undefined
+                    ? `${report.scoreDescription ? `${report.scoreDescription} ` : ''}Practice signal, not a hiring decision.`
+                    : 'Not enough reliable data for an overall score.'}
+                </small>
               </article>
 
-              <div className="live-report-score-grid">
-                <article className="live-report-card live-report-quick-stats">
-                  <span className="eyebrow">QUESTIONS REVIEWED</span>
-                  <strong>{report.questions.length}</strong>
-                  <span>Question and answer pairs</span>
-                </article>
-              </div>
-
-              {report.summary && report.summary !== report.verdictReason && (
-                <article className="live-report-card">
-                  <span className="eyebrow">EXECUTIVE SUMMARY</span>
-                  <p className="live-report-summary">{report.summary}</p>
-                </article>
-              )}
-
-              <div className="live-report-columns">
-                <ListCard
-                  title="Strengths"
-                  values={report.strengths}
-                  emptyText="No specific strengths were identified."
-                />
-                <ListCard
-                  title="Areas to improve"
-                  values={report.improvements}
-                  emptyText="No priority improvements were identified."
-                />
-              </div>
-
-              {report.questions.length > 0 && (
-                <div className="live-report-card live-report-cta-banner">
-                  <div>
-                    <span className="eyebrow">ANSWER REVIEW</span>
-                    <h3>See what worked and what to try next</h3>
-                    <p>Review your answers alongside the feedback and scores for each question.</p>
-                  </div>
-                  <button className="btn-primary" type="button" onClick={() => setActiveTab('qa')}>
-                    Review answers <ArrowRight size={16} />
+              <article className="live-report-card live-report-overview-card live-report-overview-questions">
+                <span className="eyebrow">QUESTIONS REVIEWED</span>
+                <strong>{report.questions.length}</strong>
+                <p>Question and answer pairs</p>
+                {report.questions.length > 0 && (
+                  <button type="button" onClick={() => setActiveTab('qa')}>
+                    Review answers <ArrowRight size={14} />
                   </button>
-                </div>
-              )}
+                )}
+              </article>
 
-              {report.coachingRecommendations.length > 0 && (
-                <article className="live-report-card live-report-practice-plan">
-                  <span className="eyebrow">PRACTICE NEXT</span>
-                  <h2>Focused next steps</h2>
-                  <ol>
-                    {report.coachingRecommendations.map((rec, index) => (
-                      <li key={`${index}-${rec}`}>{rec}</li>
-                    ))}
-                  </ol>
-                </article>
-              )}
+              <article className="live-report-card live-report-overview-card">
+                <span className="eyebrow">KEY STRENGTH</span>
+                <p className="live-report-overview-copy">
+                  {report.strengths[0] || 'No specific strengths were identified.'}
+                </p>
+                {report.strengths.length > 1 && (
+                  <small>Plus {report.strengths.length - 1} more</small>
+                )}
+              </article>
+
+              <article className="live-report-card live-report-overview-card live-report-overview-focus">
+                <span className="eyebrow">FOCUS NEXT</span>
+                <p className="live-report-overview-copy">
+                  {report.improvements[0] || report.coachingRecommendations[0] || 'No priority improvements were identified.'}
+                </p>
+                {report.improvements.length > 0 && report.coachingRecommendations[0] && (
+                  <small className="live-report-overview-practice">
+                    Try next: {report.coachingRecommendations[0]}
+                  </small>
+                )}
+                {report.questions.length > 0 && (
+                  <button type="button" onClick={() => setActiveTab('qa')}>
+                    See answer feedback <ArrowRight size={14} />
+                  </button>
+                )}
+              </article>
             </div>
           )}
 
@@ -561,23 +520,6 @@ export function PostInterviewReport({
         </div>
       </div>
     </section>
-  );
-}
-
-function ListCard({
-  title,
-  values,
-  emptyText,
-}: {
-  title: string;
-  values: string[];
-  emptyText: string;
-}) {
-  return (
-    <article className="live-report-card live-report-list">
-      <span className="eyebrow">{title}</span>
-      {values.length ? <ul>{values.map((value, index) => <li key={`${index}-${value}`}>{value}</li>)}</ul> : <p>{emptyText}</p>}
-    </article>
   );
 }
 
