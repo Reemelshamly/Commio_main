@@ -195,7 +195,7 @@ async function analyzeLiveSession(
     cvText: practice.cv?.text || '',
   });
 
-  await startSessionAnalysis(sessionId, {
+  const startAnalysisResponse = await startSessionAnalysis(sessionId, {
     recordingPath: uploadResult.recordingPath,
     candidateAudioPath: uploadResult.candidateAudioPath,
     interviewerAudioPath: uploadResult.interviewerAudioPath,
@@ -204,12 +204,21 @@ async function analyzeLiveSession(
     transcriptPath: uploadResult.transcriptPath,
   });
 
-  const analysisResponse = await getSessionAnalysis(sessionId);
+  let analysisResponse = startAnalysisResponse.status === 'completed' && startAnalysisResponse.analysis
+    ? startAnalysisResponse
+    : await getSessionAnalysis(sessionId);
+
+  const controller = new AbortController();
+  while (analysisResponse.status !== 'completed' || !analysisResponse.analysis) {
+    if (analysisResponse.status === 'failed') {
+      throw new Error(analysisResponse.error?.message || 'The completed report could not be loaded.');
+    }
+    await waitForPoll(1500, controller.signal);
+    analysisResponse = await getSessionAnalysis(sessionId);
+  }
 
   if (analysisResponse.status !== 'completed' || !analysisResponse.analysis) {
-    throw new Error(
-      analysisResponse.error?.message || 'The completed report could not be loaded.',
-    );
+    throw new Error(analysisResponse.error?.message || 'The completed report could not be loaded.');
   }
 
   const result = analysisResponse.analysis as {
@@ -276,6 +285,25 @@ async function analyzeLiveSession(
       star_breakdown: q.starBreakdown,
     })),
   };
+}
+
+async function waitForPoll(delayMs: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException('Request was cancelled.', 'AbortError'));
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout>;
+    const onAbort = () => {
+      window.clearTimeout(timer);
+      reject(new DOMException('Request was cancelled.', 'AbortError'));
+    };
+    timer = window.setTimeout(() => {
+      signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, delayMs);
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 function isInterviewType(value: string | undefined): value is PracticeSession['interviewType'] {
