@@ -8,6 +8,7 @@ import base64
 import uuid
 import numpy as np
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, List, Optional
 from utils.env import load_project_env
@@ -31,6 +32,7 @@ from agents.recorded_interview import (
     session_status as recorded_session_status,
     tips_artifacts as recorded_tips_artifacts,
     upload_paths as recorded_upload_paths,
+    video_upload_path as recorded_video_upload_path,
 )
 
 try:
@@ -141,6 +143,7 @@ async def create_recorded_interview(request: Request, background_tasks: Backgrou
     job_description = form.get("job_description")
     cv_file = form.get("cv_file")
     video_file = form.get("video_file")
+    asr_engine = form.get("asr_engine")
 
     if not isinstance(role, str) or not role.strip():
         raise HTTPException(status_code=400, detail="Target role is required.")
@@ -152,16 +155,15 @@ async def create_recorded_interview(request: Request, background_tasks: Backgrou
         raise HTTPException(status_code=413, detail="Job description exceeds 40,000 characters.")
     if not hasattr(cv_file, "filename") or not hasattr(cv_file, "read"):
         raise HTTPException(status_code=400, detail="A CV / resume file is required.")
-    if not hasattr(video_file, "filename") or not hasattr(video_file, "read"):
-        raise HTTPException(status_code=400, detail="A recorded interview video is required.")
 
     session_id = str(uuid.uuid4())
     try:
         cv_path, video_path = recorded_upload_paths(
-            session_id, cv_file.filename or "", video_file.filename or ""
+            session_id, cv_file.filename or "", video_file.filename if hasattr(video_file, "filename") else None
         )
         await _save_upload(cv_file, cv_path, MAX_DOCUMENT_BYTES, "CV")
-        await _save_upload(video_file, video_path, MAX_VIDEO_BYTES, "video")
+        if video_path:
+            await _save_upload(video_file, video_path, MAX_VIDEO_BYTES, "video")
         session = create_recorded_session(
             session_id=session_id,
             role=role.strip(),
@@ -169,6 +171,7 @@ async def create_recorded_interview(request: Request, background_tasks: Backgrou
             job_description=job_description.strip(),
             cv_path=cv_path,
             video_path=video_path,
+            asr_engine=asr_engine or "whisper",
         )
     except RecordedInterviewError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -178,7 +181,7 @@ async def create_recorded_interview(request: Request, background_tasks: Backgrou
         logging.exception("Could not create recorded interview session")
         raise HTTPException(status_code=500, detail="Could not save recorded interview inputs.") from exc
 
-    background_tasks.add_task(process_recorded_session, session_id)
+    background_tasks.add_task(process_recorded_session, session_id, asr_engine=asr_engine or "whisper")
     return recorded_session_status(session)
 
 
@@ -202,6 +205,66 @@ async def get_recorded_interview_artifacts(session_id: str):
     if get_recorded_session(normalized_id) is None:
         raise HTTPException(status_code=404, detail="Recorded interview session not found.")
     return recorded_tips_artifacts(normalized_id)
+
+
+async def upload_recorded_interview_video(session_id: str, request: Request):
+    """Upload a video file for an existing recorded interview session."""
+    try:
+        normalized_id = str(uuid.UUID(session_id))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid analysis session ID.") from exc
+
+    session = get_recorded_session(normalized_id)
+    if session is None:
+        raise HTTPException(status_code=404, detail="Recorded interview session not found.")
+
+    try:
+        form = await request.form()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Invalid multipart form data.") from exc
+
+    video_file = form.get("video_file")
+    if not hasattr(video_file, "filename") or not hasattr(video_file, "read"):
+        raise HTTPException(status_code=400, detail="A recorded interview video is required.")
+
+    try:
+        video_path = recorded_video_upload_path(normalized_id, video_file.filename or "")
+        await _save_upload(video_file, video_path, MAX_VIDEO_BYTES, "video")
+    except RecordedInterviewError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logging.exception("Could not save recorded interview video")
+        raise HTTPException(status_code=500, detail="Could not save recorded interview video.") from exc
+
+    # Update session with video path
+    try:
+        session = get_recorded_session(normalized_id)
+        if session:
+            from agents.recorded_interview import update_session
+            update_session(
+                normalized_id,
+                files={**session["files"], "video": str(video_path)},
+                context={**session["context"], "video": {**session["context"]["video"], "path": str(video_path)}},
+                video_file=str(video_path.relative_to(Path(__file__).resolve().parents[1])),
+                updated_at=datetime.now(timezone.utc).isoformat(),
+            )
+    except Exception as exc:
+        logging.exception("Could not update session with video path")
+        raise HTTPException(status_code=500, detail="Could not update session with video path.") from exc
+
+    # Re-trigger background processing now that video is available
+    try:
+        import asyncio
+        asyncio.get_event_loop().run_in_executor(
+            None, process_recorded_session, normalized_id, session.get("asr_engine") or "whisper"
+        )
+    except Exception as exc:
+        logging.exception("Could not restart processing after video upload")
+
+    return recorded_session_status(session)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -241,6 +304,7 @@ app.add_middleware(
 app.post("/api/recorded-interviews", status_code=202)(create_recorded_interview)
 app.get("/api/recorded-interviews/{session_id}")(get_recorded_interview_status)
 app.get("/api/recorded-interviews/{session_id}/artifacts")(get_recorded_interview_artifacts)
+app.post("/api/recorded-interviews/{session_id}/upload-video")(upload_recorded_interview_video)
 
 class TokenRequest(BaseModel):
     user_id: str
@@ -421,20 +485,27 @@ def _require_asr() -> None:
 @app.get("/api/asr/status")
 async def asr_status():
     """Report ASR readiness without exposing model internals."""
-    if get_speech_processor is None:
-        return {"available": False, "reason": "speech dependencies are not installed"}
+    engines = {"whisper": {"available": True, "model": None, "device": None, "loaded": False}}
 
-    processor = get_speech_processor()
-    return {
-        "available": True,
-        "model": processor.config.model_id,
-        "device": processor.device,
-        "dtype": processor.dtype_name,
-        "loaded": processor.is_loaded,
-        "chunk_seconds": processor.config.chunk_seconds,
-        "overlap_seconds": processor.config.overlap_seconds,
-        "max_new_tokens": processor.config.max_new_tokens,
-    }
+    try:
+        from faster_whisper import WhisperModel  # noqa: F401
+        engines["faster-whisper"] = {"available": True, "model": None, "device": None, "loaded": False}
+    except ImportError:
+        engines["faster-whisper"] = {"available": False}
+
+    try:
+        processor = get_speech_processor()
+        engines["whisper"].update(
+            {
+                "model": processor.config.model_id,
+                "device": processor.device,
+                "loaded": processor.is_loaded,
+            }
+        )
+    except Exception:
+        engines["whisper"]["available"] = False
+
+    return {"engines": engines, "default": "whisper"}
 
 
 @app.websocket("/api/transcribe/live")
@@ -452,6 +523,29 @@ async def live_transcription(websocket: WebSocket):
     loop = asyncio.get_running_loop()
     audio = np.empty(0, dtype=np.float32)
 
+    async def transcribe_buffer() -> None:
+        nonlocal audio
+        if audio.size == 0:
+            return
+
+        chunk = audio
+        audio = np.empty(0, dtype=np.float32)
+        segments = await loop.run_in_executor(
+            None, processor.transcribe_samples, chunk
+        )
+        text = " ".join(
+            str(segment.get("text", "")).strip()
+            for segment in segments
+        ).strip()
+        if text:
+            await websocket.send_json(
+                {
+                    "message_type": "committed_transcript",
+                    "text": text,
+                    "model": processor.config.model_id,
+                }
+            )
+
     try:
         await loop.run_in_executor(None, processor.ensure_loaded)
         await websocket.send_json(
@@ -459,6 +553,13 @@ async def live_transcription(websocket: WebSocket):
         )
         while True:
             message = await websocket.receive_json()
+            if message.get("message_type") == "flush":
+                await transcribe_buffer()
+                await websocket.send_json(
+                    {"message_type": "transcription_complete"}
+                )
+                continue
+
             encoded = message.get("audio_base_64")
             if not isinstance(encoded, str):
                 continue
@@ -469,27 +570,20 @@ async def live_transcription(websocket: WebSocket):
             if audio.size < SAMPLE_RATE * 2:
                 continue
 
-            chunk = audio
-            audio = np.empty(0, dtype=np.float32)
-            segments = await loop.run_in_executor(
-                None, processor.transcribe_samples, chunk
-            )
-            text = " ".join(
-                str(segment.get("text", "")).strip()
-                for segment in segments
-            ).strip()
-            if text:
-                await websocket.send_json(
-                    {
-                        "message_type": "committed_transcript",
-                        "text": text,
-                        "model": processor.config.model_id,
-                    }
-                )
+            await transcribe_buffer()
     except WebSocketDisconnect:
         return
     except Exception:
         logging.exception("[Commio ASR] Live transcription failed")
+        try:
+            await websocket.send_json(
+                {
+                    "message_type": "error",
+                    "error": "Live transcription failed. Check the backend logs and retry.",
+                }
+            )
+        except WebSocketDisconnect:
+            pass
 
 
 @app.get("/api/transcribe/live-token")

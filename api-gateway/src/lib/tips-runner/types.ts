@@ -5,7 +5,6 @@
 
 import type { BackendSessionSummaryResponse } from '@/lib/api-client';
 import type { QuestionResult, TimelineEvent } from '@/app/interview-session/types';
-import type { CvCoverage } from '@/lib/cv-coverage/types';
 
 export type SessionStatus = 'pending' | 'processing' | 'completed' | 'failed';
 
@@ -44,12 +43,6 @@ export interface AnalysisResult {
   strengths: string[];
   improvements: string[];
   coaching_recommendations: string[];
-  /**
-   * Which CV items the candidate actually discussed. Computed by the adapter —
-   * TIPS never receives the CV — and omitted for sessions analysed before CV
-   * matching existed.
-   */
-  cv_coverage?: CvCoverage;
 }
 
 export interface AnalysisResponse {

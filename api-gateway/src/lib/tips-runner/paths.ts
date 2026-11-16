@@ -135,11 +135,8 @@ export function getCvTextPath(sessionId: string): string {
 }
 
 /**
- * Live conversation captured by the browser during the interview.
- *
- * A live session has no interviewer audio track, so this file is the only place
- * the actual questions the candidate heard exist. TIPS reads it instead of
- * transcribing a silent interviewer track.
+ * TIPS-format conversation transcript. Live sessions store both speakers;
+ * recorded uploads store the candidate transcript from the speech pipeline.
  */
 export function getLiveTranscriptPath(sessionId: string): string {
   return join(SESSION_STORE_DIR, sessionId, 'live_transcript.json');

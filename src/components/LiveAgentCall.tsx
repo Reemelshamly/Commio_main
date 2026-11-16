@@ -52,6 +52,7 @@ export default function LiveAgentCall({
   useEffect(() => {
     if (!isJoined || !mediaStream) return;
     publishStream(mediaStream).catch((err) => {
+      if (err instanceof Error && /not joined yet/i.test(err.message)) return;
       console.warn('Publishing candidate media to the interview call failed:', err);
     });
   }, [isJoined, mediaStream, publishStream]);

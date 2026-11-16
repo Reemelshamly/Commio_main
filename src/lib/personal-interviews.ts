@@ -244,22 +244,31 @@ export async function deletePersonalInterview(id: string): Promise<void> {
 }
 
 export function toSharedLiveReport(report: LiveAnalysisReport): PostInterviewReportData {
-  const summaryVerdict = report.summary.match(/Verdict:\s*([^.(]+)/i)?.[1]?.trim();
-  const overallScore = Math.round(
-    report.overall_score <= 10 ? report.overall_score * 10 : report.overall_score,
+  const rawOverallScore = report.overall_score;
+  const overallScore =
+    typeof rawOverallScore === 'number' && Number.isFinite(rawOverallScore)
+      ? Math.round(rawOverallScore <= 10 ? rawOverallScore * 10 : rawOverallScore)
+      : undefined;
+  const hasVerdict = Boolean(
+    report.tips_verdict && report.tips_verdict.verdict.toLowerCase() !== 'unknown',
   );
+  const summary = hasVerdict
+    ? report.tips_verdict?.reason ?? ''
+    : overallScore === undefined
+      ? 'An overall practice score was not returned. Review the available skill scores and answer feedback below.'
+      : 'An overall practice score is available, but a final coaching summary was not returned.';
   return {
     overallScore,
-    verdict:
-      report.tips_verdict?.verdict ??
-      summaryVerdict ??
-      (overallScore >= 75
-        ? 'Ready for Role'
-        : overallScore >= 60
-          ? 'Needs Minor Polish'
-          : 'Targeted Practice Recommended'),
-    confidence: report.tips_verdict?.confidence ?? (overallScore >= 80 ? 'High' : 'Moderate'),
-    verdictReason: report.tips_verdict?.reason ?? report.summary,
+    scoreDescription:
+      overallScore !== undefined
+        ? 'Overall score supplied by the interview analysis.'
+        : undefined,
+    verdict: report.tips_verdict?.verdict ?? '',
+    confidence:
+      report.tips_verdict?.confidence.toLowerCase() === 'unknown'
+        ? ''
+        : report.tips_verdict?.confidence ?? '',
+    verdictReason: summary,
     kpiScores: report.kpi_scores,
     questions: report.questions_analysis.map((question) => ({
       id: question.id,
@@ -270,36 +279,17 @@ export function toSharedLiveReport(report: LiveAnalysisReport): PostInterviewRep
       contentScore: question.content_score,
       relevanceScore: question.technical_relevance_score,
       feedback: question.ai_feedback,
+      feedbackEvidence: question.feedback_evidence,
+      feedbackStrength: question.feedback_strength,
+      feedbackImprovement: question.feedback_improvement,
+      feedbackNextStep: question.feedback_next_step,
+      bodyLanguageObservation: question.body_language_observation,
+      starBreakdown: question.star_breakdown,
     })),
-    summary: report.summary,
+    summary,
     strengths: report.strengths,
     improvements: report.improvements,
     coachingRecommendations: report.coaching_recommendations,
-    coverage: report.cv_coverage
-      ? {
-          available: report.cv_coverage.available,
-          reason: report.cv_coverage.reason,
-          coverageRatio: report.cv_coverage.coverage_ratio,
-          summary: {
-            total: report.cv_coverage.summary.total,
-            discussed: report.cv_coverage.summary.discussed,
-            notDiscussed: report.cv_coverage.summary.not_discussed,
-            notJudged: report.cv_coverage.summary.not_judged,
-          },
-          items: report.cv_coverage.items.map((item) => ({
-            id: item.id,
-            kind: item.kind,
-            label: item.label,
-            detail: item.detail,
-            covered: item.covered,
-            generic: item.generic,
-            score: item.score,
-            matchedTerms: item.matched_terms,
-            question: item.question,
-            answerExcerpt: item.answer_excerpt,
-          })),
-        }
-      : undefined,
     timelineEvents: [],
   };
 }

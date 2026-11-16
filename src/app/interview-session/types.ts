@@ -13,7 +13,7 @@ export interface LiveBodyLanguageMetrics {
 
 export type SessionState = 'setup' | 'processing' | 'live' | 'complete';
 
-export type InputMode = 'live' | 'upload';
+export type InputMode = 'live' | 'recorded';
 
 export type InterviewType = 'behavioral' | 'technical' | 'mixed' | 'system-design';
 

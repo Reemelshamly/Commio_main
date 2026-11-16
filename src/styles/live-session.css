@@ -40,6 +40,35 @@
     radial-gradient(circle at 90% 20%, rgba(40, 115, 141, 0.05), transparent 40%);
 }
 
+.live-session-app > .live-session-root {
+  position: relative;
+  z-index: 1;
+}
+
+.live-session-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .live-session-mobile-nav {
+    display: flex;
+    margin-bottom: 12px;
+  }
+
+  .live-session-mobile-nav button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--foreground);
+    background: var(--card);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
 .dark-mode .live-session-root,
 .dark-mode .live-report {
   --background: #101c23;
@@ -1271,57 +1300,6 @@
   font-size: 10px;
 }
 
-.live-report-coaching-details {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card);
-  box-shadow: 0 6px 20px rgba(22, 67, 72, 0.045);
-}
-
-.live-report-coaching-details > summary {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 3px 12px;
-  align-items: center;
-  padding: 15px 18px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.live-report-coaching-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-.live-report-coaching-details > summary::after {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  color: var(--primary);
-  content: '+';
-  font-size: 22px;
-  line-height: 1;
-}
-
-.live-report-coaching-details[open] > summary::after {
-  content: '−';
-}
-
-.live-report-coaching-details > summary strong {
-  color: var(--foreground);
-  font-size: 13px;
-}
-
-.live-report-coaching-details > summary > span:last-child {
-  display: none;
-}
-
-.live-report-coaching-details .live-report-card {
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-  box-shadow: none;
-}
-
 .live-report-timeline ol {
   max-height: min(48vh, 420px);
 }
@@ -1449,41 +1427,105 @@
   color: var(--muted-foreground);
 }
 
-.live-report-coaching-body {
-  padding: 16px 20px 20px;
-  border-top: 1px solid var(--border);
-}
-
-.live-report-coaching-body ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-
-.live-report-coaching-body li {
-  position: relative;
-  padding-left: 17px;
-  color: var(--foreground);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.live-report-coaching-body li::before {
-  position: absolute;
-  top: 0.62em;
-  left: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--primary);
-  content: '';
-}
-
 @media (max-width: 640px) {
   .live-report-cta-banner {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.live-report-practice-plan h2 {
+  margin-bottom: 12px;
+}
+
+.live-report-practice-plan ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+  color: var(--foreground);
+}
+
+.live-report-practice-plan li {
+  padding-left: 4px;
+  line-height: 1.55;
+}
+
+.live-report-feedback-item {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--muted) 45%, var(--card));
+}
+
+.live-report-feedback-item + .live-report-feedback-item {
+  margin-top: 9px;
+}
+
+.live-report-feedback-item strong,
+.live-report-feedback blockquote > span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.live-report-feedback .live-report-feedback-item p,
+.live-report-feedback .live-report-body-observation {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.live-report-feedback blockquote {
+  margin: 0 0 10px;
+  padding: 11px 12px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 9px 9px 0;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 7%, var(--card));
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.live-report-feedback blockquote > span {
+  color: var(--muted-foreground);
+}
+
+.live-report-feedback .live-report-body-observation {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.live-report-body-observation strong {
+  color: var(--foreground);
+}
+
+.live-report-star-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.live-report-star-breakdown h4 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.live-report-star-breakdown span {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.live-report-star-breakdown span.present {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
 }

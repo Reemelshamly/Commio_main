@@ -24,6 +24,7 @@ from utils.paths import (
     project_root,
     recorded_session_path,
     recordings_dir,
+    live_transcript_path,
     session_dir,
     tips_cache_dir,
     video_path,
@@ -285,7 +286,8 @@ def create_session(
     company: str,
     job_description: str,
     cv_path: Path,
-    video_path: Path,
+    video_path: Path | None,
+    asr_engine: str = "whisper",
 ) -> dict[str, Any]:
     directory = session_dir(session_id)
     directory.mkdir(parents=True, exist_ok=True)
@@ -297,14 +299,18 @@ def create_session(
     cv_text_path.write_text("", encoding="utf-8")
     jd_text_path.write_text(job_description, encoding="utf-8")
 
+    video_path_str = str(video_path) if video_path else ""
+    video_rel_path = str(video_path.relative_to(project_root())) if video_path else ""
+
     session = {
         "session_id": session_id,
         "mode": "recorded",
         "role": role,
         "company": company or None,
         "job_description": job_description,
+        "asr_engine": asr_engine,
         "cv_file": str(cv_path.relative_to(project_root())),
-        "video_file": str(video_path.relative_to(project_root())),
+        "video_file": video_rel_path,
         "status": "uploaded",
         "completed_stages": ["uploaded"],
         "error": None,
@@ -315,11 +321,11 @@ def create_session(
             "company": company or None,
             "jd": {"raw_text": job_description, "requirements": normalize_job_description(job_description, role)},
             "cv": {"raw_text": None, "candidate_profile": None},
-            "video": {"path": str(video_path), "duration": None},
+            "video": {"path": video_path_str, "duration": None},
         },
         "files": {
             "cv": str(cv_path),
-            "video": str(video_path),
+            "video": video_path_str,
             "cv_text": str(cv_text_path),
             "jd_text": str(jd_text_path),
             "context": str(context_path),
@@ -362,6 +368,51 @@ def _write_silent_wav(destination: Path, seconds: float = 1.0, sample_rate: int 
         output.write(b"data")
         output.write((frames * 2).to_bytes(4, "little"))
         output.write(b"\x00" * (frames * 2))
+
+
+def _write_tips_transcript(
+    session_id: str, transcription: dict[str, Any]
+) -> Path | None:
+    raw_segments = transcription.get("segments")
+    if not isinstance(raw_segments, list):
+        return None
+
+    segments = []
+    for segment in raw_segments:
+        if not isinstance(segment, dict):
+            raise RecordedInterviewError("The speech transcript contains an invalid segment.")
+        text = str(segment.get("text") or "").strip()
+        if not text:
+            continue
+        try:
+            start = float(segment["start"])
+            end = float(segment["end"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise RecordedInterviewError(
+                "The speech transcript contains an invalid segment timestamp."
+            ) from exc
+        if not math.isfinite(start) or not math.isfinite(end) or start < 0 or end <= start:
+            raise RecordedInterviewError(
+                "The speech transcript contains an invalid segment timestamp."
+            )
+        segments.append(
+            {"start_sec": round(start, 3), "end_sec": round(end, 3), "text": text}
+        )
+
+    if not segments:
+        return None
+
+    path = live_transcript_path(session_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {"dataset_id": session_id, "interviewer": [], "candidate": segments},
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return path
 
 
 def _prepare_tips_inputs(session_id: str, video: Path, jd_text: str) -> dict[str, str]:
@@ -623,6 +674,14 @@ def reconcile_tips_progress(session_id: str) -> dict[str, Any] | None:
         if not _artifact_path(session_id, template).is_file():
             break
         confirmed.append(stage)
+
+    # The adapter may write the final report without every intermediate
+    # artifact (e.g. cv_coverage.json for matching_cv). A completed report is
+    # authoritative, so advance through generating_report/completed.
+    result_path = _artifact_path(session_id, "results/{session_id}/result.json")
+    if result_path.is_file() and "generating_report" not in confirmed:
+        confirmed = [stage for stage, _ in TIPS_STAGE_ARTIFACTS]
+
     if not confirmed:
         return None
 
@@ -651,7 +710,7 @@ def reconcile_tips_progress(session_id: str) -> dict[str, Any] | None:
     return session
 
 
-def process_session(session_id: str) -> None:
+def process_session(session_id: str, asr_engine: str = "whisper") -> None:
     """Perform available document/audio/speech work; fail explicitly at missing analyzers."""
     try:
         session = get_session(session_id)
@@ -659,9 +718,20 @@ def process_session(session_id: str) -> None:
             return
         files = session["files"]
         cv_path = Path(files["cv"])
-        video = Path(files["video"])
+        video_str = files.get("video", "")
+        video = Path(video_str) if video_str else None
         cv_text_path = Path(files["cv_text"])
         jd_text_path = Path(files["jd_text"])
+
+        # If no video was uploaded, mark session as error and return
+        if not video or not video.exists():
+            update_session(
+                session_id,
+                status="error",
+                error="No video file uploaded. Please upload a video using the upload-video endpoint.",
+                updated_at=datetime.now(timezone.utc).isoformat(),
+            )
+            return
 
         _set_stage(session_id, "extracting_cv")
         cv_text = extract_document_text(cv_path)
@@ -732,7 +802,7 @@ def process_session(session_id: str) -> None:
         _set_stage(session_id, "transcribing")
         from agents.speech_processor import analyze_candidate_audio
 
-        result = analyze_candidate_audio(session_id, audio_path=str(audio_path))
+        result = analyze_candidate_audio(session_id, audio_path=str(audio_path), asr_engine=asr_engine)
         _set_stage(session_id, "analyzing_speech")
         session = get_session(session_id)
         assert session is not None
@@ -741,7 +811,12 @@ def process_session(session_id: str) -> None:
         session["speech_timeline"] = result.get("speech_timeline")
         _write_session(session_id, session)
 
+        tips_transcript = _write_tips_transcript(
+            session_id, result.get("transcription") or {}
+        )
         tips_inputs = _prepare_tips_inputs(session_id, video=video, jd_text=jd_text)
+        if tips_transcript:
+            tips_inputs["transcript"] = str(tips_transcript)
         session = get_session(session_id)
         assert session is not None
         session["handoff"] = {
@@ -880,16 +955,26 @@ def session_status(session: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def upload_paths(session_id: str, cv_filename: str, video_filename: str) -> tuple[Path, Path]:
+def upload_paths(session_id: str, cv_filename: str, video_filename: str | None = None) -> tuple[Path, Path | None]:
     safe_cv_name = Path(cv_filename).name
     suffix = Path(safe_cv_name).suffix.lower()
     if suffix not in ALLOWED_DOCUMENT_SUFFIXES:
         raise RecordedInterviewError("CV must be uploaded as PDF, DOCX, or TXT.")
-    video_suffix = Path(video_filename).suffix.lower()
-    if video_suffix not in ALLOWED_VIDEO_SUFFIXES:
-        raise RecordedInterviewError("Interview video must be MP4, MOV, or WebM.")
     session_dir(session_id).mkdir(parents=True, exist_ok=True)
     recordings_dir().mkdir(parents=True, exist_ok=True)
     cv_path = session_dir(session_id) / f"cv{suffix}"
-    video_path = recordings_dir() / f"{session_id}{video_suffix}"
+    video_path: Path | None = None
+    if video_filename:
+        video_suffix = Path(video_filename).suffix.lower()
+        if video_suffix not in ALLOWED_VIDEO_SUFFIXES:
+            raise RecordedInterviewError("Interview video must be MP4, MOV, or WebM.")
+        video_path = recordings_dir() / f"{session_id}{video_suffix}"
     return cv_path, video_path
+
+
+def video_upload_path(session_id: str, video_filename: str) -> Path:
+    video_suffix = Path(video_filename).suffix.lower()
+    if video_suffix not in ALLOWED_VIDEO_SUFFIXES:
+        raise RecordedInterviewError("Interview video must be MP4, MOV, or WebM.")
+    recordings_dir().mkdir(parents=True, exist_ok=True)
+    return recordings_dir() / f"{session_id}{video_suffix}"

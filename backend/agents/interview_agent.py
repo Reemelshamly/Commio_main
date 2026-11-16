@@ -111,7 +111,7 @@ async def create_agent(**kwargs) -> Agent:
             # Defaults (fps=5, imgsz=320, conf_threshold=0.15) live in
             # AceViewVisionProcessor.__init__; don't override them here or
             # detection coverage collapses on CPU.
-            AceViewVisionProcessor(model_path=_MODEL_PATH)
+            AceViewVisionProcessor(model_path=_MODEL_PATH, device=os.getenv("VISION_DEVICE", "cuda")),
         ],
         llm=llm,
         tts=tts_instance,

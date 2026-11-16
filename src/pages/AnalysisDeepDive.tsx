@@ -74,7 +74,8 @@ export const AnalysisDeepDive: React.FC<AnalysisDeepDiveProps> = ({ kind }) => {
     : null;
 
   const kpis = Object.entries(report?.kpi_scores || {}).filter(
-    ([, v]) => Number.isFinite(v),
+    (entry): entry is [string, number] =>
+      typeof entry[1] === 'number' && Number.isFinite(entry[1]),
   );
 
   return (
@@ -139,7 +140,7 @@ export const AnalysisDeepDive: React.FC<AnalysisDeepDiveProps> = ({ kind }) => {
                   <li key={item.id || index} style={{ marginBottom: 12 }}>
                     <strong>{item.question || 'Question text unavailable'}</strong>
                     <div style={{ fontSize: 13, color: '#456170', marginTop: 4 }}>
-                      Communication {item.communication_score}/10 · Content {item.content_score}/10 · Relevance {item.technical_relevance_score}/10
+                      Communication {formatScore(item.communication_score)} · Content {formatScore(item.content_score)} · Relevance {formatScore(item.technical_relevance_score)}
                     </div>
                     <p style={{ marginTop: 4 }}>{item.ai_feedback || 'No detailed feedback.'}</p>
                   </li>
@@ -164,7 +165,11 @@ export const AnalysisDeepDive: React.FC<AnalysisDeepDiveProps> = ({ kind }) => {
         {stored && kind === 'face-analysis' && (
           <article className="live-report-card">
             <span className="eyebrow">FACE DETECTION</span>
-            <p>Face detected in <strong>{faceRate ?? 0}%</strong> of sampled frames.</p>
+            {faceRate === null ? (
+              <p>Face detection coverage is unavailable for this recording.</p>
+            ) : (
+              <p>Face detected in <strong>{faceRate}%</strong> of sampled frames.</p>
+            )}
             <p className="live-report-note">
               Facial engagement and emotion spectrum are heuristic estimates.
             </p>
@@ -182,3 +187,7 @@ export const AnalysisDeepDive: React.FC<AnalysisDeepDiveProps> = ({ kind }) => {
     </WorkspacePageLayout>
   );
 };
+
+function formatScore(score: number | null): string {
+  return typeof score === 'number' && Number.isFinite(score) ? `${score}/10` : 'Not scored';
+}

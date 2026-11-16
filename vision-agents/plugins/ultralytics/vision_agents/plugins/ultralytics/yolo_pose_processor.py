@@ -222,7 +222,7 @@ class YOLOPoseProcessor(VideoProcessorPublisher):
             pose_results = self.pose_model(
                 frame_array,
                 verbose=False,
-                # imgsz=self.imgsz,
+                imgsz=self.imgsz,
                 conf=self.conf_threshold,
                 device=self.device,
             )

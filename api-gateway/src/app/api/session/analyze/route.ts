@@ -38,8 +38,6 @@ import {
   writeJobDescriptionFile,
   TipsRunnerError,
 } from '@/lib/tips-runner/runner';
-import { buildCvCoverage } from '@/lib/cv-coverage';
-import type { CvCoverage } from '@/lib/cv-coverage/types';
 import {
   getSessionState,
   createSession,
@@ -56,7 +54,6 @@ import {
   TIPS_DEFAULT_OUTPUT_DIR,
   getSessionOutputDir,
   getSessionResultPath,
-  getCvTextPath,
   getLiveTranscriptPath,
   getJdPath,
   DEFAULT_JD_TEXT,
@@ -101,13 +98,6 @@ async function checkRequiredFiles(dir: string, files: string[]): Promise<boolean
 
 const runningAnalyses = new Map<string, Promise<void>>();
 
-/**
- * CV coverage artifact name. The recorded pipeline's `matching_cv` progress
- * stage is confirmed by this exact file, so it must stay in sync with the
- * backend stage table.
- */
-const CV_COVERAGE_ARTIFACT = 'cv_coverage.json';
-
 // ─── GET — poll session status ────────────────────────────────────────────
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
@@ -130,13 +120,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
     if (state.status === 'completed' && state.resultPath) {
       try {
-        let result = JSON.parse(await readFile(state.resultPath, 'utf-8')) as AnalysisResult;
-        const emptyParsedCoverage =
-          result.cv_coverage?.available === true && result.cv_coverage.items.length === 0;
-        if ((!result.cv_coverage || emptyParsedCoverage) && state.outputDir) {
-          await backfillCvCoverage(sessionId, state.outputDir, state.cvPath, state.resultPath);
-          result = JSON.parse(await readFile(state.resultPath, 'utf-8')) as AnalysisResult;
-        }
+        const result = JSON.parse(await readFile(state.resultPath, 'utf-8')) as AnalysisResult;
         return ok(sessionId, { status: 'completed', analysis: result });
       } catch {
         // Result cache may be stale; reload from TIPS output
@@ -206,21 +190,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   // Already completed → return cached result
   if (existing?.status === 'completed' && existing.resultPath) {
     try {
-      let result = JSON.parse(await readFile(existing.resultPath, 'utf-8')) as AnalysisResult;
-      // A session analysed before CV matching existed has a report with no
-      // coverage. Filling it in here — rather than re-running TIPS — is what
-      // lets an already-stalled recorded session finish.
-      const emptyParsedCoverage =
-        result.cv_coverage?.available === true && result.cv_coverage.items.length === 0;
-      if ((!result.cv_coverage || emptyParsedCoverage) && existing.outputDir) {
-        await backfillCvCoverage(
-          sessionId,
-          existing.outputDir,
-          opts.cvPath ?? existing.cvPath,
-          existing.resultPath
-        );
-        result = JSON.parse(await readFile(existing.resultPath, 'utf-8')) as AnalysisResult;
-      }
+      const result = JSON.parse(await readFile(existing.resultPath, 'utf-8')) as AnalysisResult;
       return ok(sessionId, { status: 'completed', analysis: result });
     } catch {
       // Cache miss — reload from TIPS output dir
@@ -251,10 +221,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
   const recordingPaths = getRecordingPaths(sessionId);
 
-  // Only fall back to the live transcript path when the file actually exists.
-  // Recorded sessions have real interviewer audio that TIPS can transcribe
-  // directly; passing a path to a non-existent live_transcript.json makes
-  // main_1.py abort with a file-not-found error before doing any work.
+  // Live sessions and recorded uploads may persist a TIPS-format transcript
+  // here. If no transcript exists, TIPS falls back to the audio tracks.
   const liveTranscriptPath = getLiveTranscriptPath(sessionId);
   let resolvedTranscriptPath: string | undefined;
   try {
@@ -274,7 +242,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       existing?.interviewerAudioPath ??
       recordingPaths.interviewerAudio,
     jdPath: opts.jdPath ?? existing?.jdPath ?? getJdPath(sessionId),
-    cvPath: opts.cvPath ?? existing?.cvPath ?? getCvTextPath(sessionId),
+    cvPath: opts.cvPath ?? existing?.cvPath,
     transcriptPath: opts.transcriptPath ?? existing?.transcriptPath ?? resolvedTranscriptPath,
   };
 
@@ -292,81 +260,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 }
 
 // ─── Background analysis ──────────────────────────────────────────────────
-
-/**
- * Match the session CV against the candidate's answers and persist it.
- *
- * The artifact is written even when there is nothing to match (no CV, no
- * answers, or a matcher failure): the recorded progress chain advances on the
- * file's existence, so a missing CV must not leave the session parked on the
- * CV-matching stage forever. It also must not fail the whole analysis — a
- * missing CV is a fact about the session, not a pipeline error.
- */
-async function writeCvCoverage(
-  sessionId: string,
-  outputDir: string,
-  cvPath: string | undefined,
-  tipsData: TipsData
-): Promise<CvCoverage> {
-  let cvText: string | undefined;
-  if (cvPath) {
-    cvText = await readFile(cvPath, 'utf-8').catch(() => undefined);
-  }
-
-  let coverage: CvCoverage;
-  try {
-    coverage = buildCvCoverage(sessionId, cvText, tipsData.qaPairs.qa_pairs);
-  } catch (err) {
-    console.error(`[analyze] CV coverage failed for session ${sessionId}:`, err);
-    coverage = buildCvCoverage(sessionId, null, []);
-  }
-
-  try {
-    await mkdir(outputDir, { recursive: true });
-    await writeFile(
-      join(outputDir, CV_COVERAGE_ARTIFACT),
-      JSON.stringify(coverage, null, 2),
-      'utf-8'
-    );
-  } catch (err) {
-    console.error(`[analyze] Could not write CV coverage for session ${sessionId}:`, err);
-  }
-  return coverage;
-}
-
-/**
- * Add or repair CV coverage on an analysis that already completed.
- *
- * Runs the matcher against the already-written TIPS output and patches the
- * cached report. Failures are logged and swallowed: coverage is missing data,
- * not a reason to fail a session that already produced a report.
- */
-async function backfillCvCoverage(
-  sessionId: string,
-  outputDir: string,
-  cvPath: string | undefined,
-  resultPath: string
-): Promise<void> {
-  try {
-    const tipsData = await loadTipsData(outputDir);
-    const coverage = await writeCvCoverage(sessionId, outputDir, cvPath, tipsData);
-    const result = JSON.parse(await readFile(resultPath, 'utf-8')) as AnalysisResult;
-    if (
-      result.cv_coverage &&
-      (!result.cv_coverage.available || result.cv_coverage.items.length > 0)
-    ) {
-      return;
-    }
-    await writeFile(
-      resultPath,
-      JSON.stringify({ ...result, cv_coverage: coverage }, null, 2),
-      'utf-8'
-    );
-    console.info(`[analyze] Backfilled CV coverage for session ${sessionId}`);
-  } catch (err) {
-    console.error(`[analyze] CV coverage backfill failed for session ${sessionId}:`, err);
-  }
-}
 
 async function startAnalysis(sessionId: string, opts: StartAnalysisOptions): Promise<void> {
   try {
@@ -393,7 +286,6 @@ async function startAnalysis(sessionId: string, opts: StartAnalysisOptions): Pro
         transcriptPath = undefined;
       }
     }
-    const cvPath = opts.cvPath ?? (await getSessionState(sessionId))?.cvPath;
 
     if (opts.outputDir) {
       outputDir = opts.outputDir;
@@ -459,12 +351,6 @@ async function startAnalysis(sessionId: string, opts: StartAnalysisOptions): Pro
     // ── Load TIPS data ──
     const tipsData = await loadTipsData(outputDir);
 
-    // ── Match the CV against what the candidate actually said ──
-    // TIPS never receives the CV, so this is the only place that knows which CV
-    // items were discussed. It is written as its own artifact: the recorded
-    // progress stage for CV matching reads exactly this file.
-    const cvCoverage = await writeCvCoverage(sessionId, outputDir, cvPath, tipsData);
-
     const finalVerdictEntry = tipsData.timeline.find(
       (e: TipsTimelineEntry): e is { final_verdict: TipsFinalVerdict } => 'final_verdict' in e
     );
@@ -474,9 +360,6 @@ async function startAnalysis(sessionId: string, opts: StartAnalysisOptions): Pro
     const summaryResponse = mapTipsToSummaryResponse(tipsData);
 
     const analysis: AnalysisResult = {
-      // No overall score: a single number hides the evidence behind it, and
-      // the report shows the verdict, the per-question scores, the KPIs, and
-      // which CV items were discussed instead.
       tips_verdict: tipsVerdict
         ? {
             verdict: tipsVerdict.verdict,
@@ -495,7 +378,6 @@ async function startAnalysis(sessionId: string, opts: StartAnalysisOptions): Pro
       strengths: summaryResponse.strengths,
       improvements: summaryResponse.improvements,
       coaching_recommendations: summaryResponse.coaching_recommendations,
-      cv_coverage: cvCoverage,
     };
 
     // Persist result

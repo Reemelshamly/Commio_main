@@ -111,12 +111,12 @@ export function saveCustomPersonas(personas: CoachingPersona[]): void {
   window.localStorage.setItem(CUSTOM_PERSONAS_KEY, JSON.stringify(personas));
 }
 
-function normalizeScore(score: number | undefined): number | null {
+function normalizeScore(score: number | null | undefined): number | null {
   if (typeof score !== "number" || !Number.isFinite(score)) return null;
   return Math.max(0, Math.min(100, Math.round(score <= 10 ? score * 10 : score)));
 }
 
-function scoreForSkill(skill: string, scores: Record<string, number>): number | null {
+function scoreForSkill(skill: string, scores: Record<string, number | null>): number | null {
   const normalizedSkill = skill.toLowerCase();
   const aliases: Record<string, string[]> = {
     "speaking rate": ["pace", "rate", "speaking"],

@@ -112,6 +112,7 @@ def recorded_session_path(session_id: str) -> Path:
 
 
 def live_transcript_path(session_id: str) -> Path:
+    """Transcript handed to TIPS; live sessions and recorded uploads both use it."""
     return session_dir(session_id) / "live_transcript.json"
 
 

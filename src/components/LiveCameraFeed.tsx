@@ -14,9 +14,6 @@ interface LiveCameraFeedProps {
   className?: string;
   overlayLabel?: string;
   showTimer?: boolean;
-  /** Visually hides the candidate's self-view video while keeping frame
-      analysis running (used by Focus Mode). */
-  hideSelfView?: boolean;
   onStreamReady?: (stream: MediaStream) => void;
   onStreamError?: (error: string) => void;
   onVideoMetrics?: (metrics: VideoMetrics) => void;
@@ -26,7 +23,6 @@ export default function LiveCameraFeed({
   className = '',
   overlayLabel = 'LIVE',
   showTimer = true,
-  hideSelfView = false,
   onStreamReady,
   onStreamError,
   onVideoMetrics,
@@ -273,7 +269,7 @@ export default function LiveCameraFeed({
         playsInline
         muted
         className={`w-full h-full object-cover transition-opacity duration-300 ${
-          isCameraOff || error || isLoading || hideSelfView ? 'opacity-0' : 'opacity-100'
+          isCameraOff || error || isLoading ? 'opacity-0' : 'opacity-100'
         }`}
       />
 

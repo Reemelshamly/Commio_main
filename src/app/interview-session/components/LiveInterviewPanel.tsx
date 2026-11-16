@@ -15,6 +15,9 @@ import {
   Radio,
   Loader2,
   Sparkles,
+  Camera,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { ASR_ENGINE_LABELS, toBackendAsrEngine } from '../types';
@@ -62,6 +65,9 @@ export default function LiveInterviewPanel({
   const [showHint, setShowHint] = useState(false);
   const [answer, setAnswer] = useState('');
   const [currentQuestion, setCurrentQuestion] = useState<LiveQuestion | null>(null);
+  const [conversationTurns, setConversationTurns] = useState<ConversationTurn[]>([]);
+  const [isCameraCollapsed, setIsCameraCollapsed] = useState(false);
+  const [isHistoryExpanded, setIsHistoryExpanded] = useState(false);
   const [isLoadingQuestion, setIsLoadingQuestion] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -111,7 +117,6 @@ export default function LiveInterviewPanel({
   // candidate. Held in state, not a ref, so the call republishes when the
   // camera stream is (re)created.
   const [agentMediaStream, setAgentMediaStream] = useState<MediaStream | null>(null);
-  const [agentCallError, setAgentCallError] = useState<string | null>(null);
 
   const agentCredentials = useMemo(
     () =>
@@ -130,11 +135,13 @@ export default function LiveInterviewPanel({
   const asrEngine = practice.asrEngine ?? 'elevenlabs';
   const speechEngineLabel = ASR_ENGINE_LABELS[asrEngine] ?? 'Speech engine';
 
-  console.info(`[LiveInterviewPanel] speech engine=${asrEngine} (captions=backend)`);
+  useEffect(() => {
+    console.info(`[LiveInterviewPanel] speech engine=${asrEngine} (captions=backend)`);
+  }, [asrEngine]);
 
   /** Websocket origin of the FastAPI backend, derived from its HTTP URL. */
   const backendWsBase = () =>
-    (import.meta.env.VITE_COMMIO_BACKEND_URL || 'http://127.0.0.1:8000')
+    (import.meta.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000')
       .replace(/^http/, 'ws')
       .replace(/\/+$/, '');
 
@@ -338,7 +345,7 @@ export default function LiveInterviewPanel({
 
       let socketUrl: string;
       if (asrEngine === 'elevenlabs') {
-        const tokenResponse = await fetch('/api/transcribe/live', {
+        const tokenResponse = await fetch('/api/transcribe/live-token', {
           cache: 'no-store',
         });
         const tokenResult = (await tokenResponse.json()) as {
@@ -561,6 +568,7 @@ export default function LiveInterviewPanel({
           // Surfacing it as a hard error made the panel look broken when only
           // one window had failed.
           console.warn('[Live transcription]', message.error);
+          setSpeechError(message.error);
         } else if (message.message_type === 'transcription_complete') {
           // Kept for compatibility with older transcription servers.
         }
@@ -624,6 +632,7 @@ export default function LiveInterviewPanel({
           questionNumber: result.response?.questionNumber || 1,
         });
         conversationRef.current = [{ role: 'interviewer', content: question }];
+        setConversationTurns(conversationRef.current);
         getTelemetryStore().addTranscriptSegment(question, 'interviewer');
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Failed to start interview';
@@ -655,10 +664,10 @@ export default function LiveInterviewPanel({
     return `${m}:${sec}`;
   };
 
-  const finishSessionWithVideo = async () => {
+  const finishSessionWithVideo = async (finalAnswer = answer) => {
     const store = getTelemetryStore();
-    if (answer.trim()) {
-      store.addTranscriptSegment(answer.trim(), 'candidate');
+    if (finalAnswer.trim()) {
+      store.addTranscriptSegment(finalAnswer.trim(), 'candidate');
     }
     store.stop();
     const telemetry = {
@@ -720,20 +729,24 @@ export default function LiveInterviewPanel({
       }
     }
 
-    conversationRef.current = [...conversationRef.current, { role: 'candidate', content: answer }];
-    getTelemetryStore().addTranscriptSegment(answer, 'candidate');
+    const submittedConversation = [
+      ...conversationRef.current,
+      { role: 'candidate' as const, content: answer },
+    ];
 
     try {
       const result = await answerInterviewRequest(interviewContext, {
         currentQuestion: currentQuestion.text,
         answer,
         questionNumber: currentQuestion.questionNumber,
-        conversation: conversationRef.current,
+        conversation: submittedConversation,
       });
 
       if (result.response?.type === 'complete' || !result.response?.question) {
+        conversationRef.current = submittedConversation;
+        setConversationTurns(submittedConversation);
         toast.success('Interview complete. Preparing your recording and transcript…');
-        setTimeout(finishSessionWithVideo, 800);
+        setTimeout(() => finishSessionWithVideo(answer), 800);
         return;
       }
 
@@ -745,9 +758,11 @@ export default function LiveInterviewPanel({
         questionNumber: result.response.questionNumber || currentQuestion.questionNumber + 1,
       });
       conversationRef.current = [
-        ...conversationRef.current,
+        ...submittedConversation,
         { role: 'interviewer', content: nextQuestion },
       ];
+      setConversationTurns(conversationRef.current);
+      getTelemetryStore().addTranscriptSegment(answer, 'candidate');
       getTelemetryStore().addTranscriptSegment(nextQuestion, 'interviewer');
       setAnswer('');
       committedSpeechRef.current = '';
@@ -780,9 +795,15 @@ export default function LiveInterviewPanel({
 
   const handleEndSessionConfirmed = () => {
     if (timerRef.current) clearInterval(timerRef.current);
-    if (isSpeechListening) stopLiveTranscription();
     toast.success('Interview ended. Preparing your recording and transcript…');
-    setTimeout(finishSessionWithVideo, 1000);
+    setTimeout(() => {
+      void (async () => {
+        const finalAnswer = isSpeechListening
+          ? await flushAndStopTranscription()
+          : answer;
+        await finishSessionWithVideo(finalAnswer);
+      })();
+    }, 1000);
   };
 
   const aiStateBadgeConfig: Record<AIState, { label: string; cls: string }> = {
@@ -823,30 +844,40 @@ export default function LiveInterviewPanel({
     : 'Analysing';
 
   const faceDetected = videoTelemetry?.faceVisible ?? false;
+  const questionNumber = currentQuestion?.questionNumber ?? 1;
+  const progressPercent =
+    practice.questionCount > 0
+      ? Math.min(100, (questionNumber / practice.questionCount) * 100)
+      : 0;
+  const lastConversationTurn = conversationTurns[conversationTurns.length - 1];
+  const historyTurns =
+    lastConversationTurn?.role === 'interviewer'
+      ? conversationTurns.slice(0, -1)
+      : conversationTurns;
 
   return (
     <div className="space-y-4 animate-fade-in max-w-[1440px] mx-auto">
-      {/* Top Bar */}
-      <div className="card px-5 py-3 flex items-center justify-between border-border shadow-xs">
-        <div className="flex items-center gap-4">
+      <header className="card px-5 py-3 flex flex-wrap items-center justify-between gap-3 border-border shadow-xs">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-negative animate-ping" />
             <span className="font-mono-data text-sm font-bold text-foreground">
               {formatTime(elapsedSeconds)}
             </span>
+            <span className="text-xs text-muted-foreground">Elapsed</span>
           </div>
-          <span className="text-muted-foreground text-xs">•</span>
-          <span className="text-xs font-semibold text-foreground">
-            Question {currentQuestion?.questionNumber || 1} of {practice.questionCount}
+          <span className="badge-info text-xs capitalize">
+            {practice.interviewType.replace('-', ' ')} interview
           </span>
-          <span className="text-muted-foreground text-xs hidden sm:inline">•</span>
-          <span className="badge-info text-xs capitalize hidden sm:inline">
-            {practice.interviewType} Interview
+          <span className="max-w-[280px] truncate rounded-full border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+            {practice.targetRole}
+            {practice.company ? ` · ${practice.company}` : ''}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setIsPaused((p) => !p)}
             className="btn-ghost gap-1.5 text-xs py-1.5 px-3"
           >
@@ -855,14 +886,15 @@ export default function LiveInterviewPanel({
           </button>
 
           <button
+            type="button"
             onClick={() => setShowEndConfirm(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-negative/10 border border-negative/20 text-negative text-xs font-semibold hover:bg-negative/20 transition-colors"
           >
             <Square size={13} />
-            End Interview
+            End interview
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Keeps the candidate joined to the call the backend agent is in, and
           plays the agent's voice. Renders no visible UI. */}
@@ -870,279 +902,276 @@ export default function LiveInterviewPanel({
         credentials={agentCredentials}
         mediaStream={agentMediaStream}
         onCustomEvent={handleAgentEvent}
-        onStatusChange={({ error }) => setAgentCallError(error)}
       />
-      {agentCallError && (
-        <p className="rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm text-warning" role="alert">
-          The AI voice connection could not join the call: {agentCallError} You can continue with the
-          on-screen interview and typed answers.
-        </p>
-      )}
 
-      <div className="live-interview-layout">
-        <div className="live-interview-camera card overflow-hidden border-border shadow-sm">
-          <div className="relative aspect-video bg-slate-950 w-full overflow-hidden flex items-center justify-center">
-            <LiveCameraFeed
-              className="w-full h-full"
-              overlayLabel="CANDIDATE STAGE"
-              showTimer={false}
-              onStreamReady={handleStreamReady}
-              onVideoMetrics={handleVideoMetrics}
-            />
-
-            <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-20 pointer-events-none">
-              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-white text-xs font-medium">
-                <Eye
-                  size={13}
-                  className={
-                    !faceDetected
-                      ? 'text-slate-400'
-                      : eyeContactScore >= 55
-                        ? 'text-positive'
-                        : 'text-amber-400'
-                  }
-                />
-                <span>
-                  Eye Contact:{' '}
-                  <strong
-                    className={
-                      !faceDetected
-                        ? 'text-slate-300 font-semibold'
-                        : eyeContactScore >= 55
-                          ? 'text-positive font-semibold'
-                          : 'text-amber-400 font-semibold'
-                    }
-                  >
-                    {eyeContactLabel}
-                    {videoTelemetry && faceDetected ? ` ${eyeContactScore}` : ''}
-                  </strong>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-white text-xs font-medium">
-                <Gauge
-                  size={13}
-                  className={
-                    !faceDetected
-                      ? 'text-slate-400'
-                      : postureScore >= 70
-                        ? 'text-positive'
-                        : 'text-amber-400'
-                  }
-                />
-                <span>
-                  Posture:{' '}
-                  <strong
-                    className={
-                      !faceDetected
-                        ? 'text-slate-300 font-semibold'
-                        : postureScore >= 70
-                          ? 'text-positive font-semibold'
-                          : 'text-amber-400 font-semibold'
-                    }
-                  >
-                    {postureLabel}
-                    {videoTelemetry && faceDetected ? ` ${postureScore}` : ''}
-                  </strong>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10 text-white text-xs font-medium">
-                <Radio
-                  size={13}
-                  className={`text-positive ${isSpeechListening ? 'animate-pulse' : ''}`}
-                />
-                <span>
-                  Audio:{' '}
-                  <strong
-                    className={
-                      isSpeechCatchingUp
-                        ? 'text-warning font-semibold'
-                        : 'text-positive font-semibold'
-                    }
-                  >
-                    {isSpeechListening
-                      ? isSpeechCatchingUp
-                        ? 'Catching up…'
-                        : `${speechEngineLabel} Active`
-                      : 'Mic Active'}
-                  </strong>
-                </span>
-              </div>
-            </div>
-
-            <div className="absolute bottom-3 left-4 z-20 flex items-center gap-2">
-              <div className="px-3 py-1 rounded-lg bg-black/50 backdrop-blur-sm text-white/80 text-[11px] font-medium border border-white/10">
-                {practice.targetRole} {practice.company ? `· ${practice.company}` : ''}
-              </div>
-              <span className="badge-positive text-[10px]">Live Camera Stage</span>
-            </div>
-
+      <section className="card space-y-4 border-border p-5 shadow-xs" aria-label="Current interview question">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            <Bot size={16} />
+            Current question
           </div>
-
-          <div className="px-5 py-3 border-t border-border bg-card flex items-center justify-between gap-3">
-            <div className="text-xs font-medium text-muted-foreground">Live camera interview</div>
-
-            <div className="text-xs text-muted-foreground hidden sm:block">
-              Recording Live Practice Session
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-muted-foreground">
+              Question {questionNumber} of {practice.questionCount}
+            </span>
+            {currentQuestion && <span className="badge-info text-[10px]">{currentQuestion.category}</span>}
+            <button
+              type="button"
+              onClick={() => setShowHint((hint) => !hint)}
+              disabled={!currentQuestion?.hint}
+              className="btn-ghost gap-1 px-2 py-1 text-xs disabled:opacity-50"
+            >
+              <Lightbulb size={13} className="text-amber-500" />
+              {showHint ? 'Hide hint' : 'Hint'}
+            </button>
           </div>
         </div>
 
-        <div className="live-interview-side-panel space-y-4">
-          <div className="active-question-card card p-5 border-primary/20 bg-primary/5 space-y-3 shadow-xs">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider">
-                <Bot size={16} />
-                AI Interviewer
-              </div>
-              {currentQuestion && (
-                <span className="badge-info text-[10px]">{currentQuestion.category}</span>
-              )}
-            </div>
+        <div
+          className="h-1.5 overflow-hidden rounded-full bg-muted"
+          role="progressbar"
+          aria-label="Interview progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progressPercent)}
+        >
+          <div
+            className="h-full rounded-full bg-primary transition-all duration-300"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
 
-            {isLoadingQuestion ? (
-              <div className="flex items-center gap-2 text-sm text-muted-foreground py-4">
-                <Loader2 size={16} className="animate-spin" />
-                Generating interview question…
-              </div>
-            ) : loadError ? (
-              <p className="text-sm text-negative leading-relaxed">{loadError}</p>
-            ) : (
-              <h2 className="text-base font-semibold text-foreground leading-snug">
-                "{currentQuestion?.text}"
+        {isLoadingQuestion ? (
+          <div className="flex items-center gap-2 py-2 text-sm text-muted-foreground" role="status">
+            <Loader2 size={16} className="animate-spin" />
+            Generating your first question…
+          </div>
+        ) : loadError ? (
+          <p className="text-sm leading-relaxed text-negative" role="alert">{loadError}</p>
+        ) : (
+          <h1 id="live-current-question" className="text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+            {currentQuestion?.text}
+          </h1>
+        )}
+
+        {showHint && currentQuestion?.hint && (
+          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3 text-sm">
+            <p className="text-muted-foreground">{currentQuestion.hint}</p>
+          </div>
+        )}
+      </section>
+
+      <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-5">
+        <section
+          className="live-speech-card card space-y-4 border-border p-5 shadow-xs"
+          aria-labelledby="live-answer-heading"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 id="live-answer-heading" className="text-base font-semibold text-foreground">
+                Your answer
               </h2>
-            )}
-
-            {showHint && currentQuestion?.hint && (
-              <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-foreground space-y-1 animate-fade-in">
-                <span className="font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                  <Lightbulb size={13} /> Question Context:
-                </span>
-                <p className="text-muted-foreground">{currentQuestion.hint}</p>
-              </div>
-            )}
+              <p className="mt-1 text-xs text-muted-foreground">
+                Speak naturally or type your response.
+              </p>
+            </div>
+            <span
+              className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${aiStateBadgeConfig[aiState].cls}`}
+            >
+              {aiStateBadgeConfig[aiState].label}
+            </span>
           </div>
 
-          {/* Live Speech-to-Text Transcript Box */}
-          <div className="live-speech-card card p-5 space-y-3 border-border shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Live Speech Transcript
-              </span>
-              <span className="flex items-center gap-2">
-                <span
-                  className="px-2 py-0.5 rounded-full text-[11px] font-medium border border-border text-muted-foreground"
-                  title="Speech engine selected in setup"
-                >
-                  {speechEngineLabel}
-                </span>
-                <span
-                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${aiStateBadgeConfig[aiState].cls}`}
-                >
-                  {aiStateBadgeConfig[aiState].label}
-                </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/40 p-2.5">
+            <div className="flex items-center gap-2 text-xs">
+              <span
+                className={`h-2 w-2 rounded-full ${isSpeechListening ? 'animate-ping bg-positive' : 'bg-muted-foreground'}`}
+              />
+              <span className="font-medium text-foreground">
+                {isSpeechListening
+                  ? isSpeechCatchingUp
+                    ? `${speechEngineLabel} catching up…`
+                    : `${speechEngineLabel} listening…`
+                  : `${speechEngineLabel} off`}
               </span>
             </div>
+            <button
+              type="button"
+              onClick={toggleSpeechRecognition}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-all ${
+                isSpeechListening
+                  ? 'bg-negative text-white shadow-xs'
+                  : 'bg-primary text-white shadow-xs hover:bg-primary/90'
+              }`}
+            >
+              <Sparkles size={12} />
+              {isSpeechListening ? `Stop ${speechEngineLabel}` : `Start ${speechEngineLabel}`}
+            </button>
+          </div>
+          {speechError && (
+            <p className="text-xs leading-relaxed text-negative" role="alert">{speechError}</p>
+          )}
+          {!speechSupported && (
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Live transcription needs microphone permission and a reachable {speechEngineLabel} service.
+              You can still type your answer.
+            </p>
+          )}
 
-            <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/40 border border-border">
-              <div className="flex items-center gap-2 text-xs">
-                <span
-                  className={`w-2 h-2 rounded-full ${isSpeechListening ? 'bg-positive animate-ping' : 'bg-muted-foreground'}`}
-                />
-                <span className="text-foreground font-medium text-[11px]">
-                  {isSpeechListening ? `${speechEngineLabel} listening…` : 'Mic Speech-to-Text Off'}
-                </span>
-              </div>
+          <textarea
+            aria-label="Your interview answer"
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            disabled={isLoadingQuestion || isSubmitting || !currentQuestion}
+            placeholder={
+              isSpeechListening
+                ? 'Speak into your mic — your words will appear here…'
+                : 'Type your answer here…'
+            }
+            className="input-field min-h-[180px] resize-y text-sm leading-relaxed font-sans"
+          />
+
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={toggleSpeechRecognition}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all ${
-                  isSpeechListening
-                    ? 'bg-negative text-white shadow-xs'
-                    : 'bg-primary text-white shadow-xs hover:bg-primary/90'
-                }`}
-              >
-                <Sparkles size={12} />
-                {isSpeechListening ? `Stop ${speechEngineLabel}` : `Start ${speechEngineLabel}`}
-              </button>
-            </div>
-            {speechError && (
-              <p className="text-[11px] leading-relaxed text-negative" role="alert">
-                {speechError}
-              </p>
-            )}
-            {!speechSupported && (
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
-                Live transcription requires microphone permission and a reachable{' '}
-                {speechEngineLabel} service. You can still type your answer below.
-              </p>
-            )}
-
-            <textarea
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-              disabled={isLoadingQuestion || isSubmitting || !currentQuestion}
-              placeholder={
-                isSpeechListening
-                  ? 'Speak into your mic — your spoken words will appear here live in real-time (Arabic/English)…'
-                  : 'Speak into your mic or type your answer here…'
-              }
-              className="input-field resize-none min-h-[110px] text-xs leading-relaxed font-sans"
-            />
-          </div>
-
-          {/* Controls */}
-          <div className="live-session-controls card p-4 space-y-2.5 border-border shadow-xs">
-            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-              Session Controls
-            </p>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={handleNextQuestion}
-                disabled={isLoadingQuestion || isSubmitting || !answer.trim()}
-                className="btn-primary py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs disabled:opacity-50"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 size={14} className="animate-spin" /> Evaluating…
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle2 size={14} /> End Answer
-                  </>
-                )}
-              </button>
-
-              <button
-                onClick={() => setShowHint((h) => !h)}
-                className="btn-secondary py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5"
-              >
-                <Lightbulb size={14} className="text-amber-500" />
-                {showHint ? 'Hide Hint' : 'Request Hint'}
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 pt-1">
-              <button
                 onClick={handleSkipQuestion}
                 disabled={isLoadingQuestion || isSubmitting}
-                className="btn-ghost py-2 text-xs text-muted-foreground hover:text-foreground flex items-center justify-center gap-1"
+                className="btn-ghost py-2 text-xs text-muted-foreground hover:text-foreground"
               >
-                <SkipForward size={13} /> Skip Question
+                <SkipForward size={13} /> Skip question
               </button>
+              {isSubmitting && (
+                <span className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+                  <Loader2 size={13} className="animate-spin" />
+                  Evaluating answer…
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handleNextQuestion}
+              disabled={isLoadingQuestion || isSubmitting || !answer.trim()}
+              className="btn-primary w-full py-2.5 text-sm font-semibold shadow-xs disabled:opacity-50 sm:w-auto"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 size={14} className="animate-spin" /> Evaluating…
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 size={14} /> Submit answer
+                </>
+              )}
+            </button>
+          </div>
+        </section>
 
-              <button
-                onClick={() => setShowEndConfirm(true)}
-                className="btn-ghost py-2 text-xs text-negative hover:bg-negative/10 flex items-center justify-center gap-1"
+        <section
+          className={`card flex w-full flex-col overflow-hidden border-border shadow-xs ${
+            isCameraCollapsed ? 'md:self-start' : 'md:self-stretch'
+          }`}
+          aria-label="Camera preview"
+        >
+          <div className="flex items-center justify-between gap-2 p-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
+              <Camera size={14} />
+              Camera
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsCameraCollapsed((collapsed) => !collapsed)}
+              aria-expanded={!isCameraCollapsed}
+              aria-controls="live-camera-preview"
+              className="btn-ghost gap-1 px-2 py-1 text-[11px]"
+            >
+              {isCameraCollapsed ? 'Show' : 'Hide'}
+              {isCameraCollapsed ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
+            </button>
+          </div>
+
+          <div
+            id="live-camera-preview"
+            className={isCameraCollapsed ? 'hidden' : 'flex min-h-0 flex-1 flex-col'}
+          >
+            <div className="relative min-h-[220px] flex-1 overflow-hidden bg-slate-950">
+              <LiveCameraFeed
+                className="absolute inset-0 h-full w-full rounded-none border-0 shadow-none"
+                overlayLabel="LIVE"
+                showTimer={false}
+                onStreamReady={handleStreamReady}
+                onVideoMetrics={handleVideoMetrics}
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-1 border-t border-border px-2 py-2 text-[10px] text-muted-foreground">
+              <span className="flex min-w-0 items-center gap-1 truncate" title={`Eye contact: ${eyeContactLabel}`}>
+                <Eye size={11} className={faceDetected && eyeContactScore >= 55 ? 'text-positive' : 'text-muted-foreground'} />
+                {eyeContactLabel}
+              </span>
+              <span className="flex min-w-0 items-center gap-1 truncate" title={`Posture: ${postureLabel}`}>
+                <Gauge size={11} className={faceDetected && postureScore >= 70 ? 'text-positive' : 'text-muted-foreground'} />
+                {postureLabel}
+              </span>
+              <span
+                className="flex min-w-0 items-center gap-1 truncate"
+                title={isSpeechCatchingUp ? 'Transcription is catching up' : speechEngineLabel}
               >
-                <Square size={13} /> End Interview
-              </button>
+                <Radio size={11} className={isSpeechListening ? 'animate-pulse text-positive' : 'text-muted-foreground'} />
+                {isSpeechListening ? (isSpeechCatchingUp ? 'Catching up' : 'Listening') : 'Mic off'}
+              </span>
             </div>
           </div>
-        </div>
+        </section>
       </div>
+
+      {historyTurns.length > 0 && (
+        <section className="card border-border shadow-xs" aria-label="Previous interview exchanges">
+          <button
+            type="button"
+            onClick={() => setIsHistoryExpanded((expanded) => !expanded)}
+            aria-expanded={isHistoryExpanded}
+            aria-controls="live-interview-history"
+            className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left"
+          >
+            <span className="text-sm font-semibold text-foreground">
+              Previous exchanges
+              <span className="ml-2 text-xs font-normal text-muted-foreground">
+                {Math.ceil(historyTurns.length / 2)}
+              </span>
+            </span>
+            {isHistoryExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </button>
+          {isHistoryExpanded && (
+            <div id="live-interview-history" className="space-y-4 border-t border-border p-5">
+              {historyTurns.map((turn, index) => {
+                const isInterviewer = turn.role === 'interviewer';
+                const wasSkipped = turn.content === '(Candidate skipped this question.)';
+                return (
+                  <div
+                    key={`${turn.role}-${index}`}
+                    className={`flex ${isInterviewer ? 'justify-start' : 'justify-end'}`}
+                  >
+                    <article
+                      className={`w-fit max-w-[88%] rounded-xl border px-4 py-3 ${
+                        isInterviewer
+                          ? 'border-border bg-muted/50'
+                          : 'border-primary/20 bg-primary/10'
+                      }`}
+                    >
+                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        {isInterviewer ? 'Interviewer' : 'You'}
+                      </p>
+                      <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
+                        {wasSkipped ? 'Skipped this question.' : turn.content}
+                      </p>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Confirm End Modal */}
       {showEndConfirm && (

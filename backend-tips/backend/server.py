@@ -123,11 +123,7 @@ def _select_device() -> tuple[str, str]:
         if not _cuda_runtime_available():
             return "cpu", compute_type or "int8"
         chosen = compute_type or "float16"
-        try:
-            _load_on_device(TIPS_MODEL_NAME, "cuda", chosen)
-            return "cuda", chosen
-        except Exception as error:
-            print(f"GPU requested but unavailable ({type(error).__name__}: {error}); using CPU")
+        return "cuda", chosen
 
     if requested == "cpu":
         return "cpu", compute_type or "int8"

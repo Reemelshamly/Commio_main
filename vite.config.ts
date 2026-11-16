@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
     'http://localhost:3000'
 
   return {
+    envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

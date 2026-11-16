@@ -31,6 +31,7 @@ from agents.speech_processor import (
     _drop_repeated_prefix,
     _normalize_for_match,
     _resolve_language,
+    _transcribe_faster_whisper,
 )
 from utils.audio_utils import (
     AudioError,
@@ -180,6 +181,37 @@ class TestSpeechConfig:
     def test_model_is_not_loaded_eagerly(self):
         processor = SpeechProcessor(SpeechConfig.from_env())
         assert processor.is_loaded is False
+
+
+class TestFasterWhisperAdapter:
+    def test_normalizes_mapping_segments_and_info(self, monkeypatch, tmp_path):
+        from types import SimpleNamespace
+
+        import faster_whisper
+
+        class FakeWhisperModel:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def transcribe(self, *_args, **_kwargs):
+                return iter(
+                    [
+                        {"start": 0.0, "end": 1.0, "text": "First segment."},
+                        SimpleNamespace(start=1.0, end=2.0, text=" Second segment. "),
+                    ]
+                ), {"duration": 2.0, "language": "en"}
+
+        monkeypatch.setattr(faster_whisper, "WhisperModel", FakeWhisperModel)
+        monkeypatch.setenv("COMMIO_FASTER_WHISPER_MODEL", "fake-model")
+        monkeypatch.setenv("COMMIO_FASTER_WHISPER_DEVICE", "cpu")
+        monkeypatch.setenv("COMMIO_FASTER_WHISPER_COMPUTE_TYPE", "int8")
+
+        result = _transcribe_faster_whisper("session-id", tmp_path / "audio.wav")
+
+        assert result.text == "First segment. Second segment."
+        assert result.duration_seconds == 2.0
+        assert result.language == "en"
+        assert [segment["start"] for segment in result.segments] == [0.0, 1.0]
 
 
 # ─── Audio normalization ──────────────────────────────────────────────────

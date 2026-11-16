@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Toaster } from 'sonner';
+import { Menu } from 'lucide-react';
 import LiveInterviewPanel from '../app/interview-session/components/LiveInterviewPanel';
 import {
   PostInterviewReport,
@@ -14,6 +15,12 @@ import {
   toSharedLiveReport,
   toSharedLiveTranscript,
 } from '../lib/personal-interviews';
+import {
+  uploadRecording,
+  startSessionAnalysis,
+  getSessionAnalysis,
+  type LiveTranscriptPayload,
+} from '@/lib/api-client';
 import '../styles/live-session.css';
 
 interface StoredLiveSession {
@@ -36,6 +43,7 @@ interface StoredLiveSession {
     interviewType?: string;
     questionCount?: number;
     difficulty?: string;
+    asrEngine?: PracticeSession['asrEngine'];
   };
 }
 
@@ -58,42 +66,30 @@ interface LiveQuestionAnalysis {
   question: string;
   category: string;
   candidate_answer: string;
-  communication_score: number;
-  content_score: number;
-  technical_relevance_score: number;
+  communication_score: number | null;
+  content_score: number | null;
+  technical_relevance_score: number | null;
   ai_feedback: string;
+  feedback_evidence?: string;
+  feedback_strength?: string;
+  feedback_improvement?: string;
+  feedback_next_step?: string;
+  body_language_observation?: string;
+  star_breakdown?: {
+    situation: boolean;
+    task: boolean;
+    action: boolean;
+    result: boolean;
+  };
 }
 
 export interface LiveAnalysisReport {
-  overall_score: number;
-  kpi_scores: Record<string, number>;
+  overall_score: number | null;
+  kpi_scores: Record<string, number | null>;
   tips_verdict?: {
     verdict: string;
     confidence: string;
     reason: string;
-  };
-  cv_coverage?: {
-    available: boolean;
-    reason?: string;
-    coverage_ratio: number;
-    summary: {
-      total: number;
-      discussed: number;
-      not_discussed: number;
-      not_judged: number;
-    };
-    items: {
-      id: string;
-      kind: string;
-      label: string;
-      detail: string;
-      covered: boolean;
-      generic: boolean;
-      score: number;
-      matched_terms: string[];
-      question: string | null;
-      answer_excerpt: string | null;
-    }[];
   };
   summary: string;
   strengths: string[];
@@ -172,70 +168,113 @@ async function analyzeLiveSession(
   }
 
   const transcript = createLiveTranscript(telemetry);
-  const formData = new FormData();
-  const recording = await fetch(recordingUrl);
-  if (!recording.ok) {
+  const recordingResponse = await fetch(recordingUrl);
+  if (!recordingResponse.ok) {
     throw new Error('The interview recording could not be read for analysis.');
   }
-  const recordingBlob = await recording.blob();
-  formData.append(
-    'file',
-    new File([recordingBlob], 'interview-recording.webm', {
-      type: recordingBlob.type || 'video/webm',
-    }),
-  );
-  formData.append('sessionId', sessionId);
-  formData.append('cvText', practice.cv?.text || '');
-  formData.append('jobDescription', practice.jobDescription?.text || '');
-  formData.append('transcript', JSON.stringify(transcript));
-
-  const response = await fetch('/api/live-session/analyze', {
-    method: 'POST',
-    body: formData,
+  const recordingBlob = await recordingResponse.blob();
+  const file = new File([recordingBlob], 'interview-recording.webm', {
+    type: recordingBlob.type || 'video/webm',
   });
-  const payload: unknown = await response.json().catch(() => null);
-  if (!response.ok) {
-    const message =
-      typeof payload === 'object' &&
-      payload !== null &&
-      'error' in payload &&
-      typeof payload.error === 'string'
-        ? payload.error
-        : 'Post-interview analysis failed. Please try again.';
-    throw new Error(message);
-  }
-  if (
-    typeof payload !== 'object' ||
-    payload === null ||
-    !('report' in payload) ||
-    typeof payload.report !== 'object' ||
-    payload.report === null
-  ) {
-    throw new Error('The analysis service returned an incomplete report.');
+
+  const transcriptPayload: LiveTranscriptPayload = {
+    interviewer: transcript.interviewer.map((seg) => ({
+      start_sec: seg.start_sec,
+      end_sec: seg.end_sec,
+      text: seg.text,
+    })),
+    candidate: transcript.candidate.map((seg) => ({
+      start_sec: seg.start_sec,
+      end_sec: seg.end_sec,
+      text: seg.text,
+    })),
+  };
+
+  const uploadResult = await uploadRecording(sessionId, file, practice.jobDescription?.text || '', {
+    transcript: transcriptPayload,
+    cvText: practice.cv?.text || '',
+  });
+
+  await startSessionAnalysis(sessionId, {
+    recordingPath: uploadResult.recordingPath,
+    candidateAudioPath: uploadResult.candidateAudioPath,
+    interviewerAudioPath: uploadResult.interviewerAudioPath,
+    jdPath: uploadResult.jdPath,
+    cvPath: uploadResult.cvPath,
+    transcriptPath: uploadResult.transcriptPath,
+  });
+
+  const analysisResponse = await getSessionAnalysis(sessionId);
+
+  if (analysisResponse.status !== 'completed' || !analysisResponse.analysis) {
+    throw new Error(
+      analysisResponse.error?.message || 'The completed report could not be loaded.',
+    );
   }
 
-  const report = payload.report as Partial<LiveAnalysisReport>;
-  if (
-    typeof report.overall_score !== 'number' ||
-    typeof report.summary !== 'string' ||
-    !Array.isArray(report.questions_analysis)
-  ) {
-    throw new Error('The analysis service returned an invalid report.');
+  const result = analysisResponse.analysis as {
+    overall_score?: number | null;
+    kpi_scores?: Record<string, number | null>;
+    tips_verdict?: { verdict: string; confidence: string; reason: string };
+    summary: string;
+    strengths: string[];
+    improvements: string[];
+    coaching_recommendations: string[];
+    question_results?: Array<{
+      id: string;
+      question: string;
+      category: string;
+      candidateAnswer: string;
+      communicationScore: number | null;
+      contentScore: number | null;
+      technicalRelevanceScore: number | null;
+      bodyLanguageObservation: string;
+      aiFeedback: string;
+      feedbackEvidence?: string;
+      feedbackStrength?: string;
+      feedbackImprovement?: string;
+      feedbackNextStep?: string;
+      starBreakdown?: {
+        situation: boolean;
+        task: boolean;
+        action: boolean;
+        result: boolean;
+      };
+    }>;
+  };
+
+  if (!result.question_results?.length) {
+    throw new Error('The analysis service returned no question results.');
   }
+
   return {
-    overall_score: report.overall_score,
-    kpi_scores: report.kpi_scores || {},
-    tips_verdict: report.tips_verdict || {
+    overall_score: result.overall_score ?? null,
+    kpi_scores: result.kpi_scores || {},
+    tips_verdict: result.tips_verdict || {
       verdict: 'UNKNOWN',
       confidence: 'unknown',
-      reason: report.summary,
+      reason: result.summary,
     },
-    cv_coverage: report.cv_coverage,
-    summary: report.summary,
-    strengths: report.strengths || [],
-    improvements: report.improvements || [],
-    coaching_recommendations: report.coaching_recommendations || [],
-    questions_analysis: report.questions_analysis,
+    summary: result.summary,
+    strengths: result.strengths || [],
+    improvements: result.improvements || [],
+    coaching_recommendations: result.coaching_recommendations || [],
+    questions_analysis: result.question_results.map((q) => ({
+      id: q.id,
+      question: q.question,
+      category: q.category,
+      candidate_answer: q.candidateAnswer,
+      communication_score: q.communicationScore,
+      content_score: q.contentScore,
+      technical_relevance_score: q.technicalRelevanceScore,
+      ai_feedback: q.aiFeedback,
+      feedback_evidence: q.feedbackEvidence,
+      feedback_strength: q.feedbackStrength,
+      feedback_improvement: q.feedbackImprovement,
+      feedback_next_step: q.feedbackNextStep,
+      body_language_observation: q.bodyLanguageObservation,
+      star_breakdown: q.starBreakdown,
+    })),
   };
 }
 
@@ -307,7 +346,8 @@ function readStoredSession(sessionId: string): {
       : 'intermediate',
     interviewFocus: [],
     inputMode: 'live',
-    asrEngine: 'whisper',
+    asrEngine:
+      stored.config?.asrEngine === 'elevenlabs' ? 'elevenlabs' : 'elevenlabs',
     evaluationCriteria: stored.job?.evaluationCriteria,
   };
 
@@ -587,8 +627,25 @@ export function LiveSession() {
   }
 
   return (
-    <main className={`live-session-root${organizationSession ? ' org-live-session-root' : ''}`}>
-      <Toaster richColors position="top-center" />
+    <div className={organizationSession ? undefined : 'app live-session-app'}>
+      {!organizationSession && <BackgroundWaves />}
+      {!organizationSession && <Sidebar />}
+      <main
+        className={`live-session-root${organizationSession ? ' org-live-session-root' : ' min-w-0 flex-1'}`}
+      >
+        <Toaster richColors position="top-center" />
+        {!organizationSession && (
+          <div className="live-session-mobile-nav">
+            <button
+              type="button"
+              aria-label="Open navigation"
+              onClick={() => document.body.classList.add('sidebar-open')}
+            >
+              <Menu size={17} />
+              <span>Menu</span>
+            </button>
+          </div>
+        )}
       {organizationSession && (
         <OrganizationSessionHeader
           session={orgSession}
@@ -695,7 +752,8 @@ export function LiveSession() {
           </div>
         </section>
       )}
-    </main>
+      </main>
+    </div>
   );
 }
 

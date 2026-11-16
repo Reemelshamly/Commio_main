@@ -1,6 +1,4 @@
 import { NextResponse } from 'next/server';
-import { buildCvCoverage } from '@/lib/cv-coverage';
-import type { TipsQAPair } from '@/lib/tips/types';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -68,8 +66,6 @@ export async function POST(request: Request): Promise<NextResponse> {
       );
     }
 
-    const cvText = formData.get('cvText');
-    const sessionId = formData.get('sessionId');
     const report = body.report as {
       questions_analysis?: {
         id?: string;
@@ -92,31 +88,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         { status: 502 }
       );
     }
-    const qaPairs: TipsQAPair[] = (report.questions_analysis ?? []).map((question, index) => ({
-      question_id: question.id || `Q${index + 1}`,
-      question_text: question.question || '',
-      question_start_time: 0,
-      question_end_time: 0,
-      answer: {
-        start_time: 0,
-        end_time: 0,
-        segment_ids: [],
-        text: question.candidate_answer || '',
-      },
-    }));
-    const cvCoverage = buildCvCoverage(
-      typeof sessionId === 'string' ? sessionId : 'live-session',
-      typeof cvText === 'string' ? cvText : '',
-      qaPairs,
-    );
 
-    return NextResponse.json({
-      ...body,
-      report: {
-        ...report,
-        cv_coverage: cvCoverage,
-      },
-    });
+    return NextResponse.json(body);
   } catch (error) {
     console.error('[live-session/analyze] Could not reach analysis backend:', error);
     const timedOut = error instanceof Error && error.name === 'TimeoutError';

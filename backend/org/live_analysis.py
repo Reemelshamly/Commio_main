@@ -298,16 +298,23 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     return values
 
 
-def _number(value: Any) -> float:
+def _optional_number(value: Any) -> float | None:
+    if value is None:
+        return None
     try:
         number = float(value)
     except (TypeError, ValueError):
-        return 0.0
-    return number if math.isfinite(number) else 0.0
+        return None
+    return number if math.isfinite(number) else None
 
 
-def _scaled_average(values: list[Any]) -> int:
-    return round(sum(_number(value) for value in values) / len(values) * 10) if values else 0
+def _scaled_score(value: Any) -> int | None:
+    number = _optional_number(value)
+    return round(number * 10) if number is not None else None
+
+
+def _scaled_average(values: list[Any]) -> int | None:
+    return round(sum(values) / len(values) * 10) if values else None
 
 
 def _build_summary_report(output_dir: Path) -> dict[str, Any]:
@@ -333,17 +340,18 @@ def _build_summary_report(output_dir: Path) -> dict[str, Any]:
         for item in checkpoints
         if isinstance(item.get("competency_scores"), dict)
     ]
-    scores = {
-        key: [_number(item.get(key)) for item in competency]
-        for key in (
-            "communication_clarity",
-            "technical_depth",
-            "system_design",
-            "production_experience",
-        )
-    }
-    behavior_segments = behavior.get("segments")
-    behavior_segments = behavior_segments if isinstance(behavior_segments, list) else []
+    scores = {}
+    for key in (
+        "communication_clarity",
+        "technical_depth",
+        "system_design",
+        "production_experience",
+    ):
+        scores[key] = [
+            score
+            for item in competency
+            if (score := _optional_number(item.get(key))) is not None
+        ]
     visual = behavior.get("visual_analysis")
     visual = visual if isinstance(visual, dict) else {}
     communication_analysis = behavior.get("communication_analysis")
@@ -353,76 +361,68 @@ def _build_summary_report(output_dir: Path) -> dict[str, Any]:
     communication_average = (
         sum(scores["communication_clarity"]) / len(scores["communication_clarity"])
         if scores["communication_clarity"]
-        else 0.0
+        else None
     )
-    if communication_analysis:
+    delivery_score = _optional_number(communication_analysis.get("delivery_score"))
+    if communication_average is not None and delivery_score is not None:
         communication = round(
-            (
-                communication_average * 0.6
-                + _number(communication_analysis.get("delivery_score")) * 0.4
-            )
-            * 10
+            (communication_average * 0.6 + delivery_score * 0.4) * 10
         )
+    elif communication_average is not None:
+        communication = _scaled_score(communication_average)
+    elif delivery_score is not None:
+        communication = _scaled_score(delivery_score)
     else:
-        communication = round(communication_average * 10)
+        communication = None
 
-    face_scores = [
-        _number(segment.get("video_metrics", {}).get("face_presence_ratio"))
-        for segment in behavior_segments
-        if isinstance(segment, dict) and isinstance(segment.get("video_metrics"), dict)
-    ]
     relevance_scores = [
-        _number(entry.get("relevance_score"))
+        score
         for entry in relevance
-        if isinstance(entry.get("relevance_score"), (int, float))
+        if (score := _optional_number(entry.get("relevance_score"))) is not None
     ]
     checkpoint_relevance = [
-        _number(entry.get("relevance_score"))
+        score
         for entry in checkpoints
-        if isinstance(entry.get("relevance_score"), (int, float))
+        if (score := _optional_number(entry.get("relevance_score"))) is not None
     ]
     kpis = {
         "communication": communication,
-        "body_language": (
-            round(_number(visual["body_language_score"]) * 10)
-            if "body_language_score" in visual
-            else _scaled_average(face_scores)
-        ),
+        "body_language": _scaled_score(visual.get("body_language_score")),
         "content": _scaled_average(scores["technical_depth"]),
         "structure": _scaled_average(scores["system_design"]),
         "presence": _scaled_average(scores["production_experience"]),
         "technical_relevance": _scaled_average(checkpoint_relevance or relevance_scores),
     }
-    if "eye_contact_score" in visual:
-        kpis["eye_contact"] = round(_number(visual["eye_contact_score"]) * 10)
+    if _optional_number(visual.get("eye_contact_score")) is not None:
+        kpis["eye_contact"] = _scaled_score(visual["eye_contact_score"])
 
     avg_communication = communication_average
     avg_technical = (
         sum(scores["technical_depth"]) / len(scores["technical_depth"])
         if scores["technical_depth"]
-        else 0.0
+        else None
     )
     avg_relevance = (
         sum(checkpoint_relevance or relevance_scores) / len(checkpoint_relevance or relevance_scores)
         if checkpoint_relevance or relevance_scores
-        else 0.0
+        else None
     )
     strengths = []
     improvements = []
-    coaching = ["Review transcript segments alongside the recording to refine answer structure."]
-    if avg_communication >= 0.5:
+    coaching = []
+    if avg_communication is not None and avg_communication >= 0.5:
         strengths.append("Strong communication clarity and vocal delivery.")
-    if avg_technical >= 0.4:
+    if avg_technical is not None and avg_technical >= 0.4:
         strengths.append("Solid technical depth across core role concepts.")
-    if avg_relevance >= 0.6:
+    if avg_relevance is not None and avg_relevance >= 0.6:
         strengths.append("High relevance alignment with role requirements.")
-    if avg_communication < 0.7:
+    if avg_communication is not None and avg_communication < 0.7:
         improvements.append("Work on clarifying technical explanations for broader audiences.")
         coaching.insert(0, "Practice explaining complex topics in 90 seconds or less.")
-    if avg_technical < 0.6:
+    if avg_technical is not None and avg_technical < 0.6:
         improvements.append("Deepen technical expertise in system design and production patterns.")
         coaching.insert(0, "Study production-grade deployment patterns and failure modes.")
-    if avg_relevance < 0.7:
+    if avg_relevance is not None and avg_relevance < 0.7:
         improvements.append("Better align answers with role-specific requirements.")
 
     question_results = []
@@ -443,32 +443,25 @@ def _build_summary_report(output_dir: Path) -> dict[str, Any]:
         competency_entry = checkpoint.get("competency_scores", {})
         competency_entry = competency_entry if isinstance(competency_entry, dict) else {}
         communication_score = competency_entry.get("communication_clarity")
-        if communication_score is None:
-            communication_score = relevance_entry.get("relevance_score")
-        question_id = str(qa.get("question_id") or f"Q{index + 1}")
-        try:
-            number = int(question_id.lstrip("Qq"))
-        except ValueError:
-            number = index + 1
-        category = "Introduction" if number == 1 else "Closing" if number >= 17 else "Technical"
+        relevance_score = relevance_entry.get("relevance_score")
+        if relevance_score is None:
+            relevance_score = checkpoint.get("relevance_score")
+        category = str(
+            qa.get("category") or qa.get("question_type") or "Interview question"
+        )
         question_results.append(
             {
-                "id": question_id,
+                "id": str(qa.get("question_id") or f"Q{index + 1}"),
                 "question": str(qa.get("question_text") or ""),
                 "category": category,
                 "candidate_answer": str(answer.get("text") or ""),
-                "communication_score": round(_number(communication_score) * 10),
-                "content_score": round(
-                    _number(competency_entry.get("technical_depth")) * 10
-                ),
-                "technical_relevance_score": round(
-                    _number(relevance_entry.get("relevance_score", checkpoint.get("relevance_score")))
-                    * 10
-                ),
+                "communication_score": _scaled_score(communication_score),
+                "content_score": _scaled_score(competency_entry.get("technical_depth")),
+                "technical_relevance_score": _scaled_score(relevance_score),
                 "ai_feedback": str(
                     checkpoint.get("reason")
                     or relevance_entry.get("justification")
-                    or "No detailed feedback available."
+                    or ""
                 ),
             }
         )
@@ -478,13 +471,17 @@ def _build_summary_report(output_dir: Path) -> dict[str, Any]:
         confidence = str(verdict_entry.get("confidence") or "unknown").lower()
         reason = str(verdict_entry.get("reason") or "")
         summary = f"Verdict: {verdict} ({confidence} confidence). {reason}".strip()
-        overall_score = round(_number(verdict_entry.get("overall_score")) * 10, 1)
+        raw_overall_score = _optional_number(verdict_entry.get("overall_score"))
+        overall_score = (
+            round(raw_overall_score * 10, 1)
+            if raw_overall_score is not None
+            else None
+        )
     else:
         verdict = "UNKNOWN"
         confidence = "unknown"
         reason = "No final verdict was returned."
-        values = list(kpis.values())
-        overall_score = round(sum(values) / len(values), 1) if values else 0.0
+        overall_score = None
         summary = "TIPS analysis completed without a final verdict."
 
     return {

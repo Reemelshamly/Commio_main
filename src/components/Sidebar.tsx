@@ -44,6 +44,10 @@ export const Sidebar: React.FC = () => {
   const [profileName, setProfileName] = useState("Reem Mousa");
 
   useEffect(() => {
+    document.body.classList.remove("sidebar-open");
+  }, [location.pathname]);
+
+  useEffect(() => {
     try {
       const savedProfile = JSON.parse(sessionStorage.getItem("commioProfile") || "{}");
       if (typeof savedProfile.fullName === "string" && savedProfile.fullName.trim()) {
@@ -83,7 +87,7 @@ export const Sidebar: React.FC = () => {
     const p = location.pathname.toLowerCase();
     if (p === "/" || p.includes("dashboard")) return "dashboard";
     if (p.includes("free-role-play")) return "role-play";
-    if (p.includes("interview")) return "interview";
+    if (p.includes("interview") || p.includes("live-session")) return "interview";
     if (p.includes("plan")) return "plan";
     if (p.includes("exercise")) return "exercise";
     if (p.includes("progress")) return "progress";

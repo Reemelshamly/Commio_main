@@ -415,10 +415,13 @@ class SpeechProcessor:
         error raised -- so every transcription silently loses its content while
         still reporting success. fp32 costs memory but decodes correctly.
 
-        ``COMMIO_ASR_DTYPE`` can still force ``float16`` on hardware verified to
-        handle it.
+        ``COMMIO_ASR_DTYPE`` (or the legacy ``COMMIO_ASR_COMPUTE_TYPE``) can
+        still force ``float16`` on hardware verified to handle it.
         """
-        configured = os.getenv("COMMIO_ASR_DTYPE", "").strip().lower()
+        configured = (
+            os.getenv("COMMIO_ASR_DTYPE", "")
+            or os.getenv("COMMIO_ASR_COMPUTE_TYPE", "")
+        ).strip().lower()
         if configured:
             if configured not in {"float16", "float32"}:
                 logger.warning(
@@ -872,6 +875,7 @@ def analyze_candidate_audio(
     audio_path: str | os.PathLike[str] | None = None,
     processor: Optional[SpeechProcessor] = None,
     write_outputs: bool = True,
+    asr_engine: str = "whisper",
 ) -> Dict[str, Any]:
     """Transcribe the candidate track and produce the Commio speech analysis.
 
@@ -897,7 +901,10 @@ def analyze_candidate_audio(
 
     logger.info("[Commio ASR] Session: %s", session_id)
 
-    result = processor.transcribe(source)
+    if asr_engine == "faster-whisper":
+        result = _transcribe_faster_whisper(session_id, source)
+    else:
+        result = processor.transcribe(source)
 
     samples = load_audio_array(prepared_candidate := _normalized_copy(source))
     try:
@@ -990,6 +997,91 @@ def analyze_candidate_audio(
             "speech_timeline": str(speech_timeline_path(session_id)),
         },
     }
+
+
+def _transcribe_faster_whisper(session_id: str, source: Path) -> TranscriptionResult:
+    """Transcribe using faster-whisper (CTranslate2) instead of Whisper transformers."""
+    from faster_whisper import WhisperModel
+
+    model_id = os.getenv("COMMIO_FASTER_WHISPER_MODEL", "Systran/faster-distil-whisper-large-v3")
+    device = os.getenv("COMMIO_FASTER_WHISPER_DEVICE", "cuda")
+    compute_type = os.getenv("COMMIO_FASTER_WHISPER_COMPUTE_TYPE", "float16")
+
+    logger.info("[Commio ASR] faster-whisper model: %s on %s (%s)", model_id, device, compute_type)
+
+    model = WhisperModel(model_id, device=device, compute_type=compute_type)
+    segments_iter, info = model.transcribe(
+        str(source),
+        beam_size=5,
+        word_timestamps=True,
+        vad_filter=True,
+        language=None,
+    )
+
+    segments: List[Dict[str, Any]] = []
+    text_parts: List[str] = []
+    for seg in segments_iter:
+        if isinstance(seg, dict):
+            start_value = seg.get("start", seg.get("start_sec"))
+            end_value = seg.get("end", seg.get("end_sec"))
+            segment_text = seg.get("text")
+        else:
+            start_value = getattr(seg, "start", None)
+            end_value = getattr(seg, "end", None)
+            segment_text = getattr(seg, "text", None)
+
+        try:
+            start = float(start_value)
+            end = float(end_value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise SpeechError(
+                "ASR_INVALID_SEGMENT",
+                "Faster Whisper returned a segment with invalid timestamps.",
+                details=f"Segment type: {type(seg).__name__}",
+            ) from exc
+        if not isinstance(segment_text, str):
+            raise SpeechError(
+                "ASR_INVALID_SEGMENT",
+                "Faster Whisper returned a segment with invalid text.",
+                details=f"Segment type: {type(seg).__name__}",
+            )
+
+        text = segment_text.strip()
+        segments.append(
+            {
+                "start": round(start, 3),
+                "end": round(end, 3),
+                "text": text,
+                "timestamp_source": "faster_whisper",
+            }
+        )
+        if text:
+            text_parts.append(text)
+
+    if isinstance(info, dict):
+        duration_value = info.get("duration")
+        language = info.get("language")
+    else:
+        duration_value = getattr(info, "duration", None)
+        language = getattr(info, "language", None)
+    duration = float(duration_value) if duration_value else 0.0
+    text = " ".join(text_parts).strip()
+    word_count = len(text.split()) if text else 0
+
+    logger.info("[Commio ASR] faster-whisper complete: %d words, %.1fs", word_count, duration)
+
+    return TranscriptionResult(
+        model=model_id,
+        device=device,
+        dtype=compute_type,
+        text=text,
+        segments=segments,
+        duration_seconds=duration,
+        language=language or "ar-en",
+        chunk_count=len(segments),
+        word_count=word_count,
+        timestamp_source="faster_whisper",
+    )
 
 
 def _normalized_copy(source: Path) -> PreparedAudio:

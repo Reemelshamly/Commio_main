@@ -6,8 +6,10 @@ call, so they run without the ~3 GB checkpoint.
 
 from __future__ import annotations
 
+import base64
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -108,6 +110,45 @@ class TestStatusRoutes:
         response = client.get("/api/interview/sessions")
         assert response.status_code == 200
         assert isinstance(response.json()["sessions"], list)
+
+
+class TestLiveTranscriptionSocket:
+    def test_flush_transcribes_audio_below_the_normal_window(
+        self, client, monkeypatch
+    ):
+        transcribed_sizes = []
+
+        class FakeProcessor:
+            config = SimpleNamespace(model_id="fake-model", preload=False)
+
+            def ensure_loaded(self):
+                pass
+
+            def transcribe_samples(self, samples):
+                transcribed_sizes.append(samples.size)
+                return [{"text": "final answer"}]
+
+        monkeypatch.setattr(
+            backend_main, "get_speech_processor", lambda: FakeProcessor()
+        )
+
+        with client.websocket_connect("/api/transcribe/live") as websocket:
+            assert websocket.receive_json()["message_type"] == "ready"
+            websocket.send_json(
+                {
+                    "audio_base_64": base64.b64encode(bytes(16_000)).decode("ascii")
+                }
+            )
+            websocket.send_json({"message_type": "flush"})
+
+            assert websocket.receive_json() == {
+                "message_type": "committed_transcript",
+                "text": "final answer",
+                "model": "fake-model",
+            }
+            assert websocket.receive_json()["message_type"] == "transcription_complete"
+
+        assert transcribed_sizes == [8_000]
 
 
 class TestStandaloneLiveInterviewRoutes:
@@ -315,24 +356,25 @@ class TestRecordedInterviewRoutes:
         assert status_response.json()["session_id"] == session_id
 
     @pytest.mark.parametrize(
-        "field,form,files",
+        "field,form,files,expected_status",
         [
             ("role", {"role": "", "job_description": "JD"}, {
                 "cv_file": ("cv.txt", b"CV", "text/plain"),
                 "video_file": ("video.mp4", b"video", "video/mp4"),
-            }),
+            }, 400),
             ("cv / resume", {"role": "AI Engineer", "job_description": "JD"}, {
                 "video_file": ("video.mp4", b"video", "video/mp4"),
-            }),
+            }, 400),
             ("video", {"role": "AI Engineer", "job_description": "JD"}, {
                 "cv_file": ("cv.txt", b"CV", "text/plain"),
-            }),
+            }, 202),
         ],
     )
-    def test_rejects_missing_required_input(self, client, field, form, files):
+    def test_rejects_missing_required_input(self, client, field, form, files, expected_status):
         response = client.post("/api/recorded-interviews", data=form, files=files)
-        assert response.status_code == 400
-        assert field in response.json()["detail"].lower()
+        assert response.status_code == expected_status
+        if expected_status == 400:
+            assert field in response.json()["detail"].lower()
 
     def test_rejects_invalid_session_id(self, client):
         response = client.get("/api/recorded-interviews/not-a-uuid")
@@ -379,8 +421,17 @@ class TestRecordedInterviewProcessing:
         monkeypatch.setattr(recorded_interview.subprocess, "run", run_media_command)
         monkeypatch.setattr(
             "agents.speech_processor.analyze_candidate_audio",
-            lambda _session_id, audio_path: {
-                "transcription": {"text": "I built a RAG assistant", "segments": []},
+            lambda _session_id, audio_path, **_kwargs: {
+                "transcription": {
+                    "text": "I built a RAG assistant",
+                    "segments": [
+                        {
+                            "start": 0.0,
+                            "end": 3.2,
+                            "text": "I built a RAG assistant",
+                        }
+                    ],
+                },
                 "speech_metrics": {"word_count": 5},
                 "speech_timeline": {"events": []},
             },
@@ -427,6 +478,26 @@ class TestRecordedInterviewProcessing:
         # items were discussed.
         assert Path(handoff["cv"]).is_file()
         assert Path(handoff["cv"]).read_text(encoding="utf-8").startswith("Experience:")
+        transcript_path = recorded_interview.live_transcript_path(session_id)
+        transcript = json.loads(transcript_path.read_text(encoding="utf-8"))
+        assert transcript["interviewer"] == []
+        assert transcript["candidate"] == [
+            {
+                "start_sec": 0.0,
+                "end_sec": 3.2,
+                "text": "I built a RAG assistant",
+            }
+        ]
+        assert handoff["transcript"] == str(transcript_path)
+
+    def test_empty_asr_transcript_leaves_tips_asr_fallback_available(
+        self, monkeypatch, tmp_path
+    ):
+        monkeypatch.setenv("COMMIO_PROJECT_ROOT", str(tmp_path))
+        from agents.recorded_interview import _write_tips_transcript, live_transcript_path
+
+        assert _write_tips_transcript("session-empty", {"segments": []}) is None
+        assert not live_transcript_path("session-empty").exists()
 
     def test_status_holds_until_question_detection_writes_its_artifact(
         self, client, monkeypatch, tmp_path

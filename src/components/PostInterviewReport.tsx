@@ -8,57 +8,21 @@ export interface PostInterviewQuestion {
   question: string;
   category: string;
   candidateAnswer: string;
-  communicationScore: number;
-  contentScore: number;
-  relevanceScore: number;
+  communicationScore: number | null;
+  contentScore: number | null;
+  relevanceScore: number | null;
   feedback: string;
-}
-
-export interface PostInterviewCoverageItem {
-  id: string;
-  kind: string;
-  label: string;
-  detail: string;
-  covered: boolean;
-  generic: boolean;
-  score: number;
-  matchedTerms: string[];
-  question: string | null;
-  answerExcerpt: string | null;
-}
-
-export interface PostInterviewCoverage {
-  available: boolean;
-  reason?: string;
-  coverageRatio: number;
-  summary: {
-    total: number;
-    discussed: number;
-    notDiscussed: number;
-    notJudged: number;
+  feedbackEvidence?: string;
+  feedbackStrength?: string;
+  feedbackImprovement?: string;
+  feedbackNextStep?: string;
+  bodyLanguageObservation?: string;
+  starBreakdown?: {
+    situation: boolean;
+    task: boolean;
+    action: boolean;
+    result: boolean;
   };
-  items: PostInterviewCoverageItem[];
-}
-
-export interface PostInterviewReportData {
-  overallScore?: number;
-  verdict: string;
-  confidence: string;
-  verdictReason: string;
-  kpiScores: Record<string, number>;
-  questions: PostInterviewQuestion[];
-  summary: string;
-  strengths: string[];
-  improvements: string[];
-  coachingRecommendations: string[];
-  coverage?: PostInterviewCoverage;
-  timelineEvents: {
-    id: string;
-    seconds: number;
-    title: string;
-    description: string;
-    kind?: 'question' | 'answer' | 'camera';
-  }[];
 }
 
 export interface PostInterviewTranscriptTurn {
@@ -67,7 +31,30 @@ export interface PostInterviewTranscriptTurn {
   speaker?: 'candidate' | 'interviewer';
 }
 
-type ReportTab = 'overview' | 'communication' | 'timeline' | 'qa' | 'cv' | 'transcript';
+export interface PostInterviewTimelineEvent {
+  id: string;
+  seconds: number;
+  kind?: 'question' | 'answer' | 'camera';
+  title: string;
+  description: string;
+}
+
+export interface PostInterviewReportData {
+  overallScore?: number;
+  scoreDescription?: string;
+  verdict?: string;
+  confidence?: string;
+  verdictReason?: string;
+  kpiScores: Record<string, number | null>;
+  questions: PostInterviewQuestion[];
+  summary: string;
+  strengths: string[];
+  improvements: string[];
+  coachingRecommendations: string[];
+  timelineEvents: PostInterviewTimelineEvent[];
+}
+
+type ReportTab = 'overview' | 'skills' | 'timeline' | 'qa' | 'transcript';
 
 function formatSeconds(seconds: number): string {
   const safeSeconds = Math.max(0, Math.floor(seconds));
@@ -102,7 +89,6 @@ export function PostInterviewReport({
   const [videoTime, setVideoTime] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hasRecording = Boolean(recordingUrl || recordingFile);
-  const hasCoverage = report.coverage?.available === true;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -176,11 +162,12 @@ export function PostInterviewReport({
 
   const tabs: { id: ReportTab; label: string }[] = [
     { id: 'overview', label: 'Overview' },
-    { id: 'communication', label: 'Communication' },
-    { id: 'timeline', label: 'Key moments' },
-    { id: 'qa', label: 'Q&A' },
-    { id: 'cv', label: 'CV coverage' },
-    { id: 'transcript', label: 'Transcript' },
+    ...(Object.values(report.kpiScores).some((score) => typeof score === 'number') || telemetry
+      ? [{ id: 'skills' as const, label: 'Skill scores' }]
+      : []),
+    ...(timelineEvents.length ? [{ id: 'timeline' as const, label: 'Key moments' }] : []),
+    ...(report.questions.length ? [{ id: 'qa' as const, label: 'Answer review' }] : []),
+    ...(transcript.length ? [{ id: 'transcript' as const, label: 'Transcript' }] : []),
   ];
 
   return (
@@ -299,7 +286,7 @@ export function PostInterviewReport({
                       strokeDasharray={`${
                         report.overallScore !== undefined
                           ? (Math.min(100, Math.max(0, report.overallScore)) / 100) * 314.16
-                          : 251.3
+                          : 0
                       } 314.16`}
                     />
                   </svg>
@@ -309,16 +296,27 @@ export function PostInterviewReport({
                   </div>
                 </div>
                 <div className="live-report-hero-body">
-                  <span className="eyebrow">FINAL VERDICT</span>
+                  <span className="eyebrow">PRACTICE SNAPSHOT</span>
                   <h2 className="live-report-hero-verdict">
-                    {report.verdict || 'Analysis Complete'}
+                    Interview practice review
                     {report.confidence && (
                       <span className="badge-info text-xs ml-2 font-normal">
-                        {report.confidence} confidence
+                        Analysis confidence: {report.confidence}
                       </span>
                     )}
                   </h2>
-                  <p>{report.verdictReason || report.summary || 'Interview performance evaluation complete.'}</p>
+                  <p>{report.verdictReason || report.summary || 'Your interview analysis is complete.'}</p>
+                  {report.overallScore !== undefined && (
+                    <p className="live-report-note">
+                      {report.scoreDescription && `${report.scoreDescription} `}
+                      This score is a practice signal for this session, not a hiring decision.
+                    </p>
+                  )}
+                  {report.overallScore === undefined && (
+                    <p className="live-report-note">
+                      Not enough reliable data was available for an overall score; unavailable data is not counted as zero.
+                    </p>
+                  )}
                 </div>
               </article>
 
@@ -328,22 +326,6 @@ export function PostInterviewReport({
                   <strong>{report.questions.length}</strong>
                   <span>Question and answer pairs</span>
                 </article>
-                <article className="live-report-card live-report-quick-stats">
-                  <span className="eyebrow">CV COVERAGE</span>
-                  <strong>{hasCoverage ? `${Math.round((report.coverage?.coverageRatio ?? 0) * 100)}%` : '—'}</strong>
-                  <span>
-                    {hasCoverage
-                      ? `${report.coverage?.summary.discussed} of ${report.coverage?.summary.total} CV items discussed`
-                      : 'Not available'}
-                  </span>
-                </article>
-                {cameraMetrics.eyeContact !== null && cameraMetrics.posture !== null && (
-                  <article className="live-report-card live-report-quick-stats">
-                    <span className="eyebrow">CAMERA SIGNALS</span>
-                    <strong>{cameraMetrics.eyeContact}%</strong>
-                    <span>Eye contact · {cameraMetrics.posture}% posture</span>
-                  </article>
-                )}
               </div>
 
               {report.summary && report.summary !== report.verdictReason && (
@@ -354,52 +336,64 @@ export function PostInterviewReport({
               )}
 
               <div className="live-report-columns">
-                <ListCard title="Strengths" values={report.strengths} />
-                <ListCard title="Areas to improve" values={report.improvements} />
+                <ListCard
+                  title="Strengths"
+                  values={report.strengths}
+                  emptyText="No specific strengths were identified."
+                />
+                <ListCard
+                  title="Areas to improve"
+                  values={report.improvements}
+                  emptyText="No priority improvements were identified."
+                />
               </div>
 
-              <div className="live-report-card live-report-cta-banner">
-                <div>
-                  <span className="eyebrow">QUESTION BREAKDOWN</span>
-                  <h3>Explore turn-by-turn answers & AI feedback</h3>
-                  <p>Inspect content depth, technical relevance, and recommendations per question.</p>
+              {report.questions.length > 0 && (
+                <div className="live-report-card live-report-cta-banner">
+                  <div>
+                    <span className="eyebrow">ANSWER REVIEW</span>
+                    <h3>See what worked and what to try next</h3>
+                    <p>Review your answers alongside the feedback and scores for each question.</p>
+                  </div>
+                  <button className="btn-primary" type="button" onClick={() => setActiveTab('qa')}>
+                    Review answers <ArrowRight size={16} />
+                  </button>
                 </div>
-                <button className="btn-primary" type="button" onClick={() => setActiveTab('qa')}>
-                  Review Your Answers →
-                </button>
-              </div>
+              )}
 
               {report.coachingRecommendations.length > 0 && (
-                <details className="live-report-coaching-details">
-                  <summary>
-                    <span className="eyebrow">NEXT STEPS</span>
-                    <strong>Coaching recommendations ({report.coachingRecommendations.length})</strong>
-                  </summary>
-                  <div className="live-report-coaching-body">
-                    <ul>
-                      {report.coachingRecommendations.map((rec, index) => (
-                        <li key={`${index}-${rec}`}>{rec}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </details>
+                <article className="live-report-card live-report-practice-plan">
+                  <span className="eyebrow">PRACTICE NEXT</span>
+                  <h2>Focused next steps</h2>
+                  <ol>
+                    {report.coachingRecommendations.map((rec, index) => (
+                      <li key={`${index}-${rec}`}>{rec}</li>
+                    ))}
+                  </ol>
+                </article>
               )}
             </div>
           )}
 
-          {activeTab === 'communication' && (
+          {activeTab === 'skills' && (
             <div className="live-report-content">
               <article className="live-report-card">
-                <span className="eyebrow">PERFORMANCE INDICATORS · OUT OF 10</span>
+                <span className="eyebrow">SKILL SCORES · OUT OF 10</span>
                 {Object.entries(report.kpiScores).length ? (
                   <div className="live-report-kpis">
                     {Object.entries(report.kpiScores).map(([name, value]) => (
                       <div className="live-report-kpi" key={name}>
                         <span>{name.replace(/_/g, ' ')}</span>
-                        <strong>{value.toFixed(1)}<small>/10</small></strong>
-                        <span className="live-report-kpi-track">
-                          <i style={{ width: `${Math.min(100, Math.max(0, value * 10))}%` }} />
-                        </span>
+                        {typeof value === 'number' ? (
+                          <>
+                            <strong>{value.toFixed(1)}<small>/10</small></strong>
+                            <span className="live-report-kpi-track">
+                              <i style={{ width: `${Math.min(100, Math.max(0, value * 10))}%` }} />
+                            </span>
+                          </>
+                        ) : (
+                          <strong className="live-report-kpi-unavailable">Not scored</strong>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -409,7 +403,7 @@ export function PostInterviewReport({
               </article>
               {telemetry && (
                 <article className="live-report-card">
-                  <span className="eyebrow">ON-CAMERA SIGNALS</span>
+                  <span className="eyebrow">OPTIONAL ON-CAMERA SIGNALS</span>
                   {cameraMetrics.eyeContact === null || cameraMetrics.posture === null ? (
                     <p>No face was detected often enough to calculate reliable camera metrics.</p>
                   ) : (
@@ -419,7 +413,7 @@ export function PostInterviewReport({
                       <span>Face detection rate <strong>{cameraMetrics.faceRate}%</strong></span>
                     </div>
                   )}
-                  <p className="live-report-note">Live camera readings are heuristic estimates, not a measure of intent.</p>
+                  <p className="live-report-note">These are heuristic estimates based on detected frames, not a measure of intent or interview quality.</p>
                 </article>
               )}
             </div>
@@ -490,56 +484,53 @@ export function PostInterviewReport({
                       <strong>{question.question || 'Question text unavailable'}</strong>
                     </div>
                     <div className="live-report-question-scores">
-                      <span>Communication <b>{question.communicationScore}/10</b></span>
-                      <span>Content <b>{question.contentScore}/10</b></span>
-                      <span>Relevance <b>{question.relevanceScore}/10</b></span>
+                      <span>Communication <b>{formatQuestionScore(question.communicationScore)}</b></span>
+                      <span>Content <b>{formatQuestionScore(question.contentScore)}</b></span>
+                      <span>Relevance <b>{formatQuestionScore(question.relevanceScore)}</b></span>
                     </div>
                   </button>
                   {openQuestion === question.id && (
                     <div className="live-report-accordion-inner">
                       <div className="live-report-qa-columns">
-                        <div className="live-report-qa-col"><h3>Your answer</h3><p>{question.candidateAnswer || 'No answer was captured.'}</p></div>
-                        <div className="live-report-qa-col"><h3>Feedback</h3><p>{question.feedback || 'No detailed feedback was returned.'}</p></div>
+                        <div className="live-report-qa-col">
+                          <h3>Your answer</h3>
+                          <p>{question.candidateAnswer || 'No answer was captured.'}</p>
+                          {question.starBreakdown && (
+                            <div className="live-report-star-breakdown" aria-label="STAR answer elements">
+                              <h4>STAR elements</h4>
+                              {(['situation', 'task', 'action', 'result'] as const).map((part) => (
+                                <span className={question.starBreakdown?.[part] ? 'present' : 'missing'} key={part}>
+                                  {part}: {question.starBreakdown?.[part] ? 'covered' : 'not identified'}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <div className="live-report-qa-col live-report-feedback">
+                          <h3>Feedback</h3>
+                          {question.feedbackEvidence && (
+                            <blockquote>
+                              <span>Evidence from your answer</span>
+                              “{question.feedbackEvidence}”
+                            </blockquote>
+                          )}
+                          {question.feedbackStrength && <FeedbackItem label="What worked" value={question.feedbackStrength} />}
+                          {question.feedbackImprovement && <FeedbackItem label="Improve next time" value={question.feedbackImprovement} />}
+                          {question.feedbackNextStep && <FeedbackItem label="Try this" value={question.feedbackNextStep} />}
+                          {!question.feedbackStrength && !question.feedbackImprovement && !question.feedbackNextStep && (
+                            <p>{question.feedback || 'No detailed feedback was returned.'}</p>
+                          )}
+                          {question.bodyLanguageObservation && (
+                            <p className="live-report-body-observation">
+                              <strong>On-camera note:</strong> {question.bodyLanguageObservation}
+                            </p>
+                          )}
+                        </div>
                       </div>
                     </div>
                   )}
                 </article>
               )) : <article className="live-report-card"><p>No question-level analysis is available.</p></article>}
-            </div>
-          )}
-
-          {activeTab === 'cv' && (
-            <div className="live-report-content">
-              {!hasCoverage ? (
-                <article className="live-report-card">
-                  <span className="eyebrow">CV COVERAGE</span>
-                  <h2>CV coverage is unavailable</h2>
-                  <p>{report.coverage?.reason || 'CV evidence matching was not included in this report.'}</p>
-                </article>
-              ) : (
-                <>
-                  <article className="live-report-card">
-                    <span className="eyebrow">CV ITEMS DISCUSSED</span>
-                    <strong className="coverage-ratio">{Math.round((report.coverage?.coverageRatio ?? 0) * 100)}%</strong>
-                    <p>
-                      {report.coverage?.summary.discussed} of {report.coverage?.summary.total} assessable items were discussed.
-                      {' '}{report.coverage?.summary.notJudged} generic items were not scored.
-                    </p>
-                  </article>
-                  {report.coverage?.items.map((item) => (
-                    <article className="live-report-card coverage-item" key={item.id}>
-                      <span className={`coverage-status${item.covered ? ' covered' : ''}`}>
-                        {item.generic ? 'Not scored' : item.covered ? 'Discussed' : 'Not discussed'}
-                      </span>
-                      <span className="eyebrow">{item.kind}</span>
-                      <h2>{item.label}</h2>
-                      <p>{item.detail}</p>
-                      {item.answerExcerpt && <blockquote>{item.answerExcerpt}</blockquote>}
-                      {item.question && <small>Matched in: {item.question}</small>}
-                    </article>
-                  ))}
-                </>
-              )}
             </div>
           )}
 
@@ -573,11 +564,34 @@ export function PostInterviewReport({
   );
 }
 
-function ListCard({ title, values }: { title: string; values: string[] }) {
+function ListCard({
+  title,
+  values,
+  emptyText,
+}: {
+  title: string;
+  values: string[];
+  emptyText: string;
+}) {
   return (
     <article className="live-report-card live-report-list">
       <span className="eyebrow">{title}</span>
-      {values.length ? <ul>{values.map((value, index) => <li key={`${index}-${value}`}>{value}</li>)}</ul> : <p>No items were returned.</p>}
+      {values.length ? <ul>{values.map((value, index) => <li key={`${index}-${value}`}>{value}</li>)}</ul> : <p>{emptyText}</p>}
     </article>
   );
+}
+
+function FeedbackItem({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="live-report-feedback-item">
+      <strong>{label}</strong>
+      <p>{value}</p>
+    </div>
+  );
+}
+
+function formatQuestionScore(score: number | null): string {
+  return typeof score === 'number' && Number.isFinite(score)
+    ? `${score.toFixed(1)}/10`
+    : 'Not scored';
 }

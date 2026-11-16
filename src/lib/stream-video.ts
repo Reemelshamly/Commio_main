@@ -127,13 +127,27 @@ export function useAgentCall(
     await joinPromise;
     if (active !== callRef.current) return;
 
-    const videoTrack = stream.getVideoTracks()[0];
-    if (videoTrack) {
-      await active.publish(new MediaStream([videoTrack]), SfuModels.TrackType.VIDEO);
-    }
-    const audioTrack = stream.getAudioTracks()[0];
-    if (audioTrack) {
-      await active.publish(new MediaStream([audioTrack]), SfuModels.TrackType.AUDIO);
+    const publish = async () => {
+      const videoTrack = stream.getVideoTracks()[0];
+      if (videoTrack) {
+        await active.publish(new MediaStream([videoTrack]), SfuModels.TrackType.VIDEO);
+      }
+      const audioTrack = stream.getAudioTracks()[0];
+      if (audioTrack) {
+        await active.publish(new MediaStream([audioTrack]), SfuModels.TrackType.AUDIO);
+      }
+    };
+
+    try {
+      await publish();
+    } catch (err) {
+      if (err instanceof Error && /not joined yet/i.test(err.message)) {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        if (active !== callRef.current) return;
+        await publish();
+        return;
+      }
+      throw err;
     }
   }, []);
 
