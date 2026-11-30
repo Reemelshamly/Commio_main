@@ -289,22 +289,31 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
 
-              {/* PRESENTATION (KEPT - COMING SOON) */}
+              {/* PRESENTATION (ENABLED) */}
               <div
-                className="practice-card practice-card-disabled"
-                onClick={() => showToast("Presentation practice tool is coming soon!")}
+                className="practice-card practice-card-active"
+                onClick={() => navigate("/presentation")}
                 role="button"
                 tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    navigate("/presentation");
+                  }
+                }}
               >
                 <div className="practice-card-header">
                   <div className="practice-icon-wrapper presentation-icon">
                     <Presentation size={22} />
                   </div>
-                  <span className="goal-badge-soon">Coming Soon</span>
+                  <span className="practice-action-pill">
+                    Analyze Presentation
+                    <ArrowRight size={13} />
+                  </span>
                 </div>
                 <div className="practice-card-body">
                   <h3>Presentation</h3>
-                  <p>Rehearse speeches and slide decks with pacing, clarity, and tone analysis.</p>
+                  <p>Upload a presentation video for body language coaching and content structure analysis.</p>
                 </div>
               </div>
 

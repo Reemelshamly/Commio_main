@@ -30,6 +30,8 @@ dependencies = [
   "numpy>=1.26.0",
   "python-multipart>=0.0.18",
   "pypdf>=5.0.0",
+  "groq>=0.11.0",
+  "imageio-ffmpeg>=0.5.1",
   # Content pipeline (backend_TIPS) requirements. The TIPS runner executes in
   # this environment, so these must be declared here: `uv run` re-syncs the
   # venv to this lockfile, and an ad-hoc `uv pip install` of a locked package

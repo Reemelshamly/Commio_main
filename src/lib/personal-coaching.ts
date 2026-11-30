@@ -41,6 +41,18 @@ export type CoachingSource = {
   createdAt: string;
 };
 
+export type PersonalizedCoachingBrief = {
+  overallScore: number | null;
+  summary: string;
+  strengths: string[];
+  improvements: string[];
+  recommendations: string[];
+  weakQuestions: Array<{
+    question: string;
+    feedback: string;
+  }>;
+};
+
 export type CoachingPersona = {
   id: string;
   name: string;
@@ -54,7 +66,9 @@ export type CoachingPersona = {
 };
 
 export function readCoachingSource(): CoachingSource | null {
-  const raw = window.sessionStorage.getItem(COACHING_SOURCE_KEY);
+  const raw =
+    window.sessionStorage.getItem(COACHING_SOURCE_KEY) ||
+    window.sessionStorage.getItem("commio.coaching.source");
   if (!raw) return null;
   try {
     const source = JSON.parse(raw) as CoachingSource;
@@ -155,6 +169,13 @@ export function deriveCoachingGoals(report: PostInterviewReportData): CoachingGo
   const candidateSkills = [
     ...report.coachingRecommendations,
     ...report.improvements,
+    ...report.questions
+      .flatMap((question) => [
+        question.feedback,
+        question.feedbackImprovement,
+        question.feedbackNextStep,
+      ])
+      .filter((value): value is string => Boolean(value)),
     ...Object.keys(report.kpiScores).map((key) => key.replace(/_/g, " ")),
   ];
   const skillAliases = [
@@ -206,6 +227,64 @@ export function deriveCoachingGoals(report: PostInterviewReportData): CoachingGo
       const order = { High: 0, Medium: 1, Explore: 2 };
       return order[a.priority] - order[b.priority];
     });
+}
+
+export function derivePersonalizedCoachingBrief(
+  report: PostInterviewReportData,
+): PersonalizedCoachingBrief {
+  const weakQuestions = report.questions
+    .filter((question) =>
+      [question.communicationScore, question.contentScore, question.relevanceScore].some(
+        (score) => score !== null && score <= 7.5,
+      ),
+    )
+    .map((question) => ({
+      question: question.question,
+      feedback:
+        question.feedbackImprovement ||
+        question.feedbackNextStep ||
+        question.feedback ||
+        "Rework this answer with a clearer, more specific result.",
+    }))
+    .slice(0, 3);
+
+  return {
+    overallScore:
+      typeof report.overallScore === "number" ? report.overallScore : null,
+    summary: report.summary || report.scoreDescription || "",
+    strengths: report.strengths.slice(0, 3),
+    improvements: report.improvements.slice(0, 4),
+    recommendations: report.coachingRecommendations.slice(0, 4),
+    weakQuestions,
+  };
+}
+
+export function getPersonalizedPracticeScenario(
+  skill: string,
+  report: PostInterviewReportData,
+): string {
+  const base = getPracticeScenario(skill, "Question Practice", "Intermediate");
+  const skillText = skill.toLowerCase();
+  const matchingFeedback = [
+    ...report.improvements,
+    ...report.coachingRecommendations,
+    ...report.questions.flatMap((question) => [
+      question.feedbackImprovement,
+      question.feedbackNextStep,
+      question.feedback,
+    ]),
+  ]
+    .filter((value): value is string => Boolean(value))
+    .find((feedback) => {
+      const text = feedback.toLowerCase();
+      const terms = skillText.split(/[\s&]+/).filter((term) => term.length > 3);
+      return terms.some((term) => text.includes(term)) ||
+        text.includes(skillText);
+    });
+
+  return matchingFeedback
+    ? `${base} Interview feedback to address: ${matchingFeedback}`
+    : base;
 }
 
 export function getPracticeScenario(skill: string, sessionType: string, difficulty: string): string {

@@ -31,6 +31,7 @@ from utils.paths import (
 )
 
 logger = logging.getLogger(__name__)
+_SESSION_MUTEX = threading.RLock()
 _SESSION_LOCKS: dict[str, threading.Lock] = {}
 _SESSION_LOCKS_GUARD = threading.Lock()
 ALLOWED_DOCUMENT_SUFFIXES = {".pdf", ".docx", ".txt"}
@@ -337,17 +338,18 @@ def create_session(
 
 
 def _set_stage(session_id: str, stage: str) -> dict[str, Any]:
-    session = get_session(session_id)
-    if session is None:
-        raise RecordedInterviewError("The recorded interview session was not found.")
-    completed = session.get("completed_stages", [])
-    if session["status"] not in completed:
-        completed.append(session["status"])
-    session["status"] = stage
-    session["completed_stages"] = completed
-    session["updated_at"] = datetime.now(timezone.utc).isoformat()
-    _write_session(session_id, session)
-    return session
+    with _SESSION_MUTEX:
+        session = get_session(session_id)
+        if session is None:
+            raise RecordedInterviewError("The recorded interview session was not found.")
+        completed = session.get("completed_stages", [])
+        if session["status"] not in completed:
+            completed.append(session["status"])
+        session["status"] = stage
+        session["completed_stages"] = completed
+        session["updated_at"] = datetime.now(timezone.utc).isoformat()
+        _write_session(session_id, session)
+        return session
 
 
 def _write_silent_wav(destination: Path, seconds: float = 1.0, sample_rate: int = 16_000) -> None:
@@ -710,7 +712,7 @@ def reconcile_tips_progress(session_id: str) -> dict[str, Any] | None:
     return session
 
 
-def process_session(session_id: str, asr_engine: str = "whisper") -> None:
+def process_session(session_id: str, asr_engine: str = "whisper", wait_for_facial: bool = False) -> None:
     """Perform available document/audio/speech work; fail explicitly at missing analyzers."""
     try:
         session = get_session(session_id)
@@ -774,7 +776,44 @@ def process_session(session_id: str, asr_engine: str = "whisper") -> None:
         if not math.isfinite(duration_seconds) or duration_seconds <= 0:
             raise RecordedInterviewError("The uploaded video has no valid duration.")
         context["video"]["duration"] = duration_seconds
+        context["video"]["facial_analysis"] = {"status": "processing"}
         _write_context(session_id, context)
+
+        # Run facial analysis concurrently with audio extraction and speech transcription
+        def _run_facial() -> None:
+            try:
+                from utils.facial_analysis import run_facial_analysis
+
+                facial_data = run_facial_analysis(
+                    video,
+                    session_dir(session_id) / "facial_analysis",
+                )
+            except Exception as exc:
+                logger.exception("Facial analysis failed for recorded session %s", session_id)
+                facial_data = {
+                    "status": "error",
+                    "error": str(exc),
+                }
+            try:
+                with _SESSION_MUTEX:
+                    cur_session = get_session(session_id)
+                    if cur_session is not None:
+                        cur_context = cur_session.get("context") or {}
+                        cur_context.setdefault("video", {})["facial_analysis"] = facial_data
+                        cur_session["context"] = cur_context
+                        context_path = Path(cur_session["files"]["context"])
+                        context_path.parent.mkdir(parents=True, exist_ok=True)
+                        context_path.write_text(json.dumps(cur_context, ensure_ascii=False, indent=2), encoding="utf-8")
+                        _write_session(session_id, cur_session)
+            except Exception:
+                logger.exception("Failed to write facial analysis context for session %s", session_id)
+
+        facial_thread = threading.Thread(
+            target=_run_facial,
+            name=f"facial-analysis-{session_id}",
+            daemon=True,
+        )
+        facial_thread.start()
 
         _set_stage(session_id, "extracting_audio")
         audio_path = Path(files["candidate_audio"])
@@ -804,12 +843,13 @@ def process_session(session_id: str, asr_engine: str = "whisper") -> None:
 
         result = analyze_candidate_audio(session_id, audio_path=str(audio_path), asr_engine=asr_engine)
         _set_stage(session_id, "analyzing_speech")
-        session = get_session(session_id)
-        assert session is not None
-        session["transcription"] = result.get("transcription")
-        session["speech_metrics"] = result.get("speech_metrics")
-        session["speech_timeline"] = result.get("speech_timeline")
-        _write_session(session_id, session)
+        with _SESSION_MUTEX:
+            session = get_session(session_id)
+            assert session is not None
+            session["transcription"] = result.get("transcription")
+            session["speech_metrics"] = result.get("speech_metrics")
+            session["speech_timeline"] = result.get("speech_timeline")
+            _write_session(session_id, session)
 
         tips_transcript = _write_tips_transcript(
             session_id, result.get("transcription") or {}
@@ -817,19 +857,22 @@ def process_session(session_id: str, asr_engine: str = "whisper") -> None:
         tips_inputs = _prepare_tips_inputs(session_id, video=video, jd_text=jd_text)
         if tips_transcript:
             tips_inputs["transcript"] = str(tips_transcript)
-        session = get_session(session_id)
-        assert session is not None
-        session["handoff"] = {
-            "ready": True,
-            "pipeline": "tips",
-            "inputs": tips_inputs,
-            "prepared_at": datetime.now(timezone.utc).isoformat(),
-        }
-        _write_session(session_id, session)
+        with _SESSION_MUTEX:
+            session = get_session(session_id)
+            assert session is not None
+            session["handoff"] = {
+                "ready": True,
+                "pipeline": "tips",
+                "inputs": tips_inputs,
+                "prepared_at": datetime.now(timezone.utc).isoformat(),
+            }
+            _write_session(session_id, session)
 
         # Question detection, behavior analysis, scoring, CV matching, and the
         # report all run behind the Next.js runner, driven from these files.
         _set_stage(session_id, "detecting_questions")
+        if wait_for_facial:
+            facial_thread.join()
     except Exception as exc:  # noqa: BLE001 - persist a visible stage failure
         logger.exception("Recorded interview processing failed for %s", session_id)
         try:
@@ -844,14 +887,15 @@ def process_session(session_id: str, asr_engine: str = "whisper") -> None:
 
 
 def _write_context(session_id: str, context: dict[str, Any]) -> None:
-    current = get_session(session_id)
-    if current is None:
-        raise RecordedInterviewError("The recorded interview session was not found.")
-    current["context"] = context
-    context_path = Path(current["files"]["context"])
-    context_path.parent.mkdir(parents=True, exist_ok=True)
-    context_path.write_text(json.dumps(context, ensure_ascii=False, indent=2), encoding="utf-8")
-    _write_session(session_id, current)
+    with _SESSION_MUTEX:
+        current = get_session(session_id)
+        if current is None:
+            raise RecordedInterviewError("The recorded interview session was not found.")
+        current["context"] = context
+        context_path = Path(current["files"]["context"])
+        context_path.parent.mkdir(parents=True, exist_ok=True)
+        context_path.write_text(json.dumps(context, ensure_ascii=False, indent=2), encoding="utf-8")
+        _write_session(session_id, current)
 
 
 def _write_session(session_id: str, session: dict[str, Any]) -> None:
@@ -936,15 +980,57 @@ def get_session(session_id: str) -> dict[str, Any] | None:
 
 
 def update_session(session_id: str, **changes: Any) -> dict[str, Any]:
-    session = get_session(session_id)
-    if session is None:
-        raise RecordedInterviewError("The recorded interview session was not found.")
-    session.update(changes)
-    _write_session(session_id, session)
-    return session
+    with _SESSION_MUTEX:
+        session = get_session(session_id)
+        if session is None:
+            raise RecordedInterviewError("The recorded interview session was not found.")
+        session.update(changes)
+        _write_session(session_id, session)
+        return session
 
 
 def session_status(session: dict[str, Any]) -> dict[str, Any]:
+    context = session.get("context") or {}
+    video = context.get("video") or {}
+    facial_analysis = video.get("facial_analysis")
+    output_dir = session_dir(session["session_id"]) / "facial_analysis"
+    if (
+        facial_analysis is None
+        or (isinstance(facial_analysis, dict) and facial_analysis.get("status") == "processing")
+    ):
+        summary_path = output_dir / "summary.json"
+        if summary_path.is_file():
+            try:
+                facial_analysis = json.loads(summary_path.read_text(encoding="utf-8"))
+                video["facial_analysis"] = facial_analysis
+            except Exception:
+                pass
+
+    if (
+        isinstance(facial_analysis, dict)
+        and facial_analysis.get("status") == "completed"
+        and facial_analysis.get("timeline_version", 0) < 2
+    ):
+        output_paths = {
+            name: output_dir / f"{name}.csv"
+            for name in ("blendshapes", "eye_landmarks", "gaze", "expressions")
+        }
+        if all(path.is_file() for path in output_paths.values()):
+            from utils.facial_analysis import summarize_facial_outputs
+
+            facial_analysis = summarize_facial_outputs(
+                output_paths["blendshapes"],
+                output_paths["eye_landmarks"],
+                output_paths["gaze"],
+                output_paths["expressions"],
+            )
+            video["facial_analysis"] = facial_analysis
+            _write_session(session["session_id"], session)
+            (output_dir / "summary.json").write_text(
+                json.dumps(facial_analysis, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+
     return {
         "session_id": session["session_id"],
         "mode": "recorded",
@@ -952,6 +1038,7 @@ def session_status(session: dict[str, Any]) -> dict[str, Any]:
         "completed_stages": session.get("completed_stages", []),
         "error": session.get("error"),
         "tips_ready": bool((session.get("handoff") or {}).get("ready")),
+        "facial_analysis": facial_analysis,
     }
 
 

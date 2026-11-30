@@ -489,6 +489,33 @@ def run_pipeline(
         print("\n[STAGE 3] Computing behavioral metrics...")
         metrics.run(str(output_dir))
 
+    # Facial analysis (gaze, blendshapes, expressions) on the recorded interview
+    try:
+        print("\n[FACIAL-ANALYSIS] Starting on candidate video...")
+        fa_dir = project_root.parent / "facial_analysis"
+        video = Path(candidate_video_path)
+        env = os.environ.copy()
+        env["COMMIO_VIDEO_PATH"] = str(video)
+        out_blend = video.with_suffix(".blendshapes.csv")
+        env["COMMIO_OUTPUT_CSV"] = str(out_blend)
+        import subprocess as _sp
+        _sp.run([sys.executable, str(fa_dir / "extract_blendshapes.py")], check=True, timeout=600, env=env, cwd=str(fa_dir))
+        # expressions
+        env2 = os.environ.copy()
+        env2["COMMIO_INPUT_CSV"] = str(out_blend)
+        out_expr = video.with_suffix(".facial_activity.csv")
+        env2["COMMIO_EXPRESSION_OUTPUT_CSV"] = str(out_expr)
+        _sp.run([sys.executable, str(fa_dir / "facial_expression_analysis.py")], check=True, timeout=600, env=env2, cwd=str(fa_dir))
+        # gaze
+        env3 = os.environ.copy()
+        env3["COMMIO_INPUT_CSV"] = str(out_blend)
+        out_gaze = video.with_suffix(".gaze.csv")
+        env3["COMMIO_OUTPUT_CSV"] = str(out_gaze)
+        _sp.run([sys.executable, str(fa_dir / "gaze_analysis_yaw_compensation_experiment.py")], check=True, timeout=600, env=env3, cwd=str(fa_dir))
+        print(f"[FACIAL-ANALYSIS] done: blendshapes={out_blend.name}, activity={out_expr.name}, gaze={out_gaze.name}")
+    except Exception as exc:
+        print(f"[FACIAL-ANALYSIS] failed: {exc}")
+
     with timed_stage("STAGE 4+5 - LLM scoring and verdict"):
         print("\n[STAGE 4+5] Running LLM-driven scoring and verdict...")
         combined_scoring_path = project_root / "src" / "stage4+5" / "4+5.py"

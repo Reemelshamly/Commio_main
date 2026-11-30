@@ -13,6 +13,7 @@ import {
   PanelLeftOpen,
   UserRound,
   LogOut,
+  Presentation,
 } from "lucide-react";
 
 interface NavItemDef {
@@ -26,6 +27,7 @@ const NAV_ITEMS: NavItemDef[] = [
   { key: "dashboard", path: "/dashboard", label: "Home", icon: Home },
   { key: "interview", path: "/personal-interview", label: "Interview", icon: Video },
   { key: "role-play", path: "/free-role-play", label: "Free Role Play", icon: MessagesSquare },
+  { key: "presentation", path: "/presentation", label: "Presentation", icon: Presentation },
   { key: "plan", path: "/plan", label: "Learning Plan", icon: Calendar },
   { key: "exercise", path: "/exercises", label: "Exercises", icon: BookOpen },
   { key: "progress", path: "/progress", label: "Progress", icon: LineChart },
@@ -88,6 +90,7 @@ export const Sidebar: React.FC = () => {
     if (p === "/" || p.includes("dashboard")) return "dashboard";
     if (p.includes("free-role-play")) return "role-play";
     if (p.includes("interview") || p.includes("live-session")) return "interview";
+    if (p.includes("presentation")) return "presentation";
     if (p.includes("plan")) return "plan";
     if (p.includes("exercise")) return "exercise";
     if (p.includes("progress")) return "progress";

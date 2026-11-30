@@ -374,6 +374,15 @@ async function startAnalysis(sessionId: string, opts: StartAnalysisOptions): Pro
       kpi_scores: mapTipsToKpis(tipsData),
       question_results: mapTipsToQuestionResults(tipsData),
       timeline_events: mapTipsToTimelineEvents(tipsData),
+      behavior_timeline: tipsData.behaviorMetrics.segments.map((segment) => ({
+        start_time: segment.start_time,
+        end_time: segment.end_time,
+        video_metrics: {
+          face_presence_ratio: segment.video_metrics.face_presence_ratio,
+          head_motion_mean: segment.video_metrics.head_motion_mean,
+          gaze_stability: segment.video_metrics.gaze_stability,
+        },
+      })),
       summary: summaryResponse.summary,
       strengths: summaryResponse.strengths,
       improvements: summaryResponse.improvements,

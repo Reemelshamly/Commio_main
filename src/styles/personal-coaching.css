@@ -899,6 +899,112 @@
   border-color: #b7e8de;
 }
 
+.personalized-coaching-brief {
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid #bfe5dc;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f5fcfa, #ffffff);
+  box-shadow: 0 8px 24px rgba(40, 90, 105, 0.05);
+}
+
+.personalized-brief-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.personalized-brief-header h2 {
+  margin: 4px 0 0;
+  color: #102d3d;
+  font-size: 20px;
+}
+
+.personalized-brief-score {
+  min-width: 82px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #e7f8f3;
+  color: #078f89;
+  text-align: center;
+}
+
+.personalized-brief-score strong {
+  display: block;
+  font-size: 22px;
+}
+
+.personalized-brief-score span {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.personalized-brief-summary {
+  margin: 12px 0 16px;
+  color: #4f6876;
+  line-height: 1.55;
+}
+
+.personalized-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.personalized-brief-grid > div,
+.personalized-weak-questions {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #dce9ee;
+}
+
+.personalized-brief-grid h3,
+.personalized-weak-questions h3 {
+  margin: 0 0 8px;
+  color: #102d3d;
+  font-size: 13px;
+}
+
+.personalized-brief-grid ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #5d7481;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.personalized-weak-questions {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.personalized-weak-questions > div {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.7fr) 1fr;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #edf3f5;
+  font-size: 12.5px;
+}
+
+.personalized-weak-questions strong {
+  color: #355363;
+}
+
+.personalized-weak-questions span {
+  color: #6f8794;
+}
+
+@media (max-width: 760px) {
+  .personalized-brief-grid,
+  .personalized-weak-questions > div {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 1. ARCHETYPES SECTION */
 .coach-archetypes-section {
   margin-bottom: 26px;

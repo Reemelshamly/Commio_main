@@ -1,0 +1,234 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      font-family: sans-serif;
+      color: #173f42;
+      background: #f6f8fa;
+    }
+
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid #e2e7eb;
+      border-radius: 14px;
+    }
+
+    .timeline-header,
+    .track-row,
+    .time-labels,
+    .legend {
+      display: flex;
+      align-items: center;
+    }
+
+    .timeline-header {
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .help,
+    .time-labels {
+      color: #657579;
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    .track-row {
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .track-label {
+      flex: 0 0 116px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .track {
+      position: relative;
+      flex: 1;
+      height: 24px;
+      background: #e2e5e9;
+      border-radius: 7px;
+    }
+
+    .timeline-event {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      min-width: 5px;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: filter 120ms ease, transform 120ms ease;
+    }
+
+    .timeline-event:hover,
+    .timeline-event:focus-visible {
+      filter: brightness(0.82);
+      transform: scaleY(1.18);
+      outline: 2px solid #173f42;
+      outline-offset: 1px;
+      z-index: 1;
+    }
+
+    .time-labels {
+      justify-content: space-between;
+      margin: 3px 0 0 128px;
+    }
+
+    .legend {
+      gap: 14px;
+      margin: 12px 0 0 128px;
+      color: #52676b;
+      font-size: 10px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="timeline-header">
+    <span>Activity Timeline</span>
+    <span class="help">Click an activity to jump to it · timestamped evidence only</span>
+  </div>
+  <div id="strength-track"></div>
+  <div id="improvement-track"></div>
+  <div class="time-labels">
+    <span>0s</span>
+    <span id="middle-time"></span>
+    <span id="end-time"></span>
+  </div>
+  <div class="legend">
+    <span><i class="swatch" style="background:#19a974"></i>Strength</span>
+    <span><i class="swatch" style="background:#e05252"></i>Area to improve</span>
+  </div>
+  <script>
+    const STRENGTH_COLOR = "#19a974";
+    const IMPROVEMENT_COLOR = "#e05252";
+    const tracks = [
+      {
+        id: "strength-track",
+        category: "strength",
+        title: "Strength",
+        color: STRENGTH_COLOR,
+      },
+      {
+        id: "improvement-track",
+        category: "improvement",
+        title: "Area to improve",
+        color: IMPROVEMENT_COLOR,
+      },
+    ];
+
+    function postMessage(type, data) {
+      window.parent.postMessage(
+        { isStreamlitMessage: true, type, ...data },
+        "*",
+      );
+    }
+
+    function sendHeight() {
+      postMessage("streamlit:setFrameHeight", { height: 177 });
+    }
+
+    function renderTrack(track, events, duration) {
+      const row = document.getElementById(track.id);
+      row.replaceChildren();
+      row.className = "track-row";
+
+      const label = document.createElement("div");
+      label.className = "track-label";
+      label.textContent = track.title;
+
+      const lane = document.createElement("div");
+      lane.className = "track";
+
+      events.forEach((event) => {
+        const start = Math.min(event.start_time_s, duration);
+        const end = Math.min(event.end_time_s, duration);
+        if (end <= start) return;
+
+        const marker = document.createElement("button");
+        marker.type = "button";
+        marker.className = "timeline-event";
+        marker.style.left = `${(start / duration) * 100}%`;
+        marker.style.width = `${Math.min(
+          Math.max(((end - start) / duration) * 100, 0.45),
+          100 - (start / duration) * 100,
+        )}%`;
+        marker.style.background = track.color;
+        marker.title = `${track.title} ${event.item_index + 1}: ${event.timestamp} — click to play`;
+        marker.setAttribute(
+          "aria-label",
+          `Play ${track.title} ${event.item_index + 1} at ${event.timestamp}`,
+        );
+        marker.addEventListener("click", () => {
+          postMessage("streamlit:setComponentValue", {
+            value: {
+              category: track.category,
+              item_index: event.item_index,
+              evidence_index: event.evidence_index,
+            },
+            dataType: "json",
+          });
+        });
+        lane.appendChild(marker);
+      });
+
+      row.append(label, lane);
+    }
+
+    function render(args) {
+      const duration = Number(args.duration);
+      if (!Number.isFinite(duration) || duration <= 0) return;
+
+      renderTrack(
+        tracks[0],
+        Array.isArray(args.strengths) ? args.strengths : [],
+        duration,
+      );
+      renderTrack(
+        tracks[1],
+        Array.isArray(args.improvements) ? args.improvements : [],
+        duration,
+      );
+      document.getElementById("middle-time").textContent =
+        `${(duration / 2).toFixed(1)}s`;
+      document.getElementById("end-time").textContent =
+        `${duration.toFixed(1)}s`;
+      sendHeight();
+    }
+
+    window.addEventListener("message", (event) => {
+      if (
+        event.data &&
+        event.data.type === "streamlit:render" &&
+        event.data.args
+      ) {
+        render(event.data.args);
+      }
+    });
+
+    postMessage("streamlit:componentReady", { apiVersion: 1 });
+    sendHeight();
+  </script>
+</body>
+</html>

@@ -14,7 +14,51 @@ export interface RecordedInterviewStatus {
   completed_stages?: string[];
   tipsReady?: boolean;
   tips_ready?: boolean;
+  facial_analysis?: FacialAnalysisSummary | null;
   error?: string;
+}
+
+export interface FacialAnalysisSummary {
+  status: 'completed' | 'error';
+  error?: string;
+  frames_analyzed?: number;
+  face_detection_rate_percent?: number;
+  gaze?: {
+    eye_contact_percent: number | null;
+    classifiable_coverage_percent: number;
+    direction_percentages: Record<string, number>;
+  };
+  eye_landmarks?: {
+    frames_with_landmarks: number;
+    left_eye_opening_mean: number | null;
+    right_eye_opening_mean: number | null;
+  };
+  expressions?: {
+    smile_activity_mean: number | null;
+    eyebrow_activity_mean: number | null;
+    facial_expressiveness_mean: number | null;
+    smile_events: number;
+    eyebrow_raise_events: number;
+  };
+  blendshape_scores?: Array<{ name: string; mean_score: number }>;
+  events?: Array<{
+    id: string;
+    category: 'gaze' | 'smile' | 'eyebrow' | 'blink';
+    start_seconds: number;
+    end_seconds: number;
+    title: string;
+    description: string;
+  }>;
+  note?: string;
+}
+
+function isFacialAnalysisSummary(value: unknown): value is FacialAnalysisSummary {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'status' in value &&
+    (value.status === 'completed' || value.status === 'error')
+  );
 }
 
 export interface RecordedAnalysisStage {
@@ -141,6 +185,9 @@ export async function getRecordedInterviewStatus(
     sessionId: payload.sessionId ?? payload.session_id,
     completedStages: payload.completedStages ?? payload.completed_stages,
     tipsReady: payload.tipsReady ?? payload.tips_ready,
+    facial_analysis: isFacialAnalysisSummary(payload.facial_analysis)
+      ? payload.facial_analysis
+      : null,
   };
 }
 

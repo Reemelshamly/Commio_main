@@ -20,9 +20,12 @@ import {
 } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { WorkspacePageLayout } from "../components/WorkspacePageLayout";
+import type { PostInterviewReportData } from "../components/PostInterviewReport";
 import {
   deriveCoachingGoals,
+  derivePersonalizedCoachingBrief,
   getPracticeScenario,
+  getPersonalizedPracticeScenario,
   readCoachingPlans,
   readCoachingSource,
   saveCoachingPlans,
@@ -148,7 +151,8 @@ function generateCoachEvaluation(
   text: string,
   skill: string,
   archetype: CoachArchetype,
-  durationSeconds: number
+  durationSeconds: number,
+  report?: PostInterviewReportData
 ): CoachEvaluation {
   const words = text.trim().split(/\s+/).filter(Boolean);
   const wordCount = words.length;
@@ -228,6 +232,23 @@ function generateCoachEvaluation(
     modelAnswer = `Faced with intermittent API timeouts during peak traffic, I profiled our database query patterns and identified N+1 query overhead. I introduced a Redis read-through cache and batched queries, decreasing database CPU utilization by 42% and eliminating timeouts.`;
   }
 
+  if (report) {
+    const reportFeedback = [
+      ...report.improvements,
+      ...report.coachingRecommendations,
+    ].filter((item) => {
+      const normalized = item.toLowerCase();
+      const skillTerms = skill.toLowerCase().split(/[\s&]+/).filter((term) => term.length > 3);
+      return skillTerms.some((term) => normalized.includes(term));
+    });
+    if (reportFeedback.length) {
+      improvements = [
+        `Interview-specific correction: ${reportFeedback[0]}`,
+        ...improvements.slice(0, 1),
+      ];
+    }
+  }
+
   return {
     score,
     archetypeId: archetype.id,
@@ -269,9 +290,14 @@ export const Coaching: React.FC = () => {
     return source ? deriveCoachingGoals(source.report) : [];
   }, [source]);
 
+  const personalizedBrief = useMemo(() => {
+    return source ? derivePersonalizedCoachingBrief(source.report) : null;
+  }, [source]);
+
   const [selectedGoals, setSelectedGoals] = useState<CoachingGoal[]>(() => {
     const fromReport = recommendedGoals.filter((g) => g.priority !== "Explore");
     if (fromReport.length) return fromReport;
+    if (recommendedGoals.length) return recommendedGoals.slice(0, 3);
     return [
       {
         id: "goal-structure",
@@ -316,8 +342,10 @@ export const Coaching: React.FC = () => {
   const [selectedSkill, setSelectedSkill] = useState<string>(() => availableSkills[0] || "Answer structure");
 
   const promptScenario = useMemo(() => {
-    return getPracticeScenario(selectedSkill, "Question Practice", "Intermediate");
-  }, [selectedSkill]);
+    return source
+      ? getPersonalizedPracticeScenario(selectedSkill, source.report)
+      : getPracticeScenario(selectedSkill, "Question Practice", "Intermediate");
+  }, [selectedSkill, source]);
 
   // Practice Response & Audio Recording State
   const [practiceResponse, setPracticeResponse] = useState<string>("");
@@ -449,7 +477,8 @@ export const Coaching: React.FC = () => {
         practiceResponse,
         selectedSkill,
         activeArchetype,
-        recordingSeconds
+        recordingSeconds,
+        source?.report
       );
       setEvaluation(result);
       setIsEvaluating(false);
@@ -551,6 +580,64 @@ export const Coaching: React.FC = () => {
         {/* TAB 1: SPARRING STUDIO */}
         {activeTab === "studio" && (
           <div className="coaching-studio-wrap">
+            {source && personalizedBrief && (
+              <section className="personalized-coaching-brief" aria-label="Feedback from your interview">
+                <div className="personalized-brief-header">
+                  <div>
+                    <span className="workspace-eyebrow">YOUR INTERVIEW FEEDBACK</span>
+                    <h2>{source.role ? `${source.role} Coaching Priority` : "Personal Coaching Priority"}</h2>
+                  </div>
+                  {personalizedBrief.overallScore !== null && (
+                    <div className="personalized-brief-score">
+                      <strong>{personalizedBrief.overallScore}</strong>
+                      <span>/10 overall</span>
+                    </div>
+                  )}
+                </div>
+
+                {personalizedBrief.summary && (
+                  <p className="personalized-brief-summary">{personalizedBrief.summary}</p>
+                )}
+
+                <div className="personalized-brief-grid">
+                  <div>
+                    <h3>Start with these gaps</h3>
+                    <ul>
+                      {(personalizedBrief.improvements.length
+                        ? personalizedBrief.improvements
+                        : personalizedBrief.recommendations
+                      ).slice(0, 3).map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3>Coach action plan</h3>
+                    <ul>
+                      {(personalizedBrief.recommendations.length
+                        ? personalizedBrief.recommendations
+                        : personalizedBrief.weakQuestions.map((item) => item.feedback)
+                      ).slice(0, 3).map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {personalizedBrief.weakQuestions.length > 0 && (
+                  <div className="personalized-weak-questions">
+                    <h3>Answer areas to retrain</h3>
+                    {personalizedBrief.weakQuestions.map((item) => (
+                      <div key={item.question}>
+                        <strong>{item.question}</strong>
+                        <span>{item.feedback}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
             {/* 1. THREE COACH ARCHETYPES SELECTOR */}
             <section className="coach-archetypes-section">
               <div className="coach-section-header">
@@ -576,7 +663,8 @@ export const Coaching: React.FC = () => {
                               practiceResponse || evaluation.modelAnswer,
                               selectedSkill,
                               arch,
-                              recordingSeconds || 25
+                              recordingSeconds || 25,
+                              source?.report
                             )
                           );
                         }

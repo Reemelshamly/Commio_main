@@ -87,6 +87,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .saved-interview-delete { width: 36px; flex: 0 0 36px; }
 .saved-interview-delete:hover { border-color: #f1c2bc; color: #ad3933; background: #fff5f3; }
 .saved-interviews-empty { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px dashed #cbdedd; border-radius: 10px; color: #718894; background: rgba(255,255,255,.62); font-size: 11px; line-height: 1.45; }
+.saved-interviews-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding: 8px 12px; border: 1px solid #e1ebeb; border-radius: 10px; background: #f8fbfb; }
+.saved-interview-select-all { display: inline-flex; align-items: center; gap: 8px; color: #315260; font-size: 11px; font-weight: 700; cursor: pointer; }
+.saved-interview-select-all input { width: 15px; height: 15px; cursor: pointer; }
+.saved-interviews-toolbar-actions { display: inline-flex; align-items: center; gap: 10px; }
+.saved-interview-selected-count { color: #187f79; font-size: 11px; font-weight: 700; }
+.saved-interview-delete-selected { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 12px; border: 1px solid #f1c2bc; border-radius: 9px; color: #ad3933; background: #fff5f3; font-size: 11px; font-weight: 700; cursor: pointer; }
+.saved-interview-delete-selected:hover { background: #ffeae7; }
+.saved-interview-checkbox { align-self: center; width: 15px; height: 15px; flex: 0 0 auto; cursor: pointer; }
 .saved-interviews-back { margin-bottom: 16px; padding: 9px 12px; color: #187f79; font-size: 11px; font-weight: 700; }
 .saved-interviews-error { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #f1c2bc; border-radius: 9px; color: #9c342d; background: #fff5f3; font-size: 11px; line-height: 1.5; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

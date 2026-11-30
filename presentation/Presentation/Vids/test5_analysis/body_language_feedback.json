@@ -1,0 +1,614 @@
+{
+    "schema_version": "2.0",
+    "analysis_type": "body_language",
+    "summary": {
+        "posture": {
+            "posture_pattern": "generally_centered",
+            "findings": [
+                {
+                    "code": "frequent_transient_movement",
+                    "type": "observation",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 45.63,
+                        "periods": 4,
+                        "total_event_time_s": 9.57,
+                        "periods_detail": [
+                            {
+                                "event_id": "E003",
+                                "start_time_s": 6.833,
+                                "end_time_s": 9.133,
+                                "start_timestamp": "00:06.83",
+                                "end_timestamp": "00:09.13",
+                                "duration_s": 2.33
+                            },
+                            {
+                                "event_id": "E004",
+                                "start_time_s": 9.733,
+                                "end_time_s": 10.666,
+                                "start_timestamp": "00:09.73",
+                                "end_timestamp": "00:10.67",
+                                "duration_s": 0.97
+                            },
+                            {
+                                "event_id": "E005",
+                                "start_time_s": 11.033,
+                                "end_time_s": 14.066,
+                                "start_timestamp": "00:11.03",
+                                "end_timestamp": "00:14.07",
+                                "duration_s": 3.07
+                            },
+                            {
+                                "event_id": "E006",
+                                "start_time_s": 17.8,
+                                "end_time_s": 20.966,
+                                "start_timestamp": "00:17.80",
+                                "end_timestamp": "00:20.97",
+                                "duration_s": 3.2
+                            }
+                        ]
+                    },
+                    "description": "Frequent brief movements (46% of valid time) were observed; these were treated as normal movement rather than sustained posture issues."
+                },
+                {
+                    "code": "prolonged_looking_down",
+                    "type": "pattern",
+                    "priority": "high",
+                    "metrics": {
+                        "pct_of_valid_time": 78.68,
+                        "periods": 2,
+                        "measurable_time_s": 20.97,
+                        "longest_period_s": 12.97,
+                        "total_event_time_s": 16.5,
+                        "longest_period": {
+                            "start_time_s": 6.0,
+                            "end_time_s": 18.933,
+                            "start_timestamp": "00:06.00",
+                            "end_timestamp": "00:18.93",
+                            "duration_s": 12.97
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E001",
+                                "start_frame": 29,
+                                "end_frame": 134,
+                                "start_time_s": 0.966,
+                                "end_time_s": 4.466,
+                                "start_timestamp": "00:00.97",
+                                "end_timestamp": "00:04.47",
+                                "duration_s": 3.53,
+                                "mean_pitch_proxy": 0.1548,
+                                "peak_pitch_proxy": 0.1892
+                            },
+                            {
+                                "event_id": "E002",
+                                "start_frame": 180,
+                                "end_frame": 568,
+                                "start_time_s": 6.0,
+                                "end_time_s": 18.933,
+                                "start_timestamp": "00:06.00",
+                                "end_timestamp": "00:18.93",
+                                "duration_s": 12.97,
+                                "mean_pitch_proxy": 0.1813,
+                                "peak_pitch_proxy": 0.2452
+                            }
+                        ]
+                    },
+                    "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 13.0s, from 00:06.00 to 00:18.93."
+                },
+                {
+                    "code": "upper_body_analysis",
+                    "type": "data_quality",
+                    "metrics": {
+                        "upper_body_fallback_pct": 41.97
+                    },
+                    "description": "Upper-body fallback was used for 42% of analyzed frames because the hips were not reliably visible. Lean measurements during those frames represent upper-body inclination, not full torso lean."
+                }
+            ],
+            "priority_issues": [
+                {
+                    "code": "prolonged_looking_down",
+                    "type": "pattern",
+                    "priority": "high",
+                    "metrics": {
+                        "pct_of_valid_time": 78.68,
+                        "periods": 2,
+                        "measurable_time_s": 20.97,
+                        "longest_period_s": 12.97,
+                        "total_event_time_s": 16.5,
+                        "longest_period": {
+                            "start_time_s": 6.0,
+                            "end_time_s": 18.933,
+                            "start_timestamp": "00:06.00",
+                            "end_timestamp": "00:18.93",
+                            "duration_s": 12.97
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E001",
+                                "start_frame": 29,
+                                "end_frame": 134,
+                                "start_time_s": 0.966,
+                                "end_time_s": 4.466,
+                                "start_timestamp": "00:00.97",
+                                "end_timestamp": "00:04.47",
+                                "duration_s": 3.53,
+                                "mean_pitch_proxy": 0.1548,
+                                "peak_pitch_proxy": 0.1892
+                            },
+                            {
+                                "event_id": "E002",
+                                "start_frame": 180,
+                                "end_frame": 568,
+                                "start_time_s": 6.0,
+                                "end_time_s": 18.933,
+                                "start_timestamp": "00:06.00",
+                                "end_timestamp": "00:18.93",
+                                "duration_s": 12.97,
+                                "mean_pitch_proxy": 0.1813,
+                                "peak_pitch_proxy": 0.2452
+                            }
+                        ]
+                    },
+                    "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 13.0s, from 00:06.00 to 00:18.93."
+                }
+            ],
+            "coaching_interpretation": [
+                "An ear-normalized downward head pitch lasted longer than three seconds. Review the linked moment to determine whether the presenter was looking at notes or reading."
+            ],
+            "summary_text": "Frequent brief movements (46% of valid time) were observed; these were treated as normal movement rather than sustained posture issues. A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 13.0s, from 00:06.00 to 00:18.93.",
+            "data_quality": {
+                "total_frames": 629,
+                "valid_frames": 629,
+                "valid_frame_ratio": 1.0,
+                "total_duration_s": 20.97,
+                "valid_duration_s": 20.97,
+                "longest_tracking_gap_s": 0.0,
+                "invalid_reason_counts": {},
+                "reliability": "high"
+            },
+            "interpretation_notes": [
+                "Measurements are 2D projections from a single camera; angles depend on camera position and roll.",
+                "'generally_centered' means the available upper-body/torso measurement stayed within the configured lean thresholds. It is not a judgement of ideal posture and does not by itself indicate effective communication.",
+                "When hips are not reliably visible, the analyzer uses an upper-body fallback. Those lean measurements must not be interpreted as full-body torso lean.",
+                "Movements shorter than 5s are reported as transient and are not treated as posture problems; natural movement is expected during presentations.",
+                "When use_baseline is on, leaning is measured relative to the presenter's own median position in this video, not relative to vertical. See lean_bias.baseline_deg for the absolute offset.",
+                "Looking-down estimates use nose position relative to the visible-ear midpoint, normalized by ear span, and are skipped when the ears appear strongly turned. Forward-lean measurements compare the nose with the shoulder midpoint relative to the presenter's median position. Both are camera-based estimates and may be affected by camera angle or landmark visibility.",
+                "Thresholds are configurable heuristics, not clinical standards."
+            ]
+        },
+        "gestures": {
+            "total_frames": 629,
+            "total_duration_s": 20.999,
+            "valid_pose_frames": 629,
+            "valid_pose_percentage": 100.0,
+            "left_hand_visible_percentage": 100.0,
+            "right_hand_visible_percentage": 57.9,
+            "both_hands_visible_percentage": 57.9,
+            "movement_detected_percentage": 10.0,
+            "both_hands_moving_percentage": 0.0,
+            "large_movement_percentage": 2.4,
+            "eligible_hand_frames": 1151,
+            "excluded_non_gesture_frames": 107,
+            "non_gesture_event_counts": {
+                "self_touch": 3,
+                "book_page_turn": 0,
+                "hand_on_podium": 0
+            },
+            "large_gesture_events": 0,
+            "extreme_gesture_events": 0,
+            "stationary_periods": 4,
+            "repetitive_periods": 2,
+            "pose_tracking_gaps": 0,
+            "hand_visibility_gaps": 0,
+            "movement_event_count": 7,
+            "total_movement_event_time_s": 3.47,
+            "total_large_gesture_time_s": 0,
+            "total_extreme_gesture_time_s": 0,
+            "total_repetition_time_s": 1.63,
+            "longest_large_gesture_s": 0.0,
+            "longest_extreme_gesture_s": 0.0,
+            "longest_repetition_s": 1.5
+        },
+        "looking_down_ratio": 0.6270143084260732,
+        "filtered_page_turns": 0,
+        "filtered_self_touch_events": 3,
+        "all_modules_sufficient_data": true,
+        "module_data_status": {
+            "posture": true,
+            "gestures": true,
+            "body_movement": true,
+            "head_movement": true
+        }
+    },
+    "priority_issues": [
+        {
+            "analyzer": "gestures",
+            "code": "SELF_TOUCH_FIDGETING",
+            "priority": "high",
+            "description": "A hand was repeatedly or continuously near the head or hair, which can read as nervous fidgeting.",
+            "evidence": {
+                "self_touch_time_s": 3.57,
+                "self_touch_pct": 17.0
+            },
+            "timing": {
+                "events": [
+                    {
+                        "event_id": "NON-GESTURE-001",
+                        "type": "SELF_TOUCH",
+                        "hand": "right",
+                        "start_time_s": 8.966,
+                        "end_time_s": 10.2,
+                        "start_timestamp": "00:08.97",
+                        "end_timestamp": "00:10.20",
+                        "duration_s": 1.23,
+                        "duration_timestamp": "00:01.23",
+                        "peak_movement": 0.142,
+                        "description": "Hand near the nose or ear; excluded from gesture metrics."
+                    },
+                    {
+                        "event_id": "NON-GESTURE-002",
+                        "type": "SELF_TOUCH",
+                        "hand": "left",
+                        "start_time_s": 13.733,
+                        "end_time_s": 15.366,
+                        "start_timestamp": "00:13.73",
+                        "end_timestamp": "00:15.37",
+                        "duration_s": 1.63,
+                        "duration_timestamp": "00:01.63",
+                        "peak_movement": 0.2114,
+                        "description": "Hand near the nose or ear; excluded from gesture metrics."
+                    },
+                    {
+                        "event_id": "NON-GESTURE-003",
+                        "type": "SELF_TOUCH",
+                        "hand": "right",
+                        "start_time_s": 16.433,
+                        "end_time_s": 17.133,
+                        "start_timestamp": "00:16.43",
+                        "end_timestamp": "00:17.13",
+                        "duration_s": 0.7,
+                        "duration_timestamp": "00:00.70",
+                        "peak_movement": 0.2607,
+                        "description": "Hand near the nose or ear; excluded from gesture metrics."
+                    }
+                ]
+            }
+        },
+        {
+            "analyzer": "head_movement",
+            "code": "HEAD_HIGH_MOVEMENT",
+            "priority": "high",
+            "description": "11 higher-intensity head-movement period(s) were detected. The strongest period occurred from 00:13.63 to 00:18.47, lasting 4.83s, with peak normalized movement of 0.400. Because extreme movement can result from turning, repositioning, or tracking changes, this should be reviewed in context rather than automatically treated as poor delivery.",
+            "evidence": {
+                "high_movement_periods": 11,
+                "extreme_movement_periods": 6,
+                "percentage_of_measurable_frames": 94.44,
+                "total_event_time_s": 20.5,
+                "strongest_event": "HEAD-MOVE-009",
+                "peak_normalized_movement": 0.39953
+            },
+            "timing": {
+                "sample_periods": [
+                    {
+                        "event_id": "HEAD-MOVE-001",
+                        "start_frame": 9,
+                        "end_frame": 62,
+                        "start_time_s": 0.3,
+                        "end_time_s": 2.1,
+                        "start_timestamp": "00:00.30",
+                        "end_timestamp": "00:02.10",
+                        "duration_s": 1.8,
+                        "duration_timestamp": "00:01.80",
+                        "mean_value": 0.18596,
+                        "peak_value": 0.37237
+                    },
+                    {
+                        "event_id": "HEAD-MOVE-002",
+                        "start_frame": 63,
+                        "end_frame": 71,
+                        "start_time_s": 2.1,
+                        "end_time_s": 2.4,
+                        "start_timestamp": "00:02.10",
+                        "end_timestamp": "00:02.40",
+                        "duration_s": 0.3,
+                        "duration_timestamp": "00:00.30",
+                        "mean_value": 0.08481,
+                        "peak_value": 0.10523
+                    },
+                    {
+                        "event_id": "HEAD-MOVE-003",
+                        "start_frame": 72,
+                        "end_frame": 146,
+                        "start_time_s": 2.4,
+                        "end_time_s": 4.9,
+                        "start_timestamp": "00:02.40",
+                        "end_timestamp": "00:04.90",
+                        "duration_s": 2.5,
+                        "duration_timestamp": "00:02.50",
+                        "mean_value": 0.20419,
+                        "peak_value": 0.38075
+                    },
+                    {
+                        "event_id": "HEAD-MOVE-004",
+                        "start_frame": 147,
+                        "end_frame": 158,
+                        "start_time_s": 4.9,
+                        "end_time_s": 5.3,
+                        "start_timestamp": "00:04.90",
+                        "end_timestamp": "00:05.30",
+                        "duration_s": 0.4,
+                        "duration_timestamp": "00:00.40",
+                        "mean_value": 0.07682,
+                        "peak_value": 0.11052
+                    },
+                    {
+                        "event_id": "HEAD-MOVE-005",
+                        "start_frame": 159,
+                        "end_frame": 200,
+                        "start_time_s": 5.3,
+                        "end_time_s": 6.7,
+                        "start_timestamp": "00:05.30",
+                        "end_timestamp": "00:06.70",
+                        "duration_s": 1.4,
+                        "duration_timestamp": "00:01.40",
+                        "mean_value": 0.22588,
+                        "peak_value": 0.34588
+                    },
+                    {
+                        "event_id": "HEAD-MOVE-006",
+                        "start_frame": 201,
+                        "end_frame": 250,
+                        "start_time_s": 6.7,
+                        "end_time_s": 8.367,
+                        "start_timestamp": "00:06.70",
+                        "end_timestamp": "00:08.37",
+                        "duration_s": 1.667,
+                        "duration_timestamp": "00:01.67",
+                        "mean_value": 0.06975,
+                        "peak_value": 0.09474
+                    },
+                    {
+                        "event_id": "HEAD-MOVE-007",
+                        "start_frame": 251,
+                        "end_frame": 320,
+                        "start_time_s": 8.367,
+                        "end_time_s": 10.7,
+                        "start_timestamp": "00:08.37",
+                        "end_timestamp": "00:10.70",
+                        "duration_s": 2.333,
+                        "duration_timestamp": "00:02.33",
+                        "mean_value": 0.20782,
+                        "peak_value": 0.32762
+                    },
+                    {
+                        "event_id": "HEAD-MOVE-008",
+                        "start_frame": 321,
+                        "end_frame": 408,
+                        "start_time_s": 10.7,
+                        "end_time_s": 13.633,
+                        "start_timestamp": "00:10.70",
+                        "end_timestamp": "00:13.63",
+                        "duration_s": 2.933,
+                        "duration_timestamp": "00:02.93",
+                        "mean_value": 0.06837,
+                        "peak_value": 0.11387
+                    }
+                ],
+                "strongest_period": {
+                    "event_id": "HEAD-MOVE-009",
+                    "start_timestamp": "00:13.63",
+                    "end_timestamp": "00:18.47",
+                    "duration_s": 4.833
+                }
+            }
+        },
+        {
+            "analyzer": "posture",
+            "code": "prolonged_looking_down",
+            "priority": "high",
+            "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 13.0s, from 00:06.00 to 00:18.93.",
+            "evidence": null,
+            "timing": null
+        },
+        {
+            "analyzer": "gestures",
+            "code": "REPETITIVE_HAND_MOVEMENT",
+            "priority": "low",
+            "description": "Repeated large hand-movement bursts were detected within short time windows. This may be worth coaching when the same movement is repeated without adding new emphasis.",
+            "evidence": {
+                "period_count": 2,
+                "total_duration_s": 1.63,
+                "dominant_hand": "left",
+                "dominant_hand_periods": 1
+            },
+            "timing": {
+                "periods": [
+                    {
+                        "period_id": "REPETITION-001",
+                        "hand": "right",
+                        "start_time_s": 0.433,
+                        "end_time_s": 1.933,
+                        "start_timestamp": "00:00.43",
+                        "end_timestamp": "00:01.93",
+                        "duration_s": 1.5,
+                        "duration_timestamp": "00:01.50",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-002",
+                        "hand": "left",
+                        "start_time_s": 15.433,
+                        "end_time_s": 15.566,
+                        "start_timestamp": "00:15.43",
+                        "end_timestamp": "00:15.57",
+                        "duration_s": 0.133,
+                        "duration_timestamp": "00:00.13",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    }
+                ]
+            }
+        }
+    ],
+    "evidence": [
+        {
+            "event_id": "E001",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 29,
+            "end_frame": 134,
+            "frame_span": 106,
+            "start_time_s": 0.966,
+            "end_time_s": 4.466,
+            "start_timestamp": "00:00.97",
+            "end_timestamp": "00:04.47",
+            "duration_s": 3.53,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 3.5s.",
+            "mean_pitch_proxy": 0.1548,
+            "peak_pitch_proxy": 0.1892
+        },
+        {
+            "event_id": "E002",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 180,
+            "end_frame": 568,
+            "frame_span": 389,
+            "start_time_s": 6.0,
+            "end_time_s": 18.933,
+            "start_timestamp": "00:06.00",
+            "end_timestamp": "00:18.93",
+            "duration_s": 12.97,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 13.0s.",
+            "mean_pitch_proxy": 0.1813,
+            "peak_pitch_proxy": 0.2452
+        },
+        {
+            "event_id": "NON-GESTURE-001",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 8.966,
+            "end_time_s": 10.2,
+            "start_timestamp": "00:08.97",
+            "end_timestamp": "00:10.20",
+            "duration_s": 1.23,
+            "duration_timestamp": "00:01.23",
+            "peak_movement": 0.142,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-002",
+            "type": "SELF_TOUCH",
+            "hand": "left",
+            "start_time_s": 13.733,
+            "end_time_s": 15.366,
+            "start_timestamp": "00:13.73",
+            "end_timestamp": "00:15.37",
+            "duration_s": 1.63,
+            "duration_timestamp": "00:01.63",
+            "peak_movement": 0.2114,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-003",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 16.433,
+            "end_time_s": 17.133,
+            "start_timestamp": "00:16.43",
+            "end_timestamp": "00:17.13",
+            "duration_s": 0.7,
+            "duration_timestamp": "00:00.70",
+            "peak_movement": 0.2607,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+        }
+    ],
+    "overall": {
+        "overall_observation": "The analysis identified a few evidence-backed patterns to review across posture, gestures, body movement, and head movement.",
+        "strengths": [
+            "Your posture remained generally centered throughout most of the presentation.",
+            "No sustained leftward or rightward leaning was detected.",
+            "No meaningful sustained posture changes were detected.",
+            "Your measured posture remained stable without a sustained leaning pattern.",
+            "No extreme head-movement periods were detected."
+        ],
+        "areas_to_improve": [
+            "Your hand returned to your head or hair during parts of the presentation, which can draw attention away from your message.",
+            "Some hand movements were repeated frequently, which may make gestures feel less varied.",
+            "Some higher-intensity head movement was detected, so aim to keep head movement controlled and purposeful."
+        ],
+        "recommendations": [
+            "Let your hands rest comfortably at waist level between gestures, then bring them up when you want to emphasize a point.",
+            "Vary your gestures naturally and avoid repeating the same movement too frequently.",
+            "Use head movement intentionally to support emphasis rather than making large movements unintentionally."
+        ],
+        "limitations": [
+            "Upper-body fallback was used for 42.0% of the analysis, so full torso lean could not be measured during those periods.",
+            "Camera angle or camera level may influence shoulder-based posture measurements.",
+            "Observed body movement was limited during the measurable portions of the recording. This should be interpreted together with camera framing and presentation style."
+        ]
+    },
+    "posture": {
+        "observations": [
+            "Your upper-body posture was generally centered for 54.4% of the valid analysis time.",
+            "4 brief posture movement period(s) were detected, but they were not classified as sustained posture problems."
+        ],
+        "strengths": [
+            "Your posture remained generally centered throughout most of the presentation.",
+            "No sustained leftward or rightward leaning was detected.",
+            "No meaningful sustained posture changes were detected.",
+            "Your measured posture remained stable without a sustained leaning pattern."
+        ],
+        "areas_to_improve": [],
+        "recommendations": [],
+        "limitations": [
+            "Upper-body fallback was used for 42.0% of the analysis, so full torso lean could not be measured during those periods.",
+            "Camera angle or camera level may influence shoulder-based posture measurements."
+        ]
+    },
+    "gestures": {
+        "observations": [
+            "Repeated hand-movement patterns were detected in 2 period(s)."
+        ],
+        "strengths": [],
+        "areas_to_improve": [
+            "Your hand returned to your head or hair during parts of the presentation, which can draw attention away from your message.",
+            "Some hand movements were repeated frequently, which may make gestures feel less varied."
+        ],
+        "recommendations": [
+            "Let your hands rest comfortably at waist level between gestures, then bring them up when you want to emphasize a point.",
+            "Vary your gestures naturally and avoid repeating the same movement too frequently."
+        ],
+        "limitations": []
+    },
+    "body_movement": {
+        "observations": [],
+        "strengths": [],
+        "areas_to_improve": [],
+        "recommendations": [],
+        "limitations": [
+            "Observed body movement was limited during the measurable portions of the recording. This should be interpreted together with camera framing and presentation style."
+        ]
+    },
+    "head_movement": {
+        "observations": [],
+        "strengths": [
+            "No extreme head-movement periods were detected."
+        ],
+        "areas_to_improve": [
+            "Some higher-intensity head movement was detected, so aim to keep head movement controlled and purposeful."
+        ],
+        "recommendations": [
+            "Use head movement intentionally to support emphasis rather than making large movements unintentionally."
+        ],
+        "limitations": []
+    }
+}

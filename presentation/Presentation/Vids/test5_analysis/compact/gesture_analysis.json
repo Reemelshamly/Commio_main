@@ -1,0 +1,582 @@
+{
+  "schema_version": "4.0",
+  "metadata": {
+    "fps": 30.0,
+    "total_duration_s": 20.999,
+    "analysis_type": "hand_gesture_analysis",
+    "timestamp_format": "MM:SS.ss",
+    "interpretation_note": "Gesture findings are based on wrist movement normalized by shoulder width. Large or high-amplitude movement is not automatically considered negative. Self-touch and likely podium/page interactions during looking-down periods are excluded from gesture activity metrics. The podium region is a landmark-based visual heuristic."
+  },
+  "overall_summary": {
+    "total_frames": 629,
+    "total_duration_s": 20.999,
+    "valid_pose_frames": 629,
+    "valid_pose_percentage": 100.0,
+    "left_hand_visible_percentage": 100.0,
+    "right_hand_visible_percentage": 57.9,
+    "both_hands_visible_percentage": 57.9,
+    "movement_detected_percentage": 10.0,
+    "both_hands_moving_percentage": 0.0,
+    "large_movement_percentage": 2.4,
+    "eligible_hand_frames": 1151,
+    "excluded_non_gesture_frames": 107,
+    "non_gesture_event_counts": {
+      "self_touch": 3,
+      "book_page_turn": 0,
+      "hand_on_podium": 0
+    },
+    "large_gesture_events": 0,
+    "extreme_gesture_events": 0,
+    "stationary_periods": 4,
+    "repetitive_periods": 2,
+    "pose_tracking_gaps": 0,
+    "hand_visibility_gaps": 0,
+    "movement_event_count": 7,
+    "total_movement_event_time_s": 3.47,
+    "total_large_gesture_time_s": 0,
+    "total_extreme_gesture_time_s": 0,
+    "total_repetition_time_s": 1.63,
+    "longest_large_gesture_s": 0.0,
+    "longest_extreme_gesture_s": 0.0,
+    "longest_repetition_s": 1.5
+  },
+  "overall_interpretation": "The strongest gesture-related coaching signal was SELF_TOUCH_FIDGETING. A hand was repeatedly or continuously near the head or hair, which can read as nervous fidgeting.",
+  "movement_statistics": {
+    "left_hand_visible_pct": 100.0,
+    "right_hand_visible_pct": 57.9,
+    "both_hands_visible_pct": 57.9,
+    "movement_detected_pct": 10.0,
+    "both_hands_moving_pct": 0.0,
+    "large_movement_pct": 2.4
+  },
+  "movement_events": [
+    {
+      "event_id": "MOV-001",
+      "type": "movement",
+      "hand": "right",
+      "start_time_s": 0.433,
+      "end_time_s": 0.7,
+      "start_timestamp": "00:00.43",
+      "end_timestamp": "00:00.70",
+      "duration_s": 0.27,
+      "duration_timestamp": "00:00.27",
+      "peak_movement": 0.2824,
+      "description": "Right hand movement detected from 00:00.43 to 00:00.70."
+    },
+    {
+      "event_id": "MOV-002",
+      "type": "movement",
+      "hand": "right",
+      "start_time_s": 1.6,
+      "end_time_s": 2.766,
+      "start_timestamp": "00:01.60",
+      "end_timestamp": "00:02.77",
+      "duration_s": 1.17,
+      "duration_timestamp": "00:01.17",
+      "peak_movement": 0.2672,
+      "description": "Right hand movement detected from 00:01.60 to 00:02.77."
+    },
+    {
+      "event_id": "MOV-003",
+      "type": "movement",
+      "hand": "right",
+      "start_time_s": 6.666,
+      "end_time_s": 6.933,
+      "start_timestamp": "00:06.67",
+      "end_timestamp": "00:06.93",
+      "duration_s": 0.27,
+      "duration_timestamp": "00:00.27",
+      "peak_movement": 0.1233,
+      "description": "Right hand movement detected from 00:06.67 to 00:06.93."
+    },
+    {
+      "event_id": "MOV-004",
+      "type": "movement",
+      "hand": "right",
+      "start_time_s": 8.633,
+      "end_time_s": 8.966,
+      "start_timestamp": "00:08.63",
+      "end_timestamp": "00:08.97",
+      "duration_s": 0.33,
+      "duration_timestamp": "00:00.33",
+      "peak_movement": 0.142,
+      "description": "Right hand movement detected from 00:08.63 to 00:08.97."
+    },
+    {
+      "event_id": "MOV-005",
+      "type": "movement",
+      "hand": "right",
+      "start_time_s": 10.533,
+      "end_time_s": 10.866,
+      "start_timestamp": "00:10.53",
+      "end_timestamp": "00:10.87",
+      "duration_s": 0.33,
+      "duration_timestamp": "00:00.33",
+      "peak_movement": 0.2711,
+      "description": "Right hand movement detected from 00:10.53 to 00:10.87."
+    },
+    {
+      "event_id": "MOV-006",
+      "type": "movement",
+      "hand": "left",
+      "start_time_s": 15.4,
+      "end_time_s": 16.033,
+      "start_timestamp": "00:15.40",
+      "end_timestamp": "00:16.03",
+      "duration_s": 0.63,
+      "duration_timestamp": "00:00.63",
+      "peak_movement": 0.1963,
+      "description": "Left hand movement detected from 00:15.40 to 00:16.03."
+    },
+    {
+      "event_id": "MOV-007",
+      "type": "movement",
+      "hand": "right",
+      "start_time_s": 17.166,
+      "end_time_s": 17.633,
+      "start_timestamp": "00:17.17",
+      "end_timestamp": "00:17.63",
+      "duration_s": 0.47,
+      "duration_timestamp": "00:00.47",
+      "peak_movement": 0.179,
+      "description": "Right hand movement detected from 00:17.17 to 00:17.63."
+    }
+  ],
+  "gesture_events": [],
+  "non_gesture_events": [
+    {
+      "event_id": "NON-GESTURE-001",
+      "type": "SELF_TOUCH",
+      "hand": "right",
+      "start_time_s": 8.966,
+      "end_time_s": 10.2,
+      "start_timestamp": "00:08.97",
+      "end_timestamp": "00:10.20",
+      "duration_s": 1.23,
+      "duration_timestamp": "00:01.23",
+      "peak_movement": 0.142,
+      "description": "Hand near the nose or ear; excluded from gesture metrics."
+    },
+    {
+      "event_id": "NON-GESTURE-002",
+      "type": "SELF_TOUCH",
+      "hand": "left",
+      "start_time_s": 13.733,
+      "end_time_s": 15.366,
+      "start_timestamp": "00:13.73",
+      "end_timestamp": "00:15.37",
+      "duration_s": 1.63,
+      "duration_timestamp": "00:01.63",
+      "peak_movement": 0.2114,
+      "description": "Hand near the nose or ear; excluded from gesture metrics."
+    },
+    {
+      "event_id": "NON-GESTURE-003",
+      "type": "SELF_TOUCH",
+      "hand": "right",
+      "start_time_s": 16.433,
+      "end_time_s": 17.133,
+      "start_timestamp": "00:16.43",
+      "end_timestamp": "00:17.13",
+      "duration_s": 0.7,
+      "duration_timestamp": "00:00.70",
+      "peak_movement": 0.2607,
+      "description": "Hand near the nose or ear; excluded from gesture metrics."
+    }
+  ],
+  "large_gesture_events": [],
+  "extreme_gesture_events": [],
+  "stationary_periods": [
+    {
+      "period_id": "STATIONARY-001",
+      "hand": "left",
+      "start_time_s": 0.1,
+      "end_time_s": 5.833,
+      "start_timestamp": "00:00.10",
+      "end_timestamp": "00:05.83",
+      "duration_s": 5.733,
+      "duration_timestamp": "00:05.73",
+      "description": "Left hand remained relatively stationary for 5.73 seconds."
+    },
+    {
+      "period_id": "STATIONARY-002",
+      "hand": "left",
+      "start_time_s": 5.9,
+      "end_time_s": 9.2,
+      "start_timestamp": "00:05.90",
+      "end_timestamp": "00:09.20",
+      "duration_s": 3.3,
+      "duration_timestamp": "00:03.30",
+      "description": "Left hand remained relatively stationary for 3.30 seconds."
+    },
+    {
+      "period_id": "STATIONARY-003",
+      "hand": "left",
+      "start_time_s": 9.266,
+      "end_time_s": 13.6,
+      "start_timestamp": "00:09.27",
+      "end_timestamp": "00:13.60",
+      "duration_s": 4.334,
+      "duration_timestamp": "00:04.33",
+      "description": "Left hand remained relatively stationary for 4.33 seconds."
+    },
+    {
+      "period_id": "STATIONARY-004",
+      "hand": "left",
+      "start_time_s": 19.2,
+      "end_time_s": 20.999,
+      "start_timestamp": "00:19.20",
+      "end_timestamp": "00:21.00",
+      "duration_s": 1.799,
+      "duration_timestamp": "00:01.80",
+      "description": "Left hand remained relatively stationary for 1.80 seconds."
+    }
+  ],
+  "repetitive_movement_periods": [
+    {
+      "period_id": "REPETITION-001",
+      "hand": "right",
+      "start_time_s": 0.433,
+      "end_time_s": 1.933,
+      "start_timestamp": "00:00.43",
+      "end_timestamp": "00:01.93",
+      "duration_s": 1.5,
+      "duration_timestamp": "00:01.50",
+      "bursts": 3,
+      "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+    },
+    {
+      "period_id": "REPETITION-002",
+      "hand": "left",
+      "start_time_s": 15.433,
+      "end_time_s": 15.566,
+      "start_timestamp": "00:15.43",
+      "end_timestamp": "00:15.57",
+      "duration_s": 0.133,
+      "duration_timestamp": "00:00.13",
+      "bursts": 3,
+      "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+    }
+  ],
+  "pose_tracking_gaps": [],
+  "hand_visibility_gaps": [],
+  "priority_issues": [
+    {
+      "code": "SELF_TOUCH_FIDGETING",
+      "priority": "high",
+      "description": "A hand was repeatedly or continuously near the head or hair, which can read as nervous fidgeting.",
+      "evidence": {
+        "self_touch_time_s": 3.57,
+        "self_touch_pct": 17.0
+      },
+      "timing": {
+        "events": [
+          {
+            "event_id": "NON-GESTURE-001",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 8.966,
+            "end_time_s": 10.2,
+            "start_timestamp": "00:08.97",
+            "end_timestamp": "00:10.20",
+            "duration_s": 1.23,
+            "duration_timestamp": "00:01.23",
+            "peak_movement": 0.142,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+          },
+          {
+            "event_id": "NON-GESTURE-002",
+            "type": "SELF_TOUCH",
+            "hand": "left",
+            "start_time_s": 13.733,
+            "end_time_s": 15.366,
+            "start_timestamp": "00:13.73",
+            "end_timestamp": "00:15.37",
+            "duration_s": 1.63,
+            "duration_timestamp": "00:01.63",
+            "peak_movement": 0.2114,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+          },
+          {
+            "event_id": "NON-GESTURE-003",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 16.433,
+            "end_time_s": 17.133,
+            "start_timestamp": "00:16.43",
+            "end_timestamp": "00:17.13",
+            "duration_s": 0.7,
+            "duration_timestamp": "00:00.70",
+            "peak_movement": 0.2607,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+          }
+        ]
+      },
+      "coaching": {
+        "what_it_means": "Your hand spent noticeable time near your head or hair.",
+        "presentation_impact": "Self-touching draws attention away from the message and can signal nervousness.",
+        "suggested_action": "Rest your hands at waist level between gestures so they have a default position."
+      }
+    },
+    {
+      "code": "REPETITIVE_HAND_MOVEMENT",
+      "priority": "low",
+      "description": "Repeated large hand-movement bursts were detected within short time windows. This may be worth coaching when the same movement is repeated without adding new emphasis.",
+      "evidence": {
+        "period_count": 2,
+        "total_duration_s": 1.63,
+        "dominant_hand": "left",
+        "dominant_hand_periods": 1
+      },
+      "timing": {
+        "periods": [
+          {
+            "period_id": "REPETITION-001",
+            "hand": "right",
+            "start_time_s": 0.433,
+            "end_time_s": 1.933,
+            "start_timestamp": "00:00.43",
+            "end_timestamp": "00:01.93",
+            "duration_s": 1.5,
+            "duration_timestamp": "00:01.50",
+            "bursts": 3,
+            "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+          },
+          {
+            "period_id": "REPETITION-002",
+            "hand": "left",
+            "start_time_s": 15.433,
+            "end_time_s": 15.566,
+            "start_timestamp": "00:15.43",
+            "end_timestamp": "00:15.57",
+            "duration_s": 0.133,
+            "duration_timestamp": "00:00.13",
+            "bursts": 3,
+            "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+          }
+        ]
+      },
+      "coaching": {
+        "what_it_means": "Your hand movement becomes repetitive during these specific sections.",
+        "presentation_impact": "Repeated motion can compete with the message when it does not correspond to a new point or emphasis.",
+        "suggested_action": "Use fewer repeated movements and make individual gestures more intentional. Allow the hands to return naturally to a relaxed position between gestures.",
+        "important_note": "Repetition is not automatically negative. The pattern should be considered alongside the content and context of the presentation."
+      }
+    }
+  ],
+  "findings": [
+    {
+      "type": "repetitive_hand_movement",
+      "code": "REPETITIVE_HAND_MOVEMENT",
+      "severity": "coaching",
+      "priority": "low",
+      "message": "Repeated hand-movement patterns were detected in 2 period(s).",
+      "description": "Repeated large hand-movement bursts were detected within short time windows. This may be worth coaching when the same movement is repeated without adding new emphasis.",
+      "evidence": {
+        "period_count": 2,
+        "total_duration_s": 1.63,
+        "dominant_hand": "left",
+        "dominant_hand_periods": 1
+      },
+      "timing": {
+        "periods": [
+          {
+            "period_id": "REPETITION-001",
+            "hand": "right",
+            "start_time_s": 0.433,
+            "end_time_s": 1.933,
+            "start_timestamp": "00:00.43",
+            "end_timestamp": "00:01.93",
+            "duration_s": 1.5,
+            "duration_timestamp": "00:01.50",
+            "bursts": 3,
+            "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+          },
+          {
+            "period_id": "REPETITION-002",
+            "hand": "left",
+            "start_time_s": 15.433,
+            "end_time_s": 15.566,
+            "start_timestamp": "00:15.43",
+            "end_timestamp": "00:15.57",
+            "duration_s": 0.133,
+            "duration_timestamp": "00:00.13",
+            "bursts": 3,
+            "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+          }
+        ]
+      },
+      "coaching": {
+        "what_it_means": "Your hand movement becomes repetitive during these specific sections.",
+        "presentation_impact": "Repeated motion can compete with the message when it does not correspond to a new point or emphasis.",
+        "suggested_action": "Use fewer repeated movements and make individual gestures more intentional. Allow the hands to return naturally to a relaxed position between gestures.",
+        "important_note": "Repetition is not automatically negative. The pattern should be considered alongside the content and context of the presentation."
+      }
+    },
+    {
+      "type": "stationary_hand_periods",
+      "code": "STATIONARY_HAND_PERIODS",
+      "severity": "information",
+      "priority": "low",
+      "message": "4 extended stationary-hand period(s) were detected.",
+      "description": "Several periods of relatively stationary hand position were detected. A stationary hand position is not inherently negative and can provide useful contrast between gestures.",
+      "evidence": {
+        "period_count": 4,
+        "longest_duration_s": 5.73,
+        "longest_period_hand": "left"
+      },
+      "timing": {
+        "periods": [
+          {
+            "period_id": "STATIONARY-001",
+            "hand": "left",
+            "start_time_s": 0.1,
+            "end_time_s": 5.833,
+            "start_timestamp": "00:00.10",
+            "end_timestamp": "00:05.83",
+            "duration_s": 5.733,
+            "duration_timestamp": "00:05.73",
+            "description": "Left hand remained relatively stationary for 5.73 seconds."
+          },
+          {
+            "period_id": "STATIONARY-002",
+            "hand": "left",
+            "start_time_s": 5.9,
+            "end_time_s": 9.2,
+            "start_timestamp": "00:05.90",
+            "end_timestamp": "00:09.20",
+            "duration_s": 3.3,
+            "duration_timestamp": "00:03.30",
+            "description": "Left hand remained relatively stationary for 3.30 seconds."
+          },
+          {
+            "period_id": "STATIONARY-003",
+            "hand": "left",
+            "start_time_s": 9.266,
+            "end_time_s": 13.6,
+            "start_timestamp": "00:09.27",
+            "end_timestamp": "00:13.60",
+            "duration_s": 4.334,
+            "duration_timestamp": "00:04.33",
+            "description": "Left hand remained relatively stationary for 4.33 seconds."
+          },
+          {
+            "period_id": "STATIONARY-004",
+            "hand": "left",
+            "start_time_s": 19.2,
+            "end_time_s": 20.999,
+            "start_timestamp": "00:19.20",
+            "end_timestamp": "00:21.00",
+            "duration_s": 1.799,
+            "duration_timestamp": "00:01.80",
+            "description": "Left hand remained relatively stationary for 1.80 seconds."
+          }
+        ]
+      },
+      "coaching": {
+        "what_it_means": "Your hands remained relatively still during some sections.",
+        "presentation_impact": "Stillness can be useful because it creates contrast with intentional gestures.",
+        "suggested_action": "Do not force movement. Use stillness as a natural reset between meaningful gestures."
+      }
+    },
+    {
+      "type": "self_touch_fidgeting",
+      "code": "SELF_TOUCH_FIDGETING",
+      "severity": "coaching",
+      "priority": "high",
+      "message": "A hand stayed near the head for 3.6s (17% of the recording).",
+      "description": "A hand was repeatedly or continuously near the head or hair, which can read as nervous fidgeting.",
+      "evidence": {
+        "self_touch_time_s": 3.57,
+        "self_touch_pct": 17.0
+      },
+      "timing": {
+        "events": [
+          {
+            "event_id": "NON-GESTURE-001",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 8.966,
+            "end_time_s": 10.2,
+            "start_timestamp": "00:08.97",
+            "end_timestamp": "00:10.20",
+            "duration_s": 1.23,
+            "duration_timestamp": "00:01.23",
+            "peak_movement": 0.142,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+          },
+          {
+            "event_id": "NON-GESTURE-002",
+            "type": "SELF_TOUCH",
+            "hand": "left",
+            "start_time_s": 13.733,
+            "end_time_s": 15.366,
+            "start_timestamp": "00:13.73",
+            "end_timestamp": "00:15.37",
+            "duration_s": 1.63,
+            "duration_timestamp": "00:01.63",
+            "peak_movement": 0.2114,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+          },
+          {
+            "event_id": "NON-GESTURE-003",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 16.433,
+            "end_time_s": 17.133,
+            "start_timestamp": "00:16.43",
+            "end_timestamp": "00:17.13",
+            "duration_s": 0.7,
+            "duration_timestamp": "00:00.70",
+            "peak_movement": 0.2607,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+          }
+        ]
+      },
+      "coaching": {
+        "what_it_means": "Your hand spent noticeable time near your head or hair.",
+        "presentation_impact": "Self-touching draws attention away from the message and can signal nervousness.",
+        "suggested_action": "Rest your hands at waist level between gestures so they have a default position."
+      }
+    }
+  ],
+  "warnings": [],
+  "analysis_config": {
+    "requested_fps": 24.0,
+    "effective_fps": 30.0,
+    "frame_width": 1280,
+    "frame_height": 720,
+    "min_visibility": 0.5,
+    "min_shoulder_width": 0.04,
+    "movement_enter": 0.04,
+    "movement_exit": 0.025,
+    "head_zone_half_width_shoulder_widths": 0.9,
+    "head_zone_below_nose_shoulder_widths": 0.35,
+    "head_zone_above_nose_shoulder_widths": 1.2,
+    "max_plausible_movement": 0.6,
+    "podium_depth_below_shoulders": 1.35,
+    "large_movement_threshold": 0.12,
+    "min_large_gesture_duration": 0.2,
+    "extreme_movement_threshold": 0.35,
+    "min_extreme_gesture_duration": 0.08,
+    "stationary_threshold": 0.025,
+    "min_stationary_duration": 1.5,
+    "repetition_window_s": 2.5,
+    "min_bursts_for_repetition": 3,
+    "max_pose_gap_s": 1.0,
+    "merge_gap_s": 0.5,
+    "min_movement_event_s": 0.2,
+    "timestamp_format": "MM:SS.ss"
+  },
+  "landmark_indices": {
+    "nose": 0,
+    "left_ear": 7,
+    "right_ear": 8,
+    "left_shoulder": 11,
+    "right_shoulder": 12,
+    "left_elbow": 13,
+    "right_elbow": 14,
+    "left_wrist": 15,
+    "right_wrist": 16
+  }
+}

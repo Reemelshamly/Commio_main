@@ -14,6 +14,7 @@ import { Progress } from "./pages/Progress";
 import { Coaching } from "./pages/Coaching";
 import { Settings } from "./pages/Settings";
 import { PersonalProfile } from "./pages/PersonalProfile";
+import { PresentationPage } from "./pages/Presentation";
 import { AnalysisDeepDive } from "./pages/AnalysisDeepDive";
 import { OrganizationPortal } from "./pages/OrganizationPortal";
 import { ApplicationThankYouPage, PublicJobApplication } from "./pages/OrganizationPortal";
@@ -66,6 +67,7 @@ export const App: React.FC = () => {
           <Route path="/progress" element={<Progress />} />
           <Route path="/coaching" element={<Coaching />} />
           <Route path="/profile" element={<PersonalProfile />} />
+          <Route path="/presentation" element={<PresentationPage />} />
           <Route path="/settings" element={<Settings />} />
           <Route
             path="/org-dashboard"

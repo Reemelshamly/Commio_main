@@ -1,0 +1,100 @@
+{
+  "summary": "A few useful things to practice are lifting your gaze between ideas, varying your hand gestures and pausing briefly between ideas.",
+  "strengths": [],
+  "areas_to_improve": [
+    {
+      "text": "Your head stayed angled downward for a substantial part of the presentation. Practice lifting your gaze from your notes or reference point between ideas.",
+      "start_time_s": 6.0,
+      "end_time_s": 18.933,
+      "timestamp": "00:06.00–00:18.93",
+      "evidence_ranges": [
+        {
+          "start_time_s": 0.966,
+          "end_time_s": 4.466,
+          "timestamp": "00:00.97–00:04.47"
+        },
+        {
+          "start_time_s": 6.0,
+          "end_time_s": 18.933,
+          "timestamp": "00:06.00–00:18.93"
+        }
+      ]
+    },
+    {
+      "text": "Your hand moved near your face during part of the presentation, which can draw attention away from your message.",
+      "start_time_s": 13.733,
+      "end_time_s": 15.366,
+      "timestamp": "00:13.73–00:15.37",
+      "evidence_ranges": [
+        {
+          "start_time_s": 8.966,
+          "end_time_s": 10.2,
+          "timestamp": "00:08.97–00:10.20"
+        },
+        {
+          "start_time_s": 13.733,
+          "end_time_s": 15.366,
+          "timestamp": "00:13.73–00:15.37"
+        },
+        {
+          "start_time_s": 16.433,
+          "end_time_s": 17.133,
+          "timestamp": "00:16.43–00:17.13"
+        }
+      ]
+    },
+    {
+      "text": "Your head movement stood out during part of the presentation. Pausing briefly between ideas can help your movement feel more intentional.",
+      "start_time_s": 10.7,
+      "end_time_s": 13.633,
+      "timestamp": "00:10.70–00:13.63",
+      "evidence_ranges": [
+        {
+          "start_time_s": 0.3,
+          "end_time_s": 2.1,
+          "timestamp": "00:00.30–00:02.10"
+        },
+        {
+          "start_time_s": 2.1,
+          "end_time_s": 2.4,
+          "timestamp": "00:02.10–00:02.40"
+        },
+        {
+          "start_time_s": 2.4,
+          "end_time_s": 4.9,
+          "timestamp": "00:02.40–00:04.90"
+        },
+        {
+          "start_time_s": 4.9,
+          "end_time_s": 5.3,
+          "timestamp": "00:04.90–00:05.30"
+        },
+        {
+          "start_time_s": 5.3,
+          "end_time_s": 6.7,
+          "timestamp": "00:05.30–00:06.70"
+        },
+        {
+          "start_time_s": 6.7,
+          "end_time_s": 8.367,
+          "timestamp": "00:06.70–00:08.37"
+        },
+        {
+          "start_time_s": 8.367,
+          "end_time_s": 10.7,
+          "timestamp": "00:08.37–00:10.70"
+        },
+        {
+          "start_time_s": 10.7,
+          "end_time_s": 13.633,
+          "timestamp": "00:10.70–00:13.63"
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    "Practice glancing at your notes or reference point, then lifting your head before continuing each new idea.",
+    "Let your hands rest comfortably at waist level between gestures, then bring them up when you want to emphasize a point.",
+    "Try a brief pause between ideas, and use head movement when it helps emphasize an important point."
+  ]
+}

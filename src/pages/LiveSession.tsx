@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Toaster } from 'sonner';
+import { Toaster, toast } from 'sonner';
 import { Menu } from 'lucide-react';
 import LiveInterviewPanel from '../app/interview-session/components/LiveInterviewPanel';
 import {
@@ -15,6 +15,7 @@ import {
   toSharedLiveReport,
   toSharedLiveTranscript,
 } from '../lib/personal-interviews';
+import { COACHING_SOURCE_KEY } from '../lib/personal-coaching';
 import {
   uploadRecording,
   startSessionAnalysis,
@@ -478,6 +479,7 @@ function startAgentSession(
 }
 
 export function LiveSession() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get('sessionId') ?? '';
   const organizationSession = isOrganizationSession(sessionId);
@@ -647,6 +649,28 @@ export function LiveSession() {
               recordingUrl={roomState.recordingUrl}
               report={roomState.report}
               organizationSession={organizationSession}
+              onGetCoaching={
+                organizationSession
+                  ? undefined
+                  : () => {
+                      try {
+                        const sharedReport = toSharedLiveReport(roomState.report);
+                        window.sessionStorage.setItem(
+                          COACHING_SOURCE_KEY,
+                          JSON.stringify({
+                            report: sharedReport,
+                            interviewTitle: `${roomState.practice.targetRole}${roomState.practice.company ? ` · ${roomState.practice.company}` : ''}`,
+                            role: roomState.practice.targetRole,
+                            company: roomState.practice.company || '',
+                            createdAt: new Date().toISOString(),
+                          }),
+                        );
+                        navigate('/coaching');
+                      } catch {
+                        toast.error('Could not open coaching.');
+                      }
+                    }
+              }
             />
           </div>
         </main>

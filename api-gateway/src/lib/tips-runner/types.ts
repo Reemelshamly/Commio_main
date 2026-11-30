@@ -5,6 +5,7 @@
 
 import type { BackendSessionSummaryResponse } from '@/lib/api-client';
 import type { QuestionResult, TimelineEvent } from '@/app/interview-session/types';
+import type { TipsVideoMetrics } from '@/lib/tips/types';
 
 export type SessionStatus = 'pending' | 'processing' | 'completed' | 'failed';
 
@@ -39,6 +40,14 @@ export interface AnalysisResult {
   kpi_scores: BackendSessionSummaryResponse['kpi_scores'];
   question_results: QuestionResult[];
   timeline_events: TimelineEvent[];
+  behavior_timeline?: Array<{
+    start_time: number;
+    end_time: number;
+    video_metrics: Pick<
+      TipsVideoMetrics,
+      'face_presence_ratio' | 'head_motion_mean' | 'gaze_stability'
+    >;
+  }>;
   summary: string;
   strengths: string[];
   improvements: string[];

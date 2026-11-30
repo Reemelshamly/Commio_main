@@ -22,6 +22,7 @@ import {
   getSessionAnalysis,
   getSessionSpeech,
   uploadRecordedInterviewVideo,
+  type FacialAnalysisSummary,
 } from '@/lib/recorded-interview-client';
 import {
   deletePersonalInterview,
@@ -35,6 +36,7 @@ import {
   type RememberedPersonalCv,
 } from '@/lib/personal-interviews';
 import { PostInterviewReport } from '@/components/PostInterviewReport';
+import { withMeasuredEyeContactKpi } from '@/lib/eye-contact-kpi';
 import type {
   AsrEngine,
   InterviewType,
@@ -48,6 +50,7 @@ import {
   LIVE_ASR_ENGINES,
 } from '@/lib/interview-session-types';
 import type { PostInterviewReportData, PostInterviewTranscriptTurn } from '@/components/PostInterviewReport';
+import { COACHING_SOURCE_KEY } from '@/lib/personal-coaching';
 
 type TranscriptSegment = {
   start: number;
@@ -66,6 +69,8 @@ type InterviewReport = {
     id: string;
     question: string;
     category: string;
+    timestampSeconds?: number;
+    durationSeconds?: number;
     candidateAnswer: string;
     communicationScore: number | null;
     contentScore: number | null;
@@ -89,6 +94,15 @@ type InterviewReport = {
     title: string;
     description: string;
     badgeType: string;
+  }>;
+  behavior_timeline?: Array<{
+    start_time: number;
+    end_time: number;
+    video_metrics: {
+      face_presence_ratio: number;
+      head_motion_mean: number;
+      gaze_stability: number;
+    };
   }>;
   summary?: string;
   strengths?: string[];
@@ -126,7 +140,10 @@ const analysisPhases: { title: string; stages: Stage[] }[] = [
   },
 ];
 
-function toSharedReport(report: InterviewReport): PostInterviewReportData {
+function toSharedReport(
+  report: InterviewReport,
+  facialAnalysis?: FacialAnalysisSummary | null,
+): PostInterviewReportData {
   const summary = (report.summary || '').replace(/^Verdict:\s*.*?\.\s*/i, '').trim();
   const timelineEvents = (report.timeline_events || []).flatMap((event) => {
     const timeMatch = event.timeLabel.match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
@@ -143,8 +160,14 @@ function toSharedReport(report: InterviewReport): PostInterviewReportData {
     }];
   });
 
-  const kpiValues = Object.values(report.kpi_scores || {}).filter(
-    (v): v is number => typeof v === 'number' && Number.isFinite(v)
+  const rawKpiScores = Object.fromEntries(
+    Object.entries(report.kpi_scores || {}).filter(
+      (entry): entry is [string, number] => typeof entry[1] === 'number',
+    ),
+  );
+  const kpiScores = withMeasuredEyeContactKpi(rawKpiScores, facialAnalysis);
+  const kpiValues = Object.values(kpiScores).filter(
+    (value): value is number => typeof value === 'number' && Number.isFinite(value),
   );
   let overallScore: number | undefined;
   let scoreDescription: string | undefined;
@@ -171,15 +194,19 @@ function toSharedReport(report: InterviewReport): PostInterviewReportData {
     verdict: report.tips_verdict?.verdict || 'Complete',
     confidence: report.tips_verdict?.confidence || '',
     verdictReason: report.tips_verdict?.reason || '',
-    kpiScores: Object.fromEntries(
-      Object.entries(report.kpi_scores || {}).filter(
-        (entry): entry is [string, number] => typeof entry[1] === 'number',
-      ),
-    ),
+    kpiScores,
     questions: (report.question_results || []).map((question) => ({
       id: question.id,
       question: question.question,
       category: question.category,
+      timestampSeconds:
+        typeof question.timestampSeconds === 'number'
+          ? question.timestampSeconds
+          : typeof (question as { timestamp_seconds?: number }).timestamp_seconds === 'number'
+            ? (question as { timestamp_seconds?: number }).timestamp_seconds
+            : typeof (question as { question_start_time?: number }).question_start_time === 'number'
+              ? (question as { question_start_time?: number }).question_start_time
+              : undefined,
       candidateAnswer: question.candidateAnswer,
       communicationScore: question.communicationScore,
       contentScore: question.contentScore,
@@ -197,6 +224,8 @@ function toSharedReport(report: InterviewReport): PostInterviewReportData {
     improvements: report.improvements || [],
     coachingRecommendations: report.coaching_recommendations || [],
     timelineEvents,
+    behaviorTimeline: report.behavior_timeline,
+    facialAnalysis,
   };
 }
 
@@ -267,20 +296,68 @@ export default function InterviewSessionScreen({
   const [stage, setStage] = useState<Stage>('uploaded');
   const [completedStages, setCompletedStages] = useState<Stage[]>([]);
   const [report, setReport] = useState<InterviewReport | null>(null);
+  const [facialAnalysis, setFacialAnalysis] = useState<FacialAnalysisSummary | null>(null);
   const [reportSaved, setReportSaved] = useState(false);
   const [transcript, setTranscript] = useState<TranscriptSegment[]>([]);
   const [savedInterviews, setSavedInterviews] = useState<SavedPersonalInterview[]>([]);
   const [selectedSavedId, setSelectedSavedId] = useState<string | null>(null);
+  const [savedFacialAnalysis, setSavedFacialAnalysis] = useState<FacialAnalysisSummary | null>(null);
   const [savedRecording, setSavedRecording] = useState<{ id: string; url: string }>();
   const [savedError, setSavedError] = useState<string | null>(null);
   const [savedLoading, setSavedLoading] = useState(true);
+  const [selectedForDeletion, setSelectedForDeletion] = useState<Set<string>>(new Set());
   const startedAnalysisRef = useRef(false);
+  const facialRefreshSessionRef = useRef<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const selectedSavedInterview = savedInterviews.find((item) => item.id === selectedSavedId);
   const selectedRecordingUrl =
     selectedSavedId && savedRecording?.id === selectedSavedId ? savedRecording.url : undefined;
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  useEffect(() => {
+    if (
+      !report ||
+      !sessionId ||
+      facialAnalysis?.events !== undefined ||
+      facialRefreshSessionRef.current === sessionId
+    ) return;
+    facialRefreshSessionRef.current = sessionId;
+    const controller = new AbortController();
+    void getRecordedInterviewStatus(sessionId, controller.signal)
+      .then((update) => {
+        if (update.facial_analysis) setFacialAnalysis(update.facial_analysis);
+      })
+      .catch((reason: unknown) => {
+        if (!controller.signal.aborted) {
+          console.warn('Could not refresh recorded facial analysis:', reason);
+        }
+      });
+    return () => controller.abort();
+  }, [facialAnalysis, report, sessionId]);
+
+  useEffect(() => {
+    if (!selectedSavedInterview) {
+      setSavedFacialAnalysis(null);
+      return;
+    }
+
+    const embeddedFacialAnalysis = selectedSavedInterview.report.facialAnalysis ?? null;
+    setSavedFacialAnalysis(embeddedFacialAnalysis);
+    if (embeddedFacialAnalysis?.events !== undefined) return;
+
+    const controller = new AbortController();
+    void getRecordedInterviewStatus(selectedSavedInterview.id, controller.signal)
+      .then((update) => {
+        if (update.facial_analysis) setSavedFacialAnalysis(update.facial_analysis);
+      })
+      .catch((reason: unknown) => {
+        if (!controller.signal.aborted) {
+          console.warn('Could not refresh saved facial analysis:', reason);
+        }
+      });
+    return () => controller.abort();
+  }, [selectedSavedInterview]);
 
   const refreshSavedInterviews = async () => {
     try {
@@ -417,6 +494,7 @@ export default function InterviewSessionScreen({
     setSavedError(null);
     setSelectedSavedId(null);
     setReport(null);
+    setFacialAnalysis(null);
     setReportSaved(false);
     setTranscript([]);
     setCompletedStages([]);
@@ -455,6 +533,7 @@ export default function InterviewSessionScreen({
         const update = await getRecordedInterviewStatus(created.session_id, controller.signal);
         setStage(update.status === 'error' ? 'uploaded' : (update.status as Stage));
         setCompletedStages((update.completedStages ?? []) as Stage[]);
+        setFacialAnalysis(update.facial_analysis ?? null);
         if (update.status === 'error')
           throw new Error(update.error || 'Interview processing failed.');
 
@@ -490,7 +569,7 @@ export default function InterviewSessionScreen({
                 interviewType: type,
                 difficulty,
               },
-              report: toSharedReport(result.analysis as InterviewReport),
+              report: toSharedReport(result.analysis as InterviewReport, update.facial_analysis),
               transcript: toSharedRecordedTranscript(completedTranscript),
               recording: video,
             });
@@ -524,6 +603,7 @@ export default function InterviewSessionScreen({
     setError('');
     setSavedError(null);
     setReport(null);
+    setFacialAnalysis(null);
     setReportSaved(false);
     setTranscript([]);
     setSelectedSavedId(null);
@@ -535,10 +615,52 @@ export default function InterviewSessionScreen({
 
   const deleteSavedInterview = async (interview: SavedPersonalInterview) => {
     const title = `${interview.role}${interview.company ? ` · ${interview.company}` : ''}`;
-    if (window.confirm(`Delete the saved interview "${title}" and its recording?`)) return;
+    if (!window.confirm(`Delete the saved interview "${title}" and its recording?`)) return;
     try {
       await deletePersonalInterview(interview.id);
       if (selectedSavedId === interview.id) setSelectedSavedId(null);
+      setSelectedForDeletion((prev) => {
+        if (!prev.has(interview.id)) return prev;
+        const next = new Set(prev);
+        next.delete(interview.id);
+        return next;
+      });
+      await refreshSavedInterviews();
+    } catch (reason) {
+      setSavedError(errorText(reason));
+    }
+  };
+
+  const toggleSelectForDeletion = (id: string) => {
+    setSelectedForDeletion((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const allInterviewsSelected =
+    savedInterviews.length > 0 && savedInterviews.every((item) => selectedForDeletion.has(item.id));
+
+  const someInterviewsSelected = selectedForDeletion.size > 0;
+
+  const toggleSelectAll = () => {
+    setSelectedForDeletion((prev) => {
+      if (savedInterviews.every((item) => prev.has(item.id))) return new Set();
+      return new Set(savedInterviews.map((item) => item.id));
+    });
+  };
+
+  const deleteSelectedInterviews = async () => {
+    const ids = Array.from(selectedForDeletion);
+    if (ids.length === 0) return;
+    const label = `${ids.length} selected saved interview${ids.length > 1 ? 's' : ''}`;
+    if (!window.confirm(`Delete ${label} and their recordings?`)) return;
+    try {
+      await Promise.all(ids.map((id) => deletePersonalInterview(id)));
+      setSelectedForDeletion(new Set());
+      if (selectedSavedId && ids.includes(selectedSavedId)) setSelectedSavedId(null);
       await refreshSavedInterviews();
     } catch (reason) {
       setSavedError(errorText(reason));
@@ -548,7 +670,7 @@ export default function InterviewSessionScreen({
   const openSavedCoaching = (interview: SavedPersonalInterview) => {
     try {
       window.sessionStorage.setItem(
-        'commio.coaching.source',
+        COACHING_SOURCE_KEY,
         JSON.stringify({
           report: interview.report,
           interviewTitle: `${interview.role}${interview.company ? ` · ${interview.company}` : ''}`,
@@ -605,6 +727,7 @@ export default function InterviewSessionScreen({
             onGetCoaching={() => openSavedCoaching(selectedSavedInterview)}
             recordingUrl={selectedRecordingUrl}
             telemetry={selectedSavedInterview.telemetry}
+            facialAnalysis={savedFacialAnalysis}
           />
         </section>
       )}
@@ -658,6 +781,37 @@ export default function InterviewSessionScreen({
                 </div>
                 <span className="saved-interviews-count">{savedInterviews.length} saved</span>
               </div>
+              {savedInterviews.length > 0 && !savedLoading && (
+                <div className="saved-interviews-toolbar">
+                  <label className="saved-interview-select-all">
+                    <input
+                      type="checkbox"
+                      checked={allInterviewsSelected}
+                      ref={(node) => {
+                        if (node) node.indeterminate = !allInterviewsSelected && someInterviewsSelected;
+                      }}
+                      onChange={toggleSelectAll}
+                      aria-label="Select all saved interviews"
+                    />
+                    <span>Select all</span>
+                  </label>
+                  {someInterviewsSelected && (
+                    <div className="saved-interviews-toolbar-actions">
+                      <span className="saved-interview-selected-count">
+                        {selectedForDeletion.size} selected
+                      </span>
+                      <button
+                        type="button"
+                        className="saved-interview-delete-selected"
+                        onClick={() => void deleteSelectedInterviews()}
+                      >
+                        <Trash2 size={14} />
+                        Delete selected
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
               {savedError && <p className="saved-interviews-error" role="alert">{savedError}</p>}
               {savedLoading ? (
                 <p className="saved-interviews-empty" role="status">Loading your saved interviews…</p>
@@ -670,6 +824,13 @@ export default function InterviewSessionScreen({
                 <div className="saved-interviews-list">
                   {savedInterviews.map((interview) => (
                     <article className="saved-interview-card" key={interview.id}>
+                      <input
+                        type="checkbox"
+                        className="saved-interview-checkbox"
+                        checked={selectedForDeletion.has(interview.id)}
+                        onChange={() => toggleSelectForDeletion(interview.id)}
+                        aria-label={`Select saved interview for ${interview.role}`}
+                      />
                       <div className="saved-interview-open">
                         <span className="saved-interview-info">
                           <strong>{interview.role}</strong>
@@ -1101,7 +1262,8 @@ export default function InterviewSessionScreen({
           <p className="report-save-success" role="status">Interview and analysis saved in History &amp; Reports on this device.</p>
         ) : null}
         <PostInterviewReport
-          report={toSharedReport(report)}
+          report={toSharedReport(report, facialAnalysis)}
+          facialAnalysis={facialAnalysis}
           transcript={toSharedTranscript(transcript)}
           title="Your interview report"
           subtitle={`${role.trim() || 'Practice interview'}${company.trim() ? ` · ${company.trim()}` : ''} · Recorded session`}
@@ -1110,9 +1272,9 @@ export default function InterviewSessionScreen({
           onGetCoaching={() => {
             try {
               window.sessionStorage.setItem(
-                'commio.coaching.source',
+                COACHING_SOURCE_KEY,
                 JSON.stringify({
-                  report: toSharedReport(report),
+                  report: toSharedReport(report, facialAnalysis),
                   interviewTitle: `${role.trim() || 'Interview'}${company.trim() ? ` · ${company.trim()}` : ''}`,
                   role: role.trim(),
                   company: company.trim(),

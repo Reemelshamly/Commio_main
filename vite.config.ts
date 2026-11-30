@@ -11,6 +11,16 @@ export default defineConfig(({ mode }) => {
     process.env.VITE_BACKEND_URL ||
     'http://localhost:3000'
 
+  const bodyLanguageUrl =
+    env.VITE_PRESENTATION_BODY_LANGUAGE_URL ||
+    process.env.VITE_PRESENTATION_BODY_LANGUAGE_URL ||
+    'http://localhost:8501'
+
+  const contentUrl =
+    env.VITE_PRESENTATION_CONTENT_URL ||
+    process.env.VITE_PRESENTATION_CONTENT_URL ||
+    'http://localhost:8502'
+
   return {
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     resolve: {
@@ -33,6 +43,42 @@ export default defineConfig(({ mode }) => {
                   JSON.stringify({
                     error: 'Commio API gateway unavailable',
                     message: `The API gateway is not responding at ${apiGatewayUrl}`,
+                  })
+                )
+              }
+            })
+          },
+        },
+        '/presentation/body-language': {
+          target: bodyLanguageUrl,
+          changeOrigin: true,
+          ws: true,
+          configure: (proxy) => {
+            proxy.on('error', (_err, _req, res) => {
+              if ('writeHead' in res && !res.headersSent) {
+                res.writeHead(502, { 'Content-Type': 'application/json' })
+                res.end(
+                  JSON.stringify({
+                    error: 'Body language analysis unavailable',
+                    message: `The Streamlit body language app is not running at ${bodyLanguageUrl}.`,
+                  })
+                )
+              }
+            })
+          },
+        },
+        '/presentation/content': {
+          target: contentUrl,
+          changeOrigin: true,
+          ws: true,
+          configure: (proxy) => {
+            proxy.on('error', (_err, _req, res) => {
+              if ('writeHead' in res && !res.headersSent) {
+                res.writeHead(502, { 'Content-Type': 'application/json' })
+                res.end(
+                  JSON.stringify({
+                    error: 'Content analysis unavailable',
+                    message: `The Streamlit content app is not running at ${contentUrl}.`,
                   })
                 )
               }

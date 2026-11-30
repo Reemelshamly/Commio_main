@@ -1,0 +1,8293 @@
+{
+  "schema_version": "2.0",
+  "analysis": "body_movement",
+  "recording": {
+    "total_frames": 629,
+    "fps": 30.0,
+    "requested_fps": 24.0,
+    "duration_s": 20.967,
+    "duration_timestamp": "00:20.97"
+  },
+  "overall_summary": {
+    "valid_pose_frames": 629,
+    "valid_pose_percentage": 100.0,
+    "full_body_frames": 0,
+    "upper_body_frames": 629,
+    "unavailable_frames": 0,
+    "mean_movement": 0.18052,
+    "median_movement": 0.1476,
+    "peak_movement": 0.64286,
+    "movement_percentage": 1.27,
+    "high_movement_percentage": 0.0,
+    "extreme_movement_percentage": 0.0,
+    "movement_event_count": 1,
+    "high_movement_event_count": 0,
+    "extreme_movement_event_count": 0,
+    "total_movement_event_time_s": 0.27,
+    "longest_movement_event_s": 0.27
+  },
+  "analysis_mode_distribution_pct": {
+    "full_body": 0.0,
+    "upper_body": 100.0
+  },
+  "movement_events": [
+    {
+      "event_id": "BM_001",
+      "type": "movement",
+      "intensity": "moderate",
+      "start_frame": 165,
+      "end_frame": 172,
+      "frame_span": 8,
+      "start_time_s": 5.5,
+      "end_time_s": 5.767,
+      "start_timestamp": "00:05.50",
+      "end_timestamp": "00:05.77",
+      "duration_s": 0.27,
+      "duration_timestamp": "00:00.27",
+      "mean_movement": 0.6393,
+      "peak_movement": 0.6429,
+      "description": "Moderate body movement occurred from 00:05.50 to 00:05.77 (0.27s), with mean normalized movement of 0.639."
+    }
+  ],
+  "timing_summary": {
+    "total_duration_s": 20.967,
+    "total_duration": "00:20.97",
+    "valid_measurement_duration_s": 20.967,
+    "valid_measurement_duration": "00:20.97",
+    "total_event_time_s": 0.27,
+    "total_event_time": "00:00.27",
+    "highest_intensity_period": null,
+    "longest_period": {
+      "event_id": "BM_001",
+      "start_timestamp": "00:05.50",
+      "end_timestamp": "00:05.77",
+      "duration_s": 0.27,
+      "duration": "00:00.27"
+    }
+  },
+  "findings": [
+    {
+      "type": "limited_body_movement",
+      "code": "LIMITED_BODY_MOVEMENT",
+      "severity": "information",
+      "priority": "low",
+      "message": "Limited body movement was observed.",
+      "description": "Only 1.3% of measurable frames showed movement above the movement threshold. This should not automatically be interpreted as poor presentation because a stationary delivery can be intentional and effective.",
+      "evidence": {
+        "movement_percentage": 1.27,
+        "valid_movement_duration_s": 20.97
+      }
+    }
+  ],
+  "priority_issues": [],
+  "coaching_interpretation": [
+    {
+      "issue": "Limited body movement",
+      "what_it_means": "The body remained relatively stable during most measurable frames.",
+      "presentation_impact": "A stable posture can support confidence and clarity. Whether it is ideal depends on the speaker's delivery style and use of gestures.",
+      "suggested_action": "Do not force extra movement. Instead, focus on purposeful gestures and small natural shifts when transitioning between points.",
+      "evidence": {
+        "movement_percentage": 1.27
+      }
+    }
+  ],
+  "warnings": [
+    "Most valid frames used upper-body movement because the hips were not reliably visible. Body movement measurements therefore mainly represent upper-body movement.",
+    "Observed body movement was limited during the measurable portions of the recording. This should be interpreted together with camera framing and presentation style.",
+    "The lower body was rarely visible, so this analysis should be interpreted primarily as upper-body movement rather than full-body movement."
+  ],
+  "frame_measurements": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "timestamp": "00:00.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16708,
+      "body_center": {
+        "x": 0.71297,
+        "y": 0.45063
+      },
+      "movement": 0.10762
+    },
+    {
+      "frame": 1,
+      "time_s": 0.033,
+      "timestamp": "00:00.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1715,
+      "body_center": {
+        "x": 0.7101,
+        "y": 0.45164
+      },
+      "movement": 0.13864
+    },
+    {
+      "frame": 2,
+      "time_s": 0.067,
+      "timestamp": "00:00.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17233,
+      "body_center": {
+        "x": 0.70969,
+        "y": 0.45283
+      },
+      "movement": 0.10687
+    },
+    {
+      "frame": 3,
+      "time_s": 0.1,
+      "timestamp": "00:00.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17394,
+      "body_center": {
+        "x": 0.70889,
+        "y": 0.4529
+      },
+      "movement": 0.13864
+    },
+    {
+      "frame": 4,
+      "time_s": 0.133,
+      "timestamp": "00:00.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17383,
+      "body_center": {
+        "x": 0.70898,
+        "y": 0.45313
+      },
+      "movement": 0.13939
+    },
+    {
+      "frame": 5,
+      "time_s": 0.167,
+      "timestamp": "00:00.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17451,
+      "body_center": {
+        "x": 0.70854,
+        "y": 0.45312
+      },
+      "movement": 0.14015
+    },
+    {
+      "frame": 6,
+      "time_s": 0.2,
+      "timestamp": "00:00.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17449,
+      "body_center": {
+        "x": 0.70855,
+        "y": 0.45323
+      },
+      "movement": 0.15311
+    },
+    {
+      "frame": 7,
+      "time_s": 0.233,
+      "timestamp": "00:00.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17443,
+      "body_center": {
+        "x": 0.7086,
+        "y": 0.45243
+      },
+      "movement": 0.1612
+    },
+    {
+      "frame": 8,
+      "time_s": 0.267,
+      "timestamp": "00:00.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17399,
+      "body_center": {
+        "x": 0.70832,
+        "y": 0.45271
+      },
+      "movement": 0.1612
+    },
+    {
+      "frame": 9,
+      "time_s": 0.3,
+      "timestamp": "00:00.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17762,
+      "body_center": {
+        "x": 0.70505,
+        "y": 0.45519
+      },
+      "movement": 0.1612
+    },
+    {
+      "frame": 10,
+      "time_s": 0.333,
+      "timestamp": "00:00.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1802,
+      "body_center": {
+        "x": 0.70373,
+        "y": 0.45859
+      },
+      "movement": 0.1612
+    },
+    {
+      "frame": 11,
+      "time_s": 0.367,
+      "timestamp": "00:00.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18298,
+      "body_center": {
+        "x": 0.70139,
+        "y": 0.4638
+      },
+      "movement": 0.16607
+    },
+    {
+      "frame": 12,
+      "time_s": 0.4,
+      "timestamp": "00:00.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18295,
+      "body_center": {
+        "x": 0.70117,
+        "y": 0.46478
+      },
+      "movement": 0.29779
+    },
+    {
+      "frame": 13,
+      "time_s": 0.433,
+      "timestamp": "00:00.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1826,
+      "body_center": {
+        "x": 0.70116,
+        "y": 0.46575
+      },
+      "movement": 0.29779
+    },
+    {
+      "frame": 14,
+      "time_s": 0.467,
+      "timestamp": "00:00.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18268,
+      "body_center": {
+        "x": 0.70099,
+        "y": 0.46805
+      },
+      "movement": 0.29779
+    },
+    {
+      "frame": 15,
+      "time_s": 0.5,
+      "timestamp": "00:00.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18321,
+      "body_center": {
+        "x": 0.70067,
+        "y": 0.46982
+      },
+      "movement": 0.29779
+    },
+    {
+      "frame": 16,
+      "time_s": 0.533,
+      "timestamp": "00:00.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1825,
+      "body_center": {
+        "x": 0.70132,
+        "y": 0.46973
+      },
+      "movement": 0.29779
+    },
+    {
+      "frame": 17,
+      "time_s": 0.567,
+      "timestamp": "00:00.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18138,
+      "body_center": {
+        "x": 0.7026,
+        "y": 0.46795
+      },
+      "movement": 0.23192
+    },
+    {
+      "frame": 18,
+      "time_s": 0.6,
+      "timestamp": "00:00.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17792,
+      "body_center": {
+        "x": 0.70437,
+        "y": 0.46662
+      },
+      "movement": 0.23192
+    },
+    {
+      "frame": 19,
+      "time_s": 0.633,
+      "timestamp": "00:00.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17836,
+      "body_center": {
+        "x": 0.70549,
+        "y": 0.4662
+      },
+      "movement": 0.29779
+    },
+    {
+      "frame": 20,
+      "time_s": 0.667,
+      "timestamp": "00:00.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17685,
+      "body_center": {
+        "x": 0.70688,
+        "y": 0.46603
+      },
+      "movement": 0.35439
+    },
+    {
+      "frame": 21,
+      "time_s": 0.7,
+      "timestamp": "00:00.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17703,
+      "body_center": {
+        "x": 0.70696,
+        "y": 0.46596
+      },
+      "movement": 0.30666
+    },
+    {
+      "frame": 22,
+      "time_s": 0.733,
+      "timestamp": "00:00.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17222,
+      "body_center": {
+        "x": 0.70941,
+        "y": 0.46515
+      },
+      "movement": 0.35439
+    },
+    {
+      "frame": 23,
+      "time_s": 0.767,
+      "timestamp": "00:00.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17205,
+      "body_center": {
+        "x": 0.70952,
+        "y": 0.46514
+      },
+      "movement": 0.3754
+    },
+    {
+      "frame": 24,
+      "time_s": 0.8,
+      "timestamp": "00:00.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16921,
+      "body_center": {
+        "x": 0.71107,
+        "y": 0.46347
+      },
+      "movement": 0.3754
+    },
+    {
+      "frame": 25,
+      "time_s": 0.833,
+      "timestamp": "00:00.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16731,
+      "body_center": {
+        "x": 0.71228,
+        "y": 0.45914
+      },
+      "movement": 0.3754
+    },
+    {
+      "frame": 26,
+      "time_s": 0.867,
+      "timestamp": "00:00.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1666,
+      "body_center": {
+        "x": 0.71267,
+        "y": 0.45598
+      },
+      "movement": 0.3754
+    },
+    {
+      "frame": 27,
+      "time_s": 0.9,
+      "timestamp": "00:00.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.166,
+      "body_center": {
+        "x": 0.71313,
+        "y": 0.45436
+      },
+      "movement": 0.3754
+    },
+    {
+      "frame": 28,
+      "time_s": 0.933,
+      "timestamp": "00:00.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16477,
+      "body_center": {
+        "x": 0.71486,
+        "y": 0.45327
+      },
+      "movement": 0.3754
+    },
+    {
+      "frame": 29,
+      "time_s": 0.967,
+      "timestamp": "00:00.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16193,
+      "body_center": {
+        "x": 0.7164,
+        "y": 0.45159
+      },
+      "movement": 0.33507
+    },
+    {
+      "frame": 30,
+      "time_s": 1.0,
+      "timestamp": "00:01.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16109,
+      "body_center": {
+        "x": 0.7176,
+        "y": 0.45071
+      },
+      "movement": 0.33507
+    },
+    {
+      "frame": 31,
+      "time_s": 1.033,
+      "timestamp": "00:01.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16136,
+      "body_center": {
+        "x": 0.7182,
+        "y": 0.44803
+      },
+      "movement": 0.30666
+    },
+    {
+      "frame": 32,
+      "time_s": 1.067,
+      "timestamp": "00:01.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16203,
+      "body_center": {
+        "x": 0.71822,
+        "y": 0.44618
+      },
+      "movement": 0.27868
+    },
+    {
+      "frame": 33,
+      "time_s": 1.1,
+      "timestamp": "00:01.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16047,
+      "body_center": {
+        "x": 0.71924,
+        "y": 0.44569
+      },
+      "movement": 0.21485
+    },
+    {
+      "frame": 34,
+      "time_s": 1.133,
+      "timestamp": "00:01.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16132,
+      "body_center": {
+        "x": 0.7196,
+        "y": 0.44598
+      },
+      "movement": 0.21485
+    },
+    {
+      "frame": 35,
+      "time_s": 1.167,
+      "timestamp": "00:01.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16152,
+      "body_center": {
+        "x": 0.71981,
+        "y": 0.44622
+      },
+      "movement": 0.21485
+    },
+    {
+      "frame": 36,
+      "time_s": 1.2,
+      "timestamp": "00:01.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16146,
+      "body_center": {
+        "x": 0.71986,
+        "y": 0.44658
+      },
+      "movement": 0.17838
+    },
+    {
+      "frame": 37,
+      "time_s": 1.233,
+      "timestamp": "00:01.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16074,
+      "body_center": {
+        "x": 0.72046,
+        "y": 0.44675
+      },
+      "movement": 0.11703
+    },
+    {
+      "frame": 38,
+      "time_s": 1.267,
+      "timestamp": "00:01.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16058,
+      "body_center": {
+        "x": 0.72038,
+        "y": 0.44734
+      },
+      "movement": 0.10869
+    },
+    {
+      "frame": 39,
+      "time_s": 1.3,
+      "timestamp": "00:01.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15907,
+      "body_center": {
+        "x": 0.72107,
+        "y": 0.44798
+      },
+      "movement": 0.10869
+    },
+    {
+      "frame": 40,
+      "time_s": 1.333,
+      "timestamp": "00:01.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15778,
+      "body_center": {
+        "x": 0.72152,
+        "y": 0.45092
+      },
+      "movement": 0.10869
+    },
+    {
+      "frame": 41,
+      "time_s": 1.367,
+      "timestamp": "00:01.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15739,
+      "body_center": {
+        "x": 0.72146,
+        "y": 0.453
+      },
+      "movement": 0.11703
+    },
+    {
+      "frame": 42,
+      "time_s": 1.4,
+      "timestamp": "00:01.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1567,
+      "body_center": {
+        "x": 0.7217,
+        "y": 0.45309
+      },
+      "movement": 0.14098
+    },
+    {
+      "frame": 43,
+      "time_s": 1.433,
+      "timestamp": "00:01.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15675,
+      "body_center": {
+        "x": 0.72168,
+        "y": 0.45337
+      },
+      "movement": 0.17838
+    },
+    {
+      "frame": 44,
+      "time_s": 1.467,
+      "timestamp": "00:01.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15702,
+      "body_center": {
+        "x": 0.72151,
+        "y": 0.45332
+      },
+      "movement": 0.24517
+    },
+    {
+      "frame": 45,
+      "time_s": 1.5,
+      "timestamp": "00:01.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15762,
+      "body_center": {
+        "x": 0.72111,
+        "y": 0.45271
+      },
+      "movement": 0.27013
+    },
+    {
+      "frame": 46,
+      "time_s": 1.533,
+      "timestamp": "00:01.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16235,
+      "body_center": {
+        "x": 0.71873,
+        "y": 0.45233
+      },
+      "movement": 0.27013
+    },
+    {
+      "frame": 47,
+      "time_s": 1.567,
+      "timestamp": "00:01.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1654,
+      "body_center": {
+        "x": 0.71697,
+        "y": 0.45106
+      },
+      "movement": 0.24517
+    },
+    {
+      "frame": 48,
+      "time_s": 1.6,
+      "timestamp": "00:01.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16902,
+      "body_center": {
+        "x": 0.71522,
+        "y": 0.44944
+      },
+      "movement": 0.21804
+    },
+    {
+      "frame": 49,
+      "time_s": 1.633,
+      "timestamp": "00:01.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17004,
+      "body_center": {
+        "x": 0.71485,
+        "y": 0.44797
+      },
+      "movement": 0.24517
+    },
+    {
+      "frame": 50,
+      "time_s": 1.667,
+      "timestamp": "00:01.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17257,
+      "body_center": {
+        "x": 0.71345,
+        "y": 0.44829
+      },
+      "movement": 0.26111
+    },
+    {
+      "frame": 51,
+      "time_s": 1.7,
+      "timestamp": "00:01.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1726,
+      "body_center": {
+        "x": 0.71315,
+        "y": 0.45053
+      },
+      "movement": 0.27013
+    },
+    {
+      "frame": 52,
+      "time_s": 1.733,
+      "timestamp": "00:01.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1726,
+      "body_center": {
+        "x": 0.71275,
+        "y": 0.45033
+      },
+      "movement": 0.27013
+    },
+    {
+      "frame": 53,
+      "time_s": 1.767,
+      "timestamp": "00:01.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17447,
+      "body_center": {
+        "x": 0.71158,
+        "y": 0.45009
+      },
+      "movement": 0.26111
+    },
+    {
+      "frame": 54,
+      "time_s": 1.8,
+      "timestamp": "00:01.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17354,
+      "body_center": {
+        "x": 0.7104,
+        "y": 0.44969
+      },
+      "movement": 0.24517
+    },
+    {
+      "frame": 55,
+      "time_s": 1.833,
+      "timestamp": "00:01.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17545,
+      "body_center": {
+        "x": 0.70871,
+        "y": 0.44901
+      },
+      "movement": 0.24517
+    },
+    {
+      "frame": 56,
+      "time_s": 1.867,
+      "timestamp": "00:01.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17475,
+      "body_center": {
+        "x": 0.70833,
+        "y": 0.44751
+      },
+      "movement": 0.24202
+    },
+    {
+      "frame": 57,
+      "time_s": 1.9,
+      "timestamp": "00:01.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17459,
+      "body_center": {
+        "x": 0.70633,
+        "y": 0.44624
+      },
+      "movement": 0.23176
+    },
+    {
+      "frame": 58,
+      "time_s": 1.933,
+      "timestamp": "00:01.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17388,
+      "body_center": {
+        "x": 0.7063,
+        "y": 0.44625
+      },
+      "movement": 0.21804
+    },
+    {
+      "frame": 59,
+      "time_s": 1.967,
+      "timestamp": "00:01.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17419,
+      "body_center": {
+        "x": 0.70514,
+        "y": 0.44669
+      },
+      "movement": 0.21804
+    },
+    {
+      "frame": 60,
+      "time_s": 2.0,
+      "timestamp": "00:02.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17329,
+      "body_center": {
+        "x": 0.70448,
+        "y": 0.44784
+      },
+      "movement": 0.21804
+    },
+    {
+      "frame": 61,
+      "time_s": 2.033,
+      "timestamp": "00:02.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17597,
+      "body_center": {
+        "x": 0.70252,
+        "y": 0.44863
+      },
+      "movement": 0.2166
+    },
+    {
+      "frame": 62,
+      "time_s": 2.067,
+      "timestamp": "00:02.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17479,
+      "body_center": {
+        "x": 0.70241,
+        "y": 0.45006
+      },
+      "movement": 0.20968
+    },
+    {
+      "frame": 63,
+      "time_s": 2.1,
+      "timestamp": "00:02.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17425,
+      "body_center": {
+        "x": 0.70161,
+        "y": 0.45055
+      },
+      "movement": 0.20968
+    },
+    {
+      "frame": 64,
+      "time_s": 2.133,
+      "timestamp": "00:02.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17377,
+      "body_center": {
+        "x": 0.7016,
+        "y": 0.45057
+      },
+      "movement": 0.18458
+    },
+    {
+      "frame": 65,
+      "time_s": 2.167,
+      "timestamp": "00:02.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17338,
+      "body_center": {
+        "x": 0.70158,
+        "y": 0.45063
+      },
+      "movement": 0.18458
+    },
+    {
+      "frame": 66,
+      "time_s": 2.2,
+      "timestamp": "00:02.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17302,
+      "body_center": {
+        "x": 0.70133,
+        "y": 0.44942
+      },
+      "movement": 0.18458
+    },
+    {
+      "frame": 67,
+      "time_s": 2.233,
+      "timestamp": "00:02.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17247,
+      "body_center": {
+        "x": 0.70109,
+        "y": 0.44953
+      },
+      "movement": 0.18458
+    },
+    {
+      "frame": 68,
+      "time_s": 2.267,
+      "timestamp": "00:02.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17256,
+      "body_center": {
+        "x": 0.7008,
+        "y": 0.44964
+      },
+      "movement": 0.16235
+    },
+    {
+      "frame": 69,
+      "time_s": 2.3,
+      "timestamp": "00:02.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17516,
+      "body_center": {
+        "x": 0.69919,
+        "y": 0.44921
+      },
+      "movement": 0.13174
+    },
+    {
+      "frame": 70,
+      "time_s": 2.333,
+      "timestamp": "00:02.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17524,
+      "body_center": {
+        "x": 0.6993,
+        "y": 0.44815
+      },
+      "movement": 0.13174
+    },
+    {
+      "frame": 71,
+      "time_s": 2.367,
+      "timestamp": "00:02.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17643,
+      "body_center": {
+        "x": 0.69859,
+        "y": 0.4485
+      },
+      "movement": 0.18165
+    },
+    {
+      "frame": 72,
+      "time_s": 2.4,
+      "timestamp": "00:02.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17654,
+      "body_center": {
+        "x": 0.69866,
+        "y": 0.44733
+      },
+      "movement": 0.18165
+    },
+    {
+      "frame": 73,
+      "time_s": 2.433,
+      "timestamp": "00:02.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17662,
+      "body_center": {
+        "x": 0.69865,
+        "y": 0.44593
+      },
+      "movement": 0.13174
+    },
+    {
+      "frame": 74,
+      "time_s": 2.467,
+      "timestamp": "00:02.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1765,
+      "body_center": {
+        "x": 0.69813,
+        "y": 0.44556
+      },
+      "movement": 0.13174
+    },
+    {
+      "frame": 75,
+      "time_s": 2.5,
+      "timestamp": "00:02.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17655,
+      "body_center": {
+        "x": 0.69781,
+        "y": 0.4455
+      },
+      "movement": 0.13174
+    },
+    {
+      "frame": 76,
+      "time_s": 2.533,
+      "timestamp": "00:02.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17775,
+      "body_center": {
+        "x": 0.69674,
+        "y": 0.44552
+      },
+      "movement": 0.13174
+    },
+    {
+      "frame": 77,
+      "time_s": 2.567,
+      "timestamp": "00:02.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17963,
+      "body_center": {
+        "x": 0.69556,
+        "y": 0.44592
+      },
+      "movement": 0.12598
+    },
+    {
+      "frame": 78,
+      "time_s": 2.6,
+      "timestamp": "00:02.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17956,
+      "body_center": {
+        "x": 0.69537,
+        "y": 0.44556
+      },
+      "movement": 0.12598
+    },
+    {
+      "frame": 79,
+      "time_s": 2.633,
+      "timestamp": "00:02.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17834,
+      "body_center": {
+        "x": 0.69463,
+        "y": 0.44552
+      },
+      "movement": 0.11623
+    },
+    {
+      "frame": 80,
+      "time_s": 2.667,
+      "timestamp": "00:02.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17748,
+      "body_center": {
+        "x": 0.69423,
+        "y": 0.44533
+      },
+      "movement": 0.11623
+    },
+    {
+      "frame": 81,
+      "time_s": 2.7,
+      "timestamp": "00:02.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17761,
+      "body_center": {
+        "x": 0.69393,
+        "y": 0.44535
+      },
+      "movement": 0.11623
+    },
+    {
+      "frame": 82,
+      "time_s": 2.733,
+      "timestamp": "00:02.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17872,
+      "body_center": {
+        "x": 0.69281,
+        "y": 0.44523
+      },
+      "movement": 0.11623
+    },
+    {
+      "frame": 83,
+      "time_s": 2.767,
+      "timestamp": "00:02.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18016,
+      "body_center": {
+        "x": 0.6921,
+        "y": 0.44518
+      },
+      "movement": 0.11623
+    },
+    {
+      "frame": 84,
+      "time_s": 2.8,
+      "timestamp": "00:02.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18163,
+      "body_center": {
+        "x": 0.69115,
+        "y": 0.44482
+      },
+      "movement": 0.11623
+    },
+    {
+      "frame": 85,
+      "time_s": 2.833,
+      "timestamp": "00:02.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18164,
+      "body_center": {
+        "x": 0.69126,
+        "y": 0.44484
+      },
+      "movement": 0.12598
+    },
+    {
+      "frame": 86,
+      "time_s": 2.867,
+      "timestamp": "00:02.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18055,
+      "body_center": {
+        "x": 0.69074,
+        "y": 0.44381
+      },
+      "movement": 0.16906
+    },
+    {
+      "frame": 87,
+      "time_s": 2.9,
+      "timestamp": "00:02.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18026,
+      "body_center": {
+        "x": 0.69094,
+        "y": 0.44363
+      },
+      "movement": 0.18797
+    },
+    {
+      "frame": 88,
+      "time_s": 2.933,
+      "timestamp": "00:02.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1803,
+      "body_center": {
+        "x": 0.69097,
+        "y": 0.44337
+      },
+      "movement": 0.19118
+    },
+    {
+      "frame": 89,
+      "time_s": 2.967,
+      "timestamp": "00:02.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17825,
+      "body_center": {
+        "x": 0.69322,
+        "y": 0.4431
+      },
+      "movement": 0.21407
+    },
+    {
+      "frame": 90,
+      "time_s": 3.0,
+      "timestamp": "00:03.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17448,
+      "body_center": {
+        "x": 0.6955,
+        "y": 0.44231
+      },
+      "movement": 0.21407
+    },
+    {
+      "frame": 91,
+      "time_s": 3.033,
+      "timestamp": "00:03.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17213,
+      "body_center": {
+        "x": 0.6976,
+        "y": 0.44234
+      },
+      "movement": 0.21407
+    },
+    {
+      "frame": 92,
+      "time_s": 3.067,
+      "timestamp": "00:03.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17008,
+      "body_center": {
+        "x": 0.70034,
+        "y": 0.44234
+      },
+      "movement": 0.21785
+    },
+    {
+      "frame": 93,
+      "time_s": 3.1,
+      "timestamp": "00:03.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16856,
+      "body_center": {
+        "x": 0.70153,
+        "y": 0.44256
+      },
+      "movement": 0.21785
+    },
+    {
+      "frame": 94,
+      "time_s": 3.133,
+      "timestamp": "00:03.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16878,
+      "body_center": {
+        "x": 0.70306,
+        "y": 0.44252
+      },
+      "movement": 0.21785
+    },
+    {
+      "frame": 95,
+      "time_s": 3.167,
+      "timestamp": "00:03.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16784,
+      "body_center": {
+        "x": 0.70428,
+        "y": 0.4424
+      },
+      "movement": 0.27568
+    },
+    {
+      "frame": 96,
+      "time_s": 3.2,
+      "timestamp": "00:03.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16879,
+      "body_center": {
+        "x": 0.70425,
+        "y": 0.44211
+      },
+      "movement": 0.21785
+    },
+    {
+      "frame": 97,
+      "time_s": 3.233,
+      "timestamp": "00:03.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16899,
+      "body_center": {
+        "x": 0.7049,
+        "y": 0.44152
+      },
+      "movement": 0.21407
+    },
+    {
+      "frame": 98,
+      "time_s": 3.267,
+      "timestamp": "00:03.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16989,
+      "body_center": {
+        "x": 0.70488,
+        "y": 0.43958
+      },
+      "movement": 0.17156
+    },
+    {
+      "frame": 99,
+      "time_s": 3.3,
+      "timestamp": "00:03.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16961,
+      "body_center": {
+        "x": 0.70527,
+        "y": 0.43914
+      },
+      "movement": 0.16497
+    },
+    {
+      "frame": 100,
+      "time_s": 3.333,
+      "timestamp": "00:03.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16909,
+      "body_center": {
+        "x": 0.70601,
+        "y": 0.43852
+      },
+      "movement": 0.15738
+    },
+    {
+      "frame": 101,
+      "time_s": 3.367,
+      "timestamp": "00:03.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1677,
+      "body_center": {
+        "x": 0.70758,
+        "y": 0.43846
+      },
+      "movement": 0.14714
+    },
+    {
+      "frame": 102,
+      "time_s": 3.4,
+      "timestamp": "00:03.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16819,
+      "body_center": {
+        "x": 0.70772,
+        "y": 0.43845
+      },
+      "movement": 0.10527
+    },
+    {
+      "frame": 103,
+      "time_s": 3.433,
+      "timestamp": "00:03.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1683,
+      "body_center": {
+        "x": 0.70806,
+        "y": 0.43812
+      },
+      "movement": 0.12052
+    },
+    {
+      "frame": 104,
+      "time_s": 3.467,
+      "timestamp": "00:03.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1685,
+      "body_center": {
+        "x": 0.70808,
+        "y": 0.43717
+      },
+      "movement": 0.10527
+    },
+    {
+      "frame": 105,
+      "time_s": 3.5,
+      "timestamp": "00:03.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16872,
+      "body_center": {
+        "x": 0.70823,
+        "y": 0.43696
+      },
+      "movement": 0.10527
+    },
+    {
+      "frame": 106,
+      "time_s": 3.533,
+      "timestamp": "00:03.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17004,
+      "body_center": {
+        "x": 0.70901,
+        "y": 0.43671
+      },
+      "movement": 0.10645
+    },
+    {
+      "frame": 107,
+      "time_s": 3.567,
+      "timestamp": "00:03.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17006,
+      "body_center": {
+        "x": 0.70931,
+        "y": 0.43672
+      },
+      "movement": 0.10645
+    },
+    {
+      "frame": 108,
+      "time_s": 3.6,
+      "timestamp": "00:03.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17053,
+      "body_center": {
+        "x": 0.70911,
+        "y": 0.43673
+      },
+      "movement": 0.10645
+    },
+    {
+      "frame": 109,
+      "time_s": 3.633,
+      "timestamp": "00:03.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17324,
+      "body_center": {
+        "x": 0.70974,
+        "y": 0.43701
+      },
+      "movement": 0.12052
+    },
+    {
+      "frame": 110,
+      "time_s": 3.667,
+      "timestamp": "00:03.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17367,
+      "body_center": {
+        "x": 0.70953,
+        "y": 0.43702
+      },
+      "movement": 0.14714
+    },
+    {
+      "frame": 111,
+      "time_s": 3.7,
+      "timestamp": "00:03.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17508,
+      "body_center": {
+        "x": 0.7099,
+        "y": 0.43752
+      },
+      "movement": 0.12534
+    },
+    {
+      "frame": 112,
+      "time_s": 3.733,
+      "timestamp": "00:03.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17729,
+      "body_center": {
+        "x": 0.70876,
+        "y": 0.43798
+      },
+      "movement": 0.14714
+    },
+    {
+      "frame": 113,
+      "time_s": 3.767,
+      "timestamp": "00:03.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17853,
+      "body_center": {
+        "x": 0.70888,
+        "y": 0.44039
+      },
+      "movement": 0.1298
+    },
+    {
+      "frame": 114,
+      "time_s": 3.8,
+      "timestamp": "00:03.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1794,
+      "body_center": {
+        "x": 0.70881,
+        "y": 0.4418
+      },
+      "movement": 0.17305
+    },
+    {
+      "frame": 115,
+      "time_s": 3.833,
+      "timestamp": "00:03.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17755,
+      "body_center": {
+        "x": 0.7099,
+        "y": 0.44319
+      },
+      "movement": 0.20954
+    },
+    {
+      "frame": 116,
+      "time_s": 3.867,
+      "timestamp": "00:03.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17683,
+      "body_center": {
+        "x": 0.71013,
+        "y": 0.44443
+      },
+      "movement": 0.20954
+    },
+    {
+      "frame": 117,
+      "time_s": 3.9,
+      "timestamp": "00:03.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17666,
+      "body_center": {
+        "x": 0.71047,
+        "y": 0.44507
+      },
+      "movement": 0.21022
+    },
+    {
+      "frame": 118,
+      "time_s": 3.933,
+      "timestamp": "00:03.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17535,
+      "body_center": {
+        "x": 0.71204,
+        "y": 0.44506
+      },
+      "movement": 0.21022
+    },
+    {
+      "frame": 119,
+      "time_s": 3.967,
+      "timestamp": "00:03.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17462,
+      "body_center": {
+        "x": 0.71231,
+        "y": 0.44578
+      },
+      "movement": 0.20954
+    },
+    {
+      "frame": 120,
+      "time_s": 4.0,
+      "timestamp": "00:04.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17351,
+      "body_center": {
+        "x": 0.71307,
+        "y": 0.44641
+      },
+      "movement": 0.20954
+    },
+    {
+      "frame": 121,
+      "time_s": 4.033,
+      "timestamp": "00:04.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17069,
+      "body_center": {
+        "x": 0.71439,
+        "y": 0.44814
+      },
+      "movement": 0.17305
+    },
+    {
+      "frame": 122,
+      "time_s": 4.067,
+      "timestamp": "00:04.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17246,
+      "body_center": {
+        "x": 0.71354,
+        "y": 0.44802
+      },
+      "movement": 0.14676
+    },
+    {
+      "frame": 123,
+      "time_s": 4.1,
+      "timestamp": "00:04.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1709,
+      "body_center": {
+        "x": 0.7153,
+        "y": 0.44843
+      },
+      "movement": 0.13672
+    },
+    {
+      "frame": 124,
+      "time_s": 4.133,
+      "timestamp": "00:04.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17237,
+      "body_center": {
+        "x": 0.71453,
+        "y": 0.44845
+      },
+      "movement": 0.14676
+    },
+    {
+      "frame": 125,
+      "time_s": 4.167,
+      "timestamp": "00:04.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17286,
+      "body_center": {
+        "x": 0.71492,
+        "y": 0.44851
+      },
+      "movement": 0.13672
+    },
+    {
+      "frame": 126,
+      "time_s": 4.2,
+      "timestamp": "00:04.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17505,
+      "body_center": {
+        "x": 0.71355,
+        "y": 0.44819
+      },
+      "movement": 0.13672
+    },
+    {
+      "frame": 127,
+      "time_s": 4.233,
+      "timestamp": "00:04.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17487,
+      "body_center": {
+        "x": 0.71388,
+        "y": 0.44813
+      },
+      "movement": 0.13672
+    },
+    {
+      "frame": 128,
+      "time_s": 4.267,
+      "timestamp": "00:04.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.174,
+      "body_center": {
+        "x": 0.7141,
+        "y": 0.44824
+      },
+      "movement": 0.13672
+    },
+    {
+      "frame": 129,
+      "time_s": 4.3,
+      "timestamp": "00:04.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17441,
+      "body_center": {
+        "x": 0.71379,
+        "y": 0.44804
+      },
+      "movement": 0.07072
+    },
+    {
+      "frame": 130,
+      "time_s": 4.333,
+      "timestamp": "00:04.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17201,
+      "body_center": {
+        "x": 0.71496,
+        "y": 0.44854
+      },
+      "movement": 0.07072
+    },
+    {
+      "frame": 131,
+      "time_s": 4.367,
+      "timestamp": "00:04.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17274,
+      "body_center": {
+        "x": 0.71454,
+        "y": 0.44851
+      },
+      "movement": 0.07072
+    },
+    {
+      "frame": 132,
+      "time_s": 4.4,
+      "timestamp": "00:04.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1727,
+      "body_center": {
+        "x": 0.71447,
+        "y": 0.4482
+      },
+      "movement": 0.10494
+    },
+    {
+      "frame": 133,
+      "time_s": 4.433,
+      "timestamp": "00:04.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17092,
+      "body_center": {
+        "x": 0.7154,
+        "y": 0.44762
+      },
+      "movement": 0.10494
+    },
+    {
+      "frame": 134,
+      "time_s": 4.467,
+      "timestamp": "00:04.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17364,
+      "body_center": {
+        "x": 0.71398,
+        "y": 0.44727
+      },
+      "movement": 0.13158
+    },
+    {
+      "frame": 135,
+      "time_s": 4.5,
+      "timestamp": "00:04.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17368,
+      "body_center": {
+        "x": 0.71411,
+        "y": 0.44749
+      },
+      "movement": 0.13158
+    },
+    {
+      "frame": 136,
+      "time_s": 4.533,
+      "timestamp": "00:04.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17272,
+      "body_center": {
+        "x": 0.71397,
+        "y": 0.44823
+      },
+      "movement": 0.13158
+    },
+    {
+      "frame": 137,
+      "time_s": 4.567,
+      "timestamp": "00:04.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17246,
+      "body_center": {
+        "x": 0.71394,
+        "y": 0.44884
+      },
+      "movement": 0.10494
+    },
+    {
+      "frame": 138,
+      "time_s": 4.6,
+      "timestamp": "00:04.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1737,
+      "body_center": {
+        "x": 0.71278,
+        "y": 0.44883
+      },
+      "movement": 0.13158
+    },
+    {
+      "frame": 139,
+      "time_s": 4.633,
+      "timestamp": "00:04.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17459,
+      "body_center": {
+        "x": 0.71162,
+        "y": 0.44842
+      },
+      "movement": 0.14218
+    },
+    {
+      "frame": 140,
+      "time_s": 4.667,
+      "timestamp": "00:04.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17482,
+      "body_center": {
+        "x": 0.71025,
+        "y": 0.44785
+      },
+      "movement": 0.14218
+    },
+    {
+      "frame": 141,
+      "time_s": 4.7,
+      "timestamp": "00:04.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17431,
+      "body_center": {
+        "x": 0.70996,
+        "y": 0.44789
+      },
+      "movement": 0.13158
+    },
+    {
+      "frame": 142,
+      "time_s": 4.733,
+      "timestamp": "00:04.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17473,
+      "body_center": {
+        "x": 0.70963,
+        "y": 0.4478
+      },
+      "movement": 0.14218
+    },
+    {
+      "frame": 143,
+      "time_s": 4.767,
+      "timestamp": "00:04.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17469,
+      "body_center": {
+        "x": 0.70959,
+        "y": 0.44753
+      },
+      "movement": 0.14218
+    },
+    {
+      "frame": 144,
+      "time_s": 4.8,
+      "timestamp": "00:04.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1752,
+      "body_center": {
+        "x": 0.7088,
+        "y": 0.44732
+      },
+      "movement": 0.14218
+    },
+    {
+      "frame": 145,
+      "time_s": 4.833,
+      "timestamp": "00:04.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17478,
+      "body_center": {
+        "x": 0.70799,
+        "y": 0.44586
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 146,
+      "time_s": 4.867,
+      "timestamp": "00:04.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1754,
+      "body_center": {
+        "x": 0.70709,
+        "y": 0.44521
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 147,
+      "time_s": 4.9,
+      "timestamp": "00:04.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17484,
+      "body_center": {
+        "x": 0.70648,
+        "y": 0.44505
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 148,
+      "time_s": 4.933,
+      "timestamp": "00:04.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17469,
+      "body_center": {
+        "x": 0.70564,
+        "y": 0.44394
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 149,
+      "time_s": 4.967,
+      "timestamp": "00:04.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17443,
+      "body_center": {
+        "x": 0.70548,
+        "y": 0.44391
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 150,
+      "time_s": 5.0,
+      "timestamp": "00:05.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17451,
+      "body_center": {
+        "x": 0.7048,
+        "y": 0.44373
+      },
+      "movement": 0.14218
+    },
+    {
+      "frame": 151,
+      "time_s": 5.033,
+      "timestamp": "00:05.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17428,
+      "body_center": {
+        "x": 0.70421,
+        "y": 0.44353
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 152,
+      "time_s": 5.067,
+      "timestamp": "00:05.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17534,
+      "body_center": {
+        "x": 0.70308,
+        "y": 0.44356
+      },
+      "movement": 0.11089
+    },
+    {
+      "frame": 153,
+      "time_s": 5.1,
+      "timestamp": "00:05.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17656,
+      "body_center": {
+        "x": 0.70157,
+        "y": 0.44305
+      },
+      "movement": 0.11089
+    },
+    {
+      "frame": 154,
+      "time_s": 5.133,
+      "timestamp": "00:05.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17653,
+      "body_center": {
+        "x": 0.70145,
+        "y": 0.44311
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 155,
+      "time_s": 5.167,
+      "timestamp": "00:05.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17751,
+      "body_center": {
+        "x": 0.70094,
+        "y": 0.44355
+      },
+      "movement": 0.12288
+    },
+    {
+      "frame": 156,
+      "time_s": 5.2,
+      "timestamp": "00:05.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17738,
+      "body_center": {
+        "x": 0.70078,
+        "y": 0.44444
+      },
+      "movement": 0.14237
+    },
+    {
+      "frame": 157,
+      "time_s": 5.233,
+      "timestamp": "00:05.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17753,
+      "body_center": {
+        "x": 0.70056,
+        "y": 0.44455
+      },
+      "movement": 0.14237
+    },
+    {
+      "frame": 158,
+      "time_s": 5.267,
+      "timestamp": "00:05.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17741,
+      "body_center": {
+        "x": 0.70059,
+        "y": 0.44489
+      },
+      "movement": 0.1543
+    },
+    {
+      "frame": 159,
+      "time_s": 5.3,
+      "timestamp": "00:05.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17774,
+      "body_center": {
+        "x": 0.7003,
+        "y": 0.44597
+      },
+      "movement": 0.1543
+    },
+    {
+      "frame": 160,
+      "time_s": 5.333,
+      "timestamp": "00:05.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.176,
+      "body_center": {
+        "x": 0.70102,
+        "y": 0.44723
+      },
+      "movement": 0.1543
+    },
+    {
+      "frame": 161,
+      "time_s": 5.367,
+      "timestamp": "00:05.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17417,
+      "body_center": {
+        "x": 0.70141,
+        "y": 0.44881
+      },
+      "movement": 0.18923
+    },
+    {
+      "frame": 162,
+      "time_s": 5.4,
+      "timestamp": "00:05.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17444,
+      "body_center": {
+        "x": 0.70076,
+        "y": 0.4493
+      },
+      "movement": 0.25162
+    },
+    {
+      "frame": 163,
+      "time_s": 5.433,
+      "timestamp": "00:05.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17421,
+      "body_center": {
+        "x": 0.70059,
+        "y": 0.44967
+      },
+      "movement": 0.27416
+    },
+    {
+      "frame": 164,
+      "time_s": 5.467,
+      "timestamp": "00:05.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17578,
+      "body_center": {
+        "x": 0.69679,
+        "y": 0.44985
+      },
+      "movement": 0.5286
+    },
+    {
+      "frame": 165,
+      "time_s": 5.5,
+      "timestamp": "00:05.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17745,
+      "body_center": {
+        "x": 0.69328,
+        "y": 0.4512
+      },
+      "movement": 0.63489
+    },
+    {
+      "frame": 166,
+      "time_s": 5.533,
+      "timestamp": "00:05.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17746,
+      "body_center": {
+        "x": 0.68964,
+        "y": 0.45289
+      },
+      "movement": 0.64286
+    },
+    {
+      "frame": 167,
+      "time_s": 5.567,
+      "timestamp": "00:05.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17635,
+      "body_center": {
+        "x": 0.68648,
+        "y": 0.45301
+      },
+      "movement": 0.64286
+    },
+    {
+      "frame": 168,
+      "time_s": 5.6,
+      "timestamp": "00:05.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17533,
+      "body_center": {
+        "x": 0.6819,
+        "y": 0.45331
+      },
+      "movement": 0.64286
+    },
+    {
+      "frame": 169,
+      "time_s": 5.633,
+      "timestamp": "00:05.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17665,
+      "body_center": {
+        "x": 0.67599,
+        "y": 0.45456
+      },
+      "movement": 0.64286
+    },
+    {
+      "frame": 170,
+      "time_s": 5.667,
+      "timestamp": "00:05.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17692,
+      "body_center": {
+        "x": 0.66983,
+        "y": 0.45586
+      },
+      "movement": 0.64286
+    },
+    {
+      "frame": 171,
+      "time_s": 5.7,
+      "timestamp": "00:05.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18017,
+      "body_center": {
+        "x": 0.66479,
+        "y": 0.45649
+      },
+      "movement": 0.64286
+    },
+    {
+      "frame": 172,
+      "time_s": 5.733,
+      "timestamp": "00:05.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17621,
+      "body_center": {
+        "x": 0.66048,
+        "y": 0.45411
+      },
+      "movement": 0.6222
+    },
+    {
+      "frame": 173,
+      "time_s": 5.767,
+      "timestamp": "00:05.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17319,
+      "body_center": {
+        "x": 0.6569,
+        "y": 0.45332
+      },
+      "movement": 0.56139
+    },
+    {
+      "frame": 174,
+      "time_s": 5.8,
+      "timestamp": "00:05.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17268,
+      "body_center": {
+        "x": 0.65435,
+        "y": 0.45228
+      },
+      "movement": 0.56139
+    },
+    {
+      "frame": 175,
+      "time_s": 5.833,
+      "timestamp": "00:05.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17201,
+      "body_center": {
+        "x": 0.65252,
+        "y": 0.4526
+      },
+      "movement": 0.48397
+    },
+    {
+      "frame": 176,
+      "time_s": 5.867,
+      "timestamp": "00:05.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16949,
+      "body_center": {
+        "x": 0.65007,
+        "y": 0.45294
+      },
+      "movement": 0.42992
+    },
+    {
+      "frame": 177,
+      "time_s": 5.9,
+      "timestamp": "00:05.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16957,
+      "body_center": {
+        "x": 0.64861,
+        "y": 0.45469
+      },
+      "movement": 0.40714
+    },
+    {
+      "frame": 178,
+      "time_s": 5.933,
+      "timestamp": "00:05.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17179,
+      "body_center": {
+        "x": 0.64725,
+        "y": 0.45575
+      },
+      "movement": 0.40064
+    },
+    {
+      "frame": 179,
+      "time_s": 5.967,
+      "timestamp": "00:05.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1707,
+      "body_center": {
+        "x": 0.64587,
+        "y": 0.4587
+      },
+      "movement": 0.32678
+    },
+    {
+      "frame": 180,
+      "time_s": 6.0,
+      "timestamp": "00:06.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17183,
+      "body_center": {
+        "x": 0.64458,
+        "y": 0.46057
+      },
+      "movement": 0.30349
+    },
+    {
+      "frame": 181,
+      "time_s": 6.033,
+      "timestamp": "00:06.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17028,
+      "body_center": {
+        "x": 0.64486,
+        "y": 0.46036
+      },
+      "movement": 0.2672
+    },
+    {
+      "frame": 182,
+      "time_s": 6.067,
+      "timestamp": "00:06.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16895,
+      "body_center": {
+        "x": 0.64516,
+        "y": 0.46187
+      },
+      "movement": 0.1895
+    },
+    {
+      "frame": 183,
+      "time_s": 6.1,
+      "timestamp": "00:06.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16876,
+      "body_center": {
+        "x": 0.64499,
+        "y": 0.46164
+      },
+      "movement": 0.09927
+    },
+    {
+      "frame": 184,
+      "time_s": 6.133,
+      "timestamp": "00:06.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16884,
+      "body_center": {
+        "x": 0.6454,
+        "y": 0.46126
+      },
+      "movement": 0.09927
+    },
+    {
+      "frame": 185,
+      "time_s": 6.167,
+      "timestamp": "00:06.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16885,
+      "body_center": {
+        "x": 0.64558,
+        "y": 0.46088
+      },
+      "movement": 0.09927
+    },
+    {
+      "frame": 186,
+      "time_s": 6.2,
+      "timestamp": "00:06.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16899,
+      "body_center": {
+        "x": 0.6457,
+        "y": 0.46068
+      },
+      "movement": 0.09927
+    },
+    {
+      "frame": 187,
+      "time_s": 6.233,
+      "timestamp": "00:06.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17142,
+      "body_center": {
+        "x": 0.64464,
+        "y": 0.46053
+      },
+      "movement": 0.09927
+    },
+    {
+      "frame": 188,
+      "time_s": 6.267,
+      "timestamp": "00:06.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17144,
+      "body_center": {
+        "x": 0.64482,
+        "y": 0.46049
+      },
+      "movement": 0.09927
+    },
+    {
+      "frame": 189,
+      "time_s": 6.3,
+      "timestamp": "00:06.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17294,
+      "body_center": {
+        "x": 0.64506,
+        "y": 0.4603
+      },
+      "movement": 0.09927
+    },
+    {
+      "frame": 190,
+      "time_s": 6.333,
+      "timestamp": "00:06.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1735,
+      "body_center": {
+        "x": 0.6455,
+        "y": 0.45979
+      },
+      "movement": 0.11728
+    },
+    {
+      "frame": 191,
+      "time_s": 6.367,
+      "timestamp": "00:06.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17338,
+      "body_center": {
+        "x": 0.64664,
+        "y": 0.45768
+      },
+      "movement": 0.15875
+    },
+    {
+      "frame": 192,
+      "time_s": 6.4,
+      "timestamp": "00:06.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17315,
+      "body_center": {
+        "x": 0.64763,
+        "y": 0.45668
+      },
+      "movement": 0.1895
+    },
+    {
+      "frame": 193,
+      "time_s": 6.433,
+      "timestamp": "00:06.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17491,
+      "body_center": {
+        "x": 0.64887,
+        "y": 0.45666
+      },
+      "movement": 0.21468
+    },
+    {
+      "frame": 194,
+      "time_s": 6.467,
+      "timestamp": "00:06.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17544,
+      "body_center": {
+        "x": 0.64908,
+        "y": 0.45613
+      },
+      "movement": 0.22988
+    },
+    {
+      "frame": 195,
+      "time_s": 6.5,
+      "timestamp": "00:06.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17435,
+      "body_center": {
+        "x": 0.65021,
+        "y": 0.45682
+      },
+      "movement": 0.22988
+    },
+    {
+      "frame": 196,
+      "time_s": 6.533,
+      "timestamp": "00:06.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17312,
+      "body_center": {
+        "x": 0.65096,
+        "y": 0.45884
+      },
+      "movement": 0.22988
+    },
+    {
+      "frame": 197,
+      "time_s": 6.567,
+      "timestamp": "00:06.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17361,
+      "body_center": {
+        "x": 0.65063,
+        "y": 0.45972
+      },
+      "movement": 0.22988
+    },
+    {
+      "frame": 198,
+      "time_s": 6.6,
+      "timestamp": "00:06.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17284,
+      "body_center": {
+        "x": 0.65224,
+        "y": 0.46132
+      },
+      "movement": 0.22988
+    },
+    {
+      "frame": 199,
+      "time_s": 6.633,
+      "timestamp": "00:06.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17263,
+      "body_center": {
+        "x": 0.65218,
+        "y": 0.46385
+      },
+      "movement": 0.21468
+    },
+    {
+      "frame": 200,
+      "time_s": 6.667,
+      "timestamp": "00:06.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17271,
+      "body_center": {
+        "x": 0.65325,
+        "y": 0.46618
+      },
+      "movement": 0.15875
+    },
+    {
+      "frame": 201,
+      "time_s": 6.7,
+      "timestamp": "00:06.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17309,
+      "body_center": {
+        "x": 0.65346,
+        "y": 0.46629
+      },
+      "movement": 0.15875
+    },
+    {
+      "frame": 202,
+      "time_s": 6.733,
+      "timestamp": "00:06.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17275,
+      "body_center": {
+        "x": 0.65417,
+        "y": 0.46619
+      },
+      "movement": 0.14544
+    },
+    {
+      "frame": 203,
+      "time_s": 6.767,
+      "timestamp": "00:06.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17284,
+      "body_center": {
+        "x": 0.65449,
+        "y": 0.46656
+      },
+      "movement": 0.13135
+    },
+    {
+      "frame": 204,
+      "time_s": 6.8,
+      "timestamp": "00:06.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17426,
+      "body_center": {
+        "x": 0.65563,
+        "y": 0.46857
+      },
+      "movement": 0.12509
+    },
+    {
+      "frame": 205,
+      "time_s": 6.833,
+      "timestamp": "00:06.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17511,
+      "body_center": {
+        "x": 0.65564,
+        "y": 0.46912
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 206,
+      "time_s": 6.867,
+      "timestamp": "00:06.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17499,
+      "body_center": {
+        "x": 0.65616,
+        "y": 0.46915
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 207,
+      "time_s": 6.9,
+      "timestamp": "00:06.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17541,
+      "body_center": {
+        "x": 0.6562,
+        "y": 0.4684
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 208,
+      "time_s": 6.933,
+      "timestamp": "00:06.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17597,
+      "body_center": {
+        "x": 0.65705,
+        "y": 0.46836
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 209,
+      "time_s": 6.967,
+      "timestamp": "00:06.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17596,
+      "body_center": {
+        "x": 0.65703,
+        "y": 0.46834
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 210,
+      "time_s": 7.0,
+      "timestamp": "00:07.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17588,
+      "body_center": {
+        "x": 0.65761,
+        "y": 0.46842
+      },
+      "movement": 0.10171
+    },
+    {
+      "frame": 211,
+      "time_s": 7.033,
+      "timestamp": "00:07.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17592,
+      "body_center": {
+        "x": 0.6578,
+        "y": 0.46803
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 212,
+      "time_s": 7.067,
+      "timestamp": "00:07.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17507,
+      "body_center": {
+        "x": 0.65842,
+        "y": 0.46525
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 213,
+      "time_s": 7.1,
+      "timestamp": "00:07.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17366,
+      "body_center": {
+        "x": 0.65914,
+        "y": 0.46497
+      },
+      "movement": 0.10094
+    },
+    {
+      "frame": 214,
+      "time_s": 7.133,
+      "timestamp": "00:07.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1737,
+      "body_center": {
+        "x": 0.65913,
+        "y": 0.4647
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 215,
+      "time_s": 7.167,
+      "timestamp": "00:07.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17375,
+      "body_center": {
+        "x": 0.65912,
+        "y": 0.4653
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 216,
+      "time_s": 7.2,
+      "timestamp": "00:07.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17417,
+      "body_center": {
+        "x": 0.65891,
+        "y": 0.46626
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 217,
+      "time_s": 7.233,
+      "timestamp": "00:07.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17472,
+      "body_center": {
+        "x": 0.65866,
+        "y": 0.46641
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 218,
+      "time_s": 7.267,
+      "timestamp": "00:07.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17485,
+      "body_center": {
+        "x": 0.65875,
+        "y": 0.4664
+      },
+      "movement": 0.09056
+    },
+    {
+      "frame": 219,
+      "time_s": 7.3,
+      "timestamp": "00:07.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17463,
+      "body_center": {
+        "x": 0.65899,
+        "y": 0.46681
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 220,
+      "time_s": 7.333,
+      "timestamp": "00:07.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17512,
+      "body_center": {
+        "x": 0.65876,
+        "y": 0.46696
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 221,
+      "time_s": 7.367,
+      "timestamp": "00:07.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17553,
+      "body_center": {
+        "x": 0.65922,
+        "y": 0.46803
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 222,
+      "time_s": 7.4,
+      "timestamp": "00:07.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17578,
+      "body_center": {
+        "x": 0.65907,
+        "y": 0.46829
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 223,
+      "time_s": 7.433,
+      "timestamp": "00:07.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17549,
+      "body_center": {
+        "x": 0.65932,
+        "y": 0.46883
+      },
+      "movement": 0.05461
+    },
+    {
+      "frame": 224,
+      "time_s": 7.467,
+      "timestamp": "00:07.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17518,
+      "body_center": {
+        "x": 0.65951,
+        "y": 0.46833
+      },
+      "movement": 0.08225
+    },
+    {
+      "frame": 225,
+      "time_s": 7.5,
+      "timestamp": "00:07.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17458,
+      "body_center": {
+        "x": 0.65976,
+        "y": 0.46814
+      },
+      "movement": 0.09056
+    },
+    {
+      "frame": 226,
+      "time_s": 7.533,
+      "timestamp": "00:07.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17551,
+      "body_center": {
+        "x": 0.65911,
+        "y": 0.46751
+      },
+      "movement": 0.10294
+    },
+    {
+      "frame": 227,
+      "time_s": 7.567,
+      "timestamp": "00:07.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17556,
+      "body_center": {
+        "x": 0.6591,
+        "y": 0.46739
+      },
+      "movement": 0.10294
+    },
+    {
+      "frame": 228,
+      "time_s": 7.6,
+      "timestamp": "00:07.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17583,
+      "body_center": {
+        "x": 0.65831,
+        "y": 0.46699
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 229,
+      "time_s": 7.633,
+      "timestamp": "00:07.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17602,
+      "body_center": {
+        "x": 0.65814,
+        "y": 0.46695
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 230,
+      "time_s": 7.667,
+      "timestamp": "00:07.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17738,
+      "body_center": {
+        "x": 0.65724,
+        "y": 0.46687
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 231,
+      "time_s": 7.7,
+      "timestamp": "00:07.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17723,
+      "body_center": {
+        "x": 0.65748,
+        "y": 0.46603
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 232,
+      "time_s": 7.733,
+      "timestamp": "00:07.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1774,
+      "body_center": {
+        "x": 0.65717,
+        "y": 0.46451
+      },
+      "movement": 0.1476
+    },
+    {
+      "frame": 233,
+      "time_s": 7.767,
+      "timestamp": "00:07.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17814,
+      "body_center": {
+        "x": 0.65756,
+        "y": 0.46405
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 234,
+      "time_s": 7.8,
+      "timestamp": "00:07.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17812,
+      "body_center": {
+        "x": 0.65715,
+        "y": 0.46388
+      },
+      "movement": 0.1476
+    },
+    {
+      "frame": 235,
+      "time_s": 7.833,
+      "timestamp": "00:07.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17844,
+      "body_center": {
+        "x": 0.65695,
+        "y": 0.46369
+      },
+      "movement": 0.1476
+    },
+    {
+      "frame": 236,
+      "time_s": 7.867,
+      "timestamp": "00:07.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17971,
+      "body_center": {
+        "x": 0.65607,
+        "y": 0.46348
+      },
+      "movement": 0.1476
+    },
+    {
+      "frame": 237,
+      "time_s": 7.9,
+      "timestamp": "00:07.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17939,
+      "body_center": {
+        "x": 0.65637,
+        "y": 0.46334
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 238,
+      "time_s": 7.933,
+      "timestamp": "00:07.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17851,
+      "body_center": {
+        "x": 0.65553,
+        "y": 0.46303
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 239,
+      "time_s": 7.967,
+      "timestamp": "00:07.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17846,
+      "body_center": {
+        "x": 0.65572,
+        "y": 0.46288
+      },
+      "movement": 0.10032
+    },
+    {
+      "frame": 240,
+      "time_s": 8.0,
+      "timestamp": "00:08.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17818,
+      "body_center": {
+        "x": 0.65551,
+        "y": 0.46111
+      },
+      "movement": 0.07469
+    },
+    {
+      "frame": 241,
+      "time_s": 8.033,
+      "timestamp": "00:08.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17686,
+      "body_center": {
+        "x": 0.65653,
+        "y": 0.46075
+      },
+      "movement": 0.06332
+    },
+    {
+      "frame": 242,
+      "time_s": 8.067,
+      "timestamp": "00:08.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17653,
+      "body_center": {
+        "x": 0.65638,
+        "y": 0.46076
+      },
+      "movement": 0.06332
+    },
+    {
+      "frame": 243,
+      "time_s": 8.1,
+      "timestamp": "00:08.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17656,
+      "body_center": {
+        "x": 0.65637,
+        "y": 0.46039
+      },
+      "movement": 0.06332
+    },
+    {
+      "frame": 244,
+      "time_s": 8.133,
+      "timestamp": "00:08.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17619,
+      "body_center": {
+        "x": 0.65659,
+        "y": 0.45976
+      },
+      "movement": 0.06332
+    },
+    {
+      "frame": 245,
+      "time_s": 8.167,
+      "timestamp": "00:08.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17522,
+      "body_center": {
+        "x": 0.65689,
+        "y": 0.4589
+      },
+      "movement": 0.06332
+    },
+    {
+      "frame": 246,
+      "time_s": 8.2,
+      "timestamp": "00:08.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17491,
+      "body_center": {
+        "x": 0.65702,
+        "y": 0.45889
+      },
+      "movement": 0.07362
+    },
+    {
+      "frame": 247,
+      "time_s": 8.233,
+      "timestamp": "00:08.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17454,
+      "body_center": {
+        "x": 0.65711,
+        "y": 0.459
+      },
+      "movement": 0.07362
+    },
+    {
+      "frame": 248,
+      "time_s": 8.267,
+      "timestamp": "00:08.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17403,
+      "body_center": {
+        "x": 0.65691,
+        "y": 0.45926
+      },
+      "movement": 0.07362
+    },
+    {
+      "frame": 249,
+      "time_s": 8.3,
+      "timestamp": "00:08.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17425,
+      "body_center": {
+        "x": 0.65686,
+        "y": 0.45978
+      },
+      "movement": 0.09172
+    },
+    {
+      "frame": 250,
+      "time_s": 8.333,
+      "timestamp": "00:08.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17402,
+      "body_center": {
+        "x": 0.65681,
+        "y": 0.45955
+      },
+      "movement": 0.11595
+    },
+    {
+      "frame": 251,
+      "time_s": 8.367,
+      "timestamp": "00:08.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17391,
+      "body_center": {
+        "x": 0.65683,
+        "y": 0.45999
+      },
+      "movement": 0.14975
+    },
+    {
+      "frame": 252,
+      "time_s": 8.4,
+      "timestamp": "00:08.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17463,
+      "body_center": {
+        "x": 0.65639,
+        "y": 0.46073
+      },
+      "movement": 0.14975
+    },
+    {
+      "frame": 253,
+      "time_s": 8.433,
+      "timestamp": "00:08.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17438,
+      "body_center": {
+        "x": 0.65639,
+        "y": 0.46215
+      },
+      "movement": 0.14975
+    },
+    {
+      "frame": 254,
+      "time_s": 8.467,
+      "timestamp": "00:08.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17398,
+      "body_center": {
+        "x": 0.65656,
+        "y": 0.46507
+      },
+      "movement": 0.21438
+    },
+    {
+      "frame": 255,
+      "time_s": 8.5,
+      "timestamp": "00:08.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17242,
+      "body_center": {
+        "x": 0.65721,
+        "y": 0.4661
+      },
+      "movement": 0.2472
+    },
+    {
+      "frame": 256,
+      "time_s": 8.533,
+      "timestamp": "00:08.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16937,
+      "body_center": {
+        "x": 0.65934,
+        "y": 0.46542
+      },
+      "movement": 0.34585
+    },
+    {
+      "frame": 257,
+      "time_s": 8.567,
+      "timestamp": "00:08.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16556,
+      "body_center": {
+        "x": 0.66125,
+        "y": 0.4639
+      },
+      "movement": 0.34585
+    },
+    {
+      "frame": 258,
+      "time_s": 8.6,
+      "timestamp": "00:08.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16323,
+      "body_center": {
+        "x": 0.66252,
+        "y": 0.46223
+      },
+      "movement": 0.38997
+    },
+    {
+      "frame": 259,
+      "time_s": 8.633,
+      "timestamp": "00:08.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1622,
+      "body_center": {
+        "x": 0.66308,
+        "y": 0.46248
+      },
+      "movement": 0.39953
+    },
+    {
+      "frame": 260,
+      "time_s": 8.667,
+      "timestamp": "00:08.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16227,
+      "body_center": {
+        "x": 0.66299,
+        "y": 0.46511
+      },
+      "movement": 0.43294
+    },
+    {
+      "frame": 261,
+      "time_s": 8.7,
+      "timestamp": "00:08.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16274,
+      "body_center": {
+        "x": 0.66296,
+        "y": 0.46696
+      },
+      "movement": 0.43294
+    },
+    {
+      "frame": 262,
+      "time_s": 8.733,
+      "timestamp": "00:08.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16446,
+      "body_center": {
+        "x": 0.66238,
+        "y": 0.47148
+      },
+      "movement": 0.466
+    },
+    {
+      "frame": 263,
+      "time_s": 8.767,
+      "timestamp": "00:08.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16384,
+      "body_center": {
+        "x": 0.66337,
+        "y": 0.47054
+      },
+      "movement": 0.466
+    },
+    {
+      "frame": 264,
+      "time_s": 8.8,
+      "timestamp": "00:08.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16528,
+      "body_center": {
+        "x": 0.66405,
+        "y": 0.46809
+      },
+      "movement": 0.466
+    },
+    {
+      "frame": 265,
+      "time_s": 8.833,
+      "timestamp": "00:08.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16639,
+      "body_center": {
+        "x": 0.66453,
+        "y": 0.4649
+      },
+      "movement": 0.466
+    },
+    {
+      "frame": 266,
+      "time_s": 8.867,
+      "timestamp": "00:08.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16619,
+      "body_center": {
+        "x": 0.66667,
+        "y": 0.46003
+      },
+      "movement": 0.466
+    },
+    {
+      "frame": 267,
+      "time_s": 8.9,
+      "timestamp": "00:08.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16836,
+      "body_center": {
+        "x": 0.66768,
+        "y": 0.45728
+      },
+      "movement": 0.40766
+    },
+    {
+      "frame": 268,
+      "time_s": 8.933,
+      "timestamp": "00:08.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17006,
+      "body_center": {
+        "x": 0.66858,
+        "y": 0.4526
+      },
+      "movement": 0.40766
+    },
+    {
+      "frame": 269,
+      "time_s": 8.967,
+      "timestamp": "00:08.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16968,
+      "body_center": {
+        "x": 0.66981,
+        "y": 0.45159
+      },
+      "movement": 0.29735
+    },
+    {
+      "frame": 270,
+      "time_s": 9.0,
+      "timestamp": "00:09.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16706,
+      "body_center": {
+        "x": 0.67206,
+        "y": 0.45158
+      },
+      "movement": 0.29735
+    },
+    {
+      "frame": 271,
+      "time_s": 9.033,
+      "timestamp": "00:09.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16725,
+      "body_center": {
+        "x": 0.67324,
+        "y": 0.45107
+      },
+      "movement": 0.27627
+    },
+    {
+      "frame": 272,
+      "time_s": 9.067,
+      "timestamp": "00:09.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16729,
+      "body_center": {
+        "x": 0.67351,
+        "y": 0.45072
+      },
+      "movement": 0.23155
+    },
+    {
+      "frame": 273,
+      "time_s": 9.1,
+      "timestamp": "00:09.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17012,
+      "body_center": {
+        "x": 0.67205,
+        "y": 0.45153
+      },
+      "movement": 0.19385
+    },
+    {
+      "frame": 274,
+      "time_s": 9.133,
+      "timestamp": "00:09.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17165,
+      "body_center": {
+        "x": 0.67313,
+        "y": 0.45174
+      },
+      "movement": 0.18888
+    },
+    {
+      "frame": 275,
+      "time_s": 9.167,
+      "timestamp": "00:09.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17198,
+      "body_center": {
+        "x": 0.673,
+        "y": 0.45184
+      },
+      "movement": 0.18888
+    },
+    {
+      "frame": 276,
+      "time_s": 9.2,
+      "timestamp": "00:09.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17347,
+      "body_center": {
+        "x": 0.67242,
+        "y": 0.45166
+      },
+      "movement": 0.13606
+    },
+    {
+      "frame": 277,
+      "time_s": 9.233,
+      "timestamp": "00:09.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17387,
+      "body_center": {
+        "x": 0.67223,
+        "y": 0.45223
+      },
+      "movement": 0.13606
+    },
+    {
+      "frame": 278,
+      "time_s": 9.267,
+      "timestamp": "00:09.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17513,
+      "body_center": {
+        "x": 0.67164,
+        "y": 0.45256
+      },
+      "movement": 0.12447
+    },
+    {
+      "frame": 279,
+      "time_s": 9.3,
+      "timestamp": "00:09.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17554,
+      "body_center": {
+        "x": 0.67147,
+        "y": 0.45364
+      },
+      "movement": 0.12447
+    },
+    {
+      "frame": 280,
+      "time_s": 9.333,
+      "timestamp": "00:09.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17683,
+      "body_center": {
+        "x": 0.67217,
+        "y": 0.45382
+      },
+      "movement": 0.12447
+    },
+    {
+      "frame": 281,
+      "time_s": 9.367,
+      "timestamp": "00:09.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1799,
+      "body_center": {
+        "x": 0.67026,
+        "y": 0.45498
+      },
+      "movement": 0.12447
+    },
+    {
+      "frame": 282,
+      "time_s": 9.4,
+      "timestamp": "00:09.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1805,
+      "body_center": {
+        "x": 0.67099,
+        "y": 0.45534
+      },
+      "movement": 0.13606
+    },
+    {
+      "frame": 283,
+      "time_s": 9.433,
+      "timestamp": "00:09.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18225,
+      "body_center": {
+        "x": 0.66998,
+        "y": 0.45565
+      },
+      "movement": 0.17472
+    },
+    {
+      "frame": 284,
+      "time_s": 9.467,
+      "timestamp": "00:09.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18239,
+      "body_center": {
+        "x": 0.67025,
+        "y": 0.45567
+      },
+      "movement": 0.18888
+    },
+    {
+      "frame": 285,
+      "time_s": 9.5,
+      "timestamp": "00:09.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18217,
+      "body_center": {
+        "x": 0.67039,
+        "y": 0.45583
+      },
+      "movement": 0.19252
+    },
+    {
+      "frame": 286,
+      "time_s": 9.533,
+      "timestamp": "00:09.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1827,
+      "body_center": {
+        "x": 0.67062,
+        "y": 0.45274
+      },
+      "movement": 0.2104
+    },
+    {
+      "frame": 287,
+      "time_s": 9.567,
+      "timestamp": "00:09.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18108,
+      "body_center": {
+        "x": 0.67164,
+        "y": 0.45195
+      },
+      "movement": 0.2104
+    },
+    {
+      "frame": 288,
+      "time_s": 9.6,
+      "timestamp": "00:09.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18134,
+      "body_center": {
+        "x": 0.67184,
+        "y": 0.44981
+      },
+      "movement": 0.19252
+    },
+    {
+      "frame": 289,
+      "time_s": 9.633,
+      "timestamp": "00:09.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18081,
+      "body_center": {
+        "x": 0.67224,
+        "y": 0.44873
+      },
+      "movement": 0.19252
+    },
+    {
+      "frame": 290,
+      "time_s": 9.667,
+      "timestamp": "00:09.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18102,
+      "body_center": {
+        "x": 0.67239,
+        "y": 0.44674
+      },
+      "movement": 0.19252
+    },
+    {
+      "frame": 291,
+      "time_s": 9.7,
+      "timestamp": "00:09.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.18111,
+      "body_center": {
+        "x": 0.67273,
+        "y": 0.44491
+      },
+      "movement": 0.19252
+    },
+    {
+      "frame": 292,
+      "time_s": 9.733,
+      "timestamp": "00:09.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1806,
+      "body_center": {
+        "x": 0.67326,
+        "y": 0.44309
+      },
+      "movement": 0.19252
+    },
+    {
+      "frame": 293,
+      "time_s": 9.767,
+      "timestamp": "00:09.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17992,
+      "body_center": {
+        "x": 0.67359,
+        "y": 0.44207
+      },
+      "movement": 0.19252
+    },
+    {
+      "frame": 294,
+      "time_s": 9.8,
+      "timestamp": "00:09.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17939,
+      "body_center": {
+        "x": 0.67353,
+        "y": 0.44132
+      },
+      "movement": 0.17438
+    },
+    {
+      "frame": 295,
+      "time_s": 9.833,
+      "timestamp": "00:09.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17881,
+      "body_center": {
+        "x": 0.6735,
+        "y": 0.44136
+      },
+      "movement": 0.1274
+    },
+    {
+      "frame": 296,
+      "time_s": 9.867,
+      "timestamp": "00:09.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17864,
+      "body_center": {
+        "x": 0.67352,
+        "y": 0.44133
+      },
+      "movement": 0.08788
+    },
+    {
+      "frame": 297,
+      "time_s": 9.9,
+      "timestamp": "00:09.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17846,
+      "body_center": {
+        "x": 0.67352,
+        "y": 0.44139
+      },
+      "movement": 0.08435
+    },
+    {
+      "frame": 298,
+      "time_s": 9.933,
+      "timestamp": "00:09.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17801,
+      "body_center": {
+        "x": 0.67364,
+        "y": 0.44089
+      },
+      "movement": 0.08435
+    },
+    {
+      "frame": 299,
+      "time_s": 9.967,
+      "timestamp": "00:09.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17751,
+      "body_center": {
+        "x": 0.67353,
+        "y": 0.43949
+      },
+      "movement": 0.08435
+    },
+    {
+      "frame": 300,
+      "time_s": 10.0,
+      "timestamp": "00:10.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17706,
+      "body_center": {
+        "x": 0.67363,
+        "y": 0.43918
+      },
+      "movement": 0.08435
+    },
+    {
+      "frame": 301,
+      "time_s": 10.033,
+      "timestamp": "00:10.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17624,
+      "body_center": {
+        "x": 0.67407,
+        "y": 0.4392
+      },
+      "movement": 0.08435
+    },
+    {
+      "frame": 302,
+      "time_s": 10.067,
+      "timestamp": "00:10.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17573,
+      "body_center": {
+        "x": 0.67455,
+        "y": 0.43904
+      },
+      "movement": 0.08788
+    },
+    {
+      "frame": 303,
+      "time_s": 10.1,
+      "timestamp": "00:10.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17497,
+      "body_center": {
+        "x": 0.67491,
+        "y": 0.43923
+      },
+      "movement": 0.09228
+    },
+    {
+      "frame": 304,
+      "time_s": 10.133,
+      "timestamp": "00:10.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1741,
+      "body_center": {
+        "x": 0.67641,
+        "y": 0.43955
+      },
+      "movement": 0.11755
+    },
+    {
+      "frame": 305,
+      "time_s": 10.167,
+      "timestamp": "00:10.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17267,
+      "body_center": {
+        "x": 0.67697,
+        "y": 0.44109
+      },
+      "movement": 0.17843
+    },
+    {
+      "frame": 306,
+      "time_s": 10.2,
+      "timestamp": "00:10.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17078,
+      "body_center": {
+        "x": 0.67782,
+        "y": 0.44163
+      },
+      "movement": 0.17843
+    },
+    {
+      "frame": 307,
+      "time_s": 10.233,
+      "timestamp": "00:10.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16991,
+      "body_center": {
+        "x": 0.67833,
+        "y": 0.44169
+      },
+      "movement": 0.20671
+    },
+    {
+      "frame": 308,
+      "time_s": 10.267,
+      "timestamp": "00:10.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16871,
+      "body_center": {
+        "x": 0.67902,
+        "y": 0.44265
+      },
+      "movement": 0.20671
+    },
+    {
+      "frame": 309,
+      "time_s": 10.3,
+      "timestamp": "00:10.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16885,
+      "body_center": {
+        "x": 0.679,
+        "y": 0.4433
+      },
+      "movement": 0.22257
+    },
+    {
+      "frame": 310,
+      "time_s": 10.333,
+      "timestamp": "00:10.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16904,
+      "body_center": {
+        "x": 0.67882,
+        "y": 0.44453
+      },
+      "movement": 0.26683
+    },
+    {
+      "frame": 311,
+      "time_s": 10.367,
+      "timestamp": "00:10.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16912,
+      "body_center": {
+        "x": 0.67837,
+        "y": 0.44728
+      },
+      "movement": 0.22257
+    },
+    {
+      "frame": 312,
+      "time_s": 10.4,
+      "timestamp": "00:10.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17148,
+      "body_center": {
+        "x": 0.67694,
+        "y": 0.44924
+      },
+      "movement": 0.22257
+    },
+    {
+      "frame": 313,
+      "time_s": 10.433,
+      "timestamp": "00:10.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17147,
+      "body_center": {
+        "x": 0.67654,
+        "y": 0.45243
+      },
+      "movement": 0.22257
+    },
+    {
+      "frame": 314,
+      "time_s": 10.467,
+      "timestamp": "00:10.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17089,
+      "body_center": {
+        "x": 0.6766,
+        "y": 0.45343
+      },
+      "movement": 0.29193
+    },
+    {
+      "frame": 315,
+      "time_s": 10.5,
+      "timestamp": "00:10.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16975,
+      "body_center": {
+        "x": 0.67647,
+        "y": 0.45611
+      },
+      "movement": 0.29193
+    },
+    {
+      "frame": 316,
+      "time_s": 10.533,
+      "timestamp": "00:10.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16862,
+      "body_center": {
+        "x": 0.67665,
+        "y": 0.45838
+      },
+      "movement": 0.29193
+    },
+    {
+      "frame": 317,
+      "time_s": 10.567,
+      "timestamp": "00:10.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16788,
+      "body_center": {
+        "x": 0.67707,
+        "y": 0.45899
+      },
+      "movement": 0.29193
+    },
+    {
+      "frame": 318,
+      "time_s": 10.6,
+      "timestamp": "00:10.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16613,
+      "body_center": {
+        "x": 0.67774,
+        "y": 0.46045
+      },
+      "movement": 0.22578
+    },
+    {
+      "frame": 319,
+      "time_s": 10.633,
+      "timestamp": "00:10.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16556,
+      "body_center": {
+        "x": 0.67782,
+        "y": 0.46162
+      },
+      "movement": 0.21415
+    },
+    {
+      "frame": 320,
+      "time_s": 10.667,
+      "timestamp": "00:10.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16574,
+      "body_center": {
+        "x": 0.6777,
+        "y": 0.46422
+      },
+      "movement": 0.19076
+    },
+    {
+      "frame": 321,
+      "time_s": 10.7,
+      "timestamp": "00:10.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1656,
+      "body_center": {
+        "x": 0.67772,
+        "y": 0.46545
+      },
+      "movement": 0.19076
+    },
+    {
+      "frame": 322,
+      "time_s": 10.733,
+      "timestamp": "00:10.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16551,
+      "body_center": {
+        "x": 0.6778,
+        "y": 0.46649
+      },
+      "movement": 0.17031
+    },
+    {
+      "frame": 323,
+      "time_s": 10.767,
+      "timestamp": "00:10.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16555,
+      "body_center": {
+        "x": 0.67781,
+        "y": 0.46745
+      },
+      "movement": 0.14147
+    },
+    {
+      "frame": 324,
+      "time_s": 10.8,
+      "timestamp": "00:10.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16556,
+      "body_center": {
+        "x": 0.6778,
+        "y": 0.46736
+      },
+      "movement": 0.14147
+    },
+    {
+      "frame": 325,
+      "time_s": 10.833,
+      "timestamp": "00:10.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16566,
+      "body_center": {
+        "x": 0.67773,
+        "y": 0.46752
+      },
+      "movement": 0.12968
+    },
+    {
+      "frame": 326,
+      "time_s": 10.867,
+      "timestamp": "00:10.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16566,
+      "body_center": {
+        "x": 0.67764,
+        "y": 0.46809
+      },
+      "movement": 0.10159
+    },
+    {
+      "frame": 327,
+      "time_s": 10.9,
+      "timestamp": "00:10.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16548,
+      "body_center": {
+        "x": 0.67751,
+        "y": 0.46885
+      },
+      "movement": 0.0841
+    },
+    {
+      "frame": 328,
+      "time_s": 10.933,
+      "timestamp": "00:10.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16569,
+      "body_center": {
+        "x": 0.67741,
+        "y": 0.46879
+      },
+      "movement": 0.07725
+    },
+    {
+      "frame": 329,
+      "time_s": 10.967,
+      "timestamp": "00:10.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16535,
+      "body_center": {
+        "x": 0.67724,
+        "y": 0.4695
+      },
+      "movement": 0.07725
+    },
+    {
+      "frame": 330,
+      "time_s": 11.0,
+      "timestamp": "00:11.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16551,
+      "body_center": {
+        "x": 0.67694,
+        "y": 0.46953
+      },
+      "movement": 0.06726
+    },
+    {
+      "frame": 331,
+      "time_s": 11.033,
+      "timestamp": "00:11.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16513,
+      "body_center": {
+        "x": 0.67659,
+        "y": 0.46962
+      },
+      "movement": 0.07725
+    },
+    {
+      "frame": 332,
+      "time_s": 11.067,
+      "timestamp": "00:11.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16542,
+      "body_center": {
+        "x": 0.67615,
+        "y": 0.46982
+      },
+      "movement": 0.0841
+    },
+    {
+      "frame": 333,
+      "time_s": 11.1,
+      "timestamp": "00:11.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16496,
+      "body_center": {
+        "x": 0.67574,
+        "y": 0.46973
+      },
+      "movement": 0.0841
+    },
+    {
+      "frame": 334,
+      "time_s": 11.133,
+      "timestamp": "00:11.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16457,
+      "body_center": {
+        "x": 0.67555,
+        "y": 0.46962
+      },
+      "movement": 0.07725
+    },
+    {
+      "frame": 335,
+      "time_s": 11.167,
+      "timestamp": "00:11.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16567,
+      "body_center": {
+        "x": 0.67429,
+        "y": 0.47032
+      },
+      "movement": 0.0841
+    },
+    {
+      "frame": 336,
+      "time_s": 11.2,
+      "timestamp": "00:11.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16564,
+      "body_center": {
+        "x": 0.6743,
+        "y": 0.47016
+      },
+      "movement": 0.0841
+    },
+    {
+      "frame": 337,
+      "time_s": 11.233,
+      "timestamp": "00:11.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16587,
+      "body_center": {
+        "x": 0.67374,
+        "y": 0.46989
+      },
+      "movement": 0.0841
+    },
+    {
+      "frame": 338,
+      "time_s": 11.267,
+      "timestamp": "00:11.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16564,
+      "body_center": {
+        "x": 0.67379,
+        "y": 0.46896
+      },
+      "movement": 0.0841
+    },
+    {
+      "frame": 339,
+      "time_s": 11.3,
+      "timestamp": "00:11.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16481,
+      "body_center": {
+        "x": 0.6733,
+        "y": 0.46875
+      },
+      "movement": 0.07725
+    },
+    {
+      "frame": 340,
+      "time_s": 11.333,
+      "timestamp": "00:11.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16449,
+      "body_center": {
+        "x": 0.67318,
+        "y": 0.46853
+      },
+      "movement": 0.08644
+    },
+    {
+      "frame": 341,
+      "time_s": 11.367,
+      "timestamp": "00:11.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16412,
+      "body_center": {
+        "x": 0.67319,
+        "y": 0.46801
+      },
+      "movement": 0.08644
+    },
+    {
+      "frame": 342,
+      "time_s": 11.4,
+      "timestamp": "00:11.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16385,
+      "body_center": {
+        "x": 0.67264,
+        "y": 0.46785
+      },
+      "movement": 0.05895
+    },
+    {
+      "frame": 343,
+      "time_s": 11.433,
+      "timestamp": "00:11.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16367,
+      "body_center": {
+        "x": 0.67257,
+        "y": 0.46754
+      },
+      "movement": 0.05895
+    },
+    {
+      "frame": 344,
+      "time_s": 11.467,
+      "timestamp": "00:11.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16355,
+      "body_center": {
+        "x": 0.67252,
+        "y": 0.46745
+      },
+      "movement": 0.05553
+    },
+    {
+      "frame": 345,
+      "time_s": 11.5,
+      "timestamp": "00:11.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16317,
+      "body_center": {
+        "x": 0.67225,
+        "y": 0.46744
+      },
+      "movement": 0.05553
+    },
+    {
+      "frame": 346,
+      "time_s": 11.533,
+      "timestamp": "00:11.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16291,
+      "body_center": {
+        "x": 0.67181,
+        "y": 0.46758
+      },
+      "movement": 0.05007
+    },
+    {
+      "frame": 347,
+      "time_s": 11.567,
+      "timestamp": "00:11.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16308,
+      "body_center": {
+        "x": 0.67183,
+        "y": 0.46773
+      },
+      "movement": 0.05007
+    },
+    {
+      "frame": 348,
+      "time_s": 11.6,
+      "timestamp": "00:11.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16262,
+      "body_center": {
+        "x": 0.67183,
+        "y": 0.46743
+      },
+      "movement": 0.02844
+    },
+    {
+      "frame": 349,
+      "time_s": 11.633,
+      "timestamp": "00:11.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16224,
+      "body_center": {
+        "x": 0.67175,
+        "y": 0.46735
+      },
+      "movement": 0.02694
+    },
+    {
+      "frame": 350,
+      "time_s": 11.667,
+      "timestamp": "00:11.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16172,
+      "body_center": {
+        "x": 0.67174,
+        "y": 0.46722
+      },
+      "movement": 0.02694
+    },
+    {
+      "frame": 351,
+      "time_s": 11.7,
+      "timestamp": "00:11.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16154,
+      "body_center": {
+        "x": 0.67166,
+        "y": 0.4669
+      },
+      "movement": 0.02844
+    },
+    {
+      "frame": 352,
+      "time_s": 11.733,
+      "timestamp": "00:11.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16108,
+      "body_center": {
+        "x": 0.67157,
+        "y": 0.46684
+      },
+      "movement": 0.02844
+    },
+    {
+      "frame": 353,
+      "time_s": 11.767,
+      "timestamp": "00:11.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16095,
+      "body_center": {
+        "x": 0.67152,
+        "y": 0.4667
+      },
+      "movement": 0.02844
+    },
+    {
+      "frame": 354,
+      "time_s": 11.8,
+      "timestamp": "00:11.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16091,
+      "body_center": {
+        "x": 0.67149,
+        "y": 0.46655
+      },
+      "movement": 0.04957
+    },
+    {
+      "frame": 355,
+      "time_s": 11.833,
+      "timestamp": "00:11.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16081,
+      "body_center": {
+        "x": 0.67145,
+        "y": 0.46644
+      },
+      "movement": 0.02844
+    },
+    {
+      "frame": 356,
+      "time_s": 11.867,
+      "timestamp": "00:11.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16075,
+      "body_center": {
+        "x": 0.67131,
+        "y": 0.46683
+      },
+      "movement": 0.02844
+    },
+    {
+      "frame": 357,
+      "time_s": 11.9,
+      "timestamp": "00:11.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16091,
+      "body_center": {
+        "x": 0.67126,
+        "y": 0.4671
+      },
+      "movement": 0.04957
+    },
+    {
+      "frame": 358,
+      "time_s": 11.933,
+      "timestamp": "00:11.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16207,
+      "body_center": {
+        "x": 0.67073,
+        "y": 0.46702
+      },
+      "movement": 0.04957
+    },
+    {
+      "frame": 359,
+      "time_s": 11.967,
+      "timestamp": "00:11.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1626,
+      "body_center": {
+        "x": 0.67101,
+        "y": 0.467
+      },
+      "movement": 0.05164
+    },
+    {
+      "frame": 360,
+      "time_s": 12.0,
+      "timestamp": "00:12.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1633,
+      "body_center": {
+        "x": 0.67064,
+        "y": 0.46696
+      },
+      "movement": 0.05164
+    },
+    {
+      "frame": 361,
+      "time_s": 12.033,
+      "timestamp": "00:12.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16338,
+      "body_center": {
+        "x": 0.67069,
+        "y": 0.46694
+      },
+      "movement": 0.05815
+    },
+    {
+      "frame": 362,
+      "time_s": 12.067,
+      "timestamp": "00:12.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1636,
+      "body_center": {
+        "x": 0.67078,
+        "y": 0.46692
+      },
+      "movement": 0.05815
+    },
+    {
+      "frame": 363,
+      "time_s": 12.1,
+      "timestamp": "00:12.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16357,
+      "body_center": {
+        "x": 0.67069,
+        "y": 0.46567
+      },
+      "movement": 0.05815
+    },
+    {
+      "frame": 364,
+      "time_s": 12.133,
+      "timestamp": "00:12.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16374,
+      "body_center": {
+        "x": 0.67084,
+        "y": 0.46595
+      },
+      "movement": 0.06771
+    },
+    {
+      "frame": 365,
+      "time_s": 12.167,
+      "timestamp": "00:12.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1637,
+      "body_center": {
+        "x": 0.67087,
+        "y": 0.46705
+      },
+      "movement": 0.06771
+    },
+    {
+      "frame": 366,
+      "time_s": 12.2,
+      "timestamp": "00:12.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16388,
+      "body_center": {
+        "x": 0.671,
+        "y": 0.46727
+      },
+      "movement": 0.07898
+    },
+    {
+      "frame": 367,
+      "time_s": 12.233,
+      "timestamp": "00:12.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16479,
+      "body_center": {
+        "x": 0.67141,
+        "y": 0.46785
+      },
+      "movement": 0.07898
+    },
+    {
+      "frame": 368,
+      "time_s": 12.267,
+      "timestamp": "00:12.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16471,
+      "body_center": {
+        "x": 0.67149,
+        "y": 0.46757
+      },
+      "movement": 0.07898
+    },
+    {
+      "frame": 369,
+      "time_s": 12.3,
+      "timestamp": "00:12.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16486,
+      "body_center": {
+        "x": 0.67159,
+        "y": 0.4671
+      },
+      "movement": 0.07898
+    },
+    {
+      "frame": 370,
+      "time_s": 12.333,
+      "timestamp": "00:12.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16514,
+      "body_center": {
+        "x": 0.67139,
+        "y": 0.4685
+      },
+      "movement": 0.05815
+    },
+    {
+      "frame": 371,
+      "time_s": 12.367,
+      "timestamp": "00:12.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16569,
+      "body_center": {
+        "x": 0.67178,
+        "y": 0.4683
+      },
+      "movement": 0.07898
+    },
+    {
+      "frame": 372,
+      "time_s": 12.4,
+      "timestamp": "00:12.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16534,
+      "body_center": {
+        "x": 0.67234,
+        "y": 0.46703
+      },
+      "movement": 0.05552
+    },
+    {
+      "frame": 373,
+      "time_s": 12.433,
+      "timestamp": "00:12.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16512,
+      "body_center": {
+        "x": 0.67259,
+        "y": 0.46687
+      },
+      "movement": 0.07898
+    },
+    {
+      "frame": 374,
+      "time_s": 12.467,
+      "timestamp": "00:12.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16483,
+      "body_center": {
+        "x": 0.67279,
+        "y": 0.46681
+      },
+      "movement": 0.07556
+    },
+    {
+      "frame": 375,
+      "time_s": 12.5,
+      "timestamp": "00:12.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16432,
+      "body_center": {
+        "x": 0.6729,
+        "y": 0.46667
+      },
+      "movement": 0.07898
+    },
+    {
+      "frame": 376,
+      "time_s": 12.533,
+      "timestamp": "00:12.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16424,
+      "body_center": {
+        "x": 0.67304,
+        "y": 0.46672
+      },
+      "movement": 0.07556
+    },
+    {
+      "frame": 377,
+      "time_s": 12.567,
+      "timestamp": "00:12.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16405,
+      "body_center": {
+        "x": 0.67348,
+        "y": 0.46659
+      },
+      "movement": 0.07556
+    },
+    {
+      "frame": 378,
+      "time_s": 12.6,
+      "timestamp": "00:12.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16412,
+      "body_center": {
+        "x": 0.67341,
+        "y": 0.46684
+      },
+      "movement": 0.07136
+    },
+    {
+      "frame": 379,
+      "time_s": 12.633,
+      "timestamp": "00:12.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16321,
+      "body_center": {
+        "x": 0.67393,
+        "y": 0.46661
+      },
+      "movement": 0.07136
+    },
+    {
+      "frame": 380,
+      "time_s": 12.667,
+      "timestamp": "00:12.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16352,
+      "body_center": {
+        "x": 0.67433,
+        "y": 0.46649
+      },
+      "movement": 0.07136
+    },
+    {
+      "frame": 381,
+      "time_s": 12.7,
+      "timestamp": "00:12.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16234,
+      "body_center": {
+        "x": 0.67483,
+        "y": 0.46574
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 382,
+      "time_s": 12.733,
+      "timestamp": "00:12.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16305,
+      "body_center": {
+        "x": 0.67446,
+        "y": 0.46587
+      },
+      "movement": 0.07556
+    },
+    {
+      "frame": 383,
+      "time_s": 12.767,
+      "timestamp": "00:12.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16297,
+      "body_center": {
+        "x": 0.67449,
+        "y": 0.46629
+      },
+      "movement": 0.07556
+    },
+    {
+      "frame": 384,
+      "time_s": 12.8,
+      "timestamp": "00:12.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16297,
+      "body_center": {
+        "x": 0.67451,
+        "y": 0.46592
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 385,
+      "time_s": 12.833,
+      "timestamp": "00:12.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16242,
+      "body_center": {
+        "x": 0.67422,
+        "y": 0.46561
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 386,
+      "time_s": 12.867,
+      "timestamp": "00:12.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16246,
+      "body_center": {
+        "x": 0.67425,
+        "y": 0.46522
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 387,
+      "time_s": 12.9,
+      "timestamp": "00:12.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16262,
+      "body_center": {
+        "x": 0.67417,
+        "y": 0.46484
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 388,
+      "time_s": 12.933,
+      "timestamp": "00:12.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16227,
+      "body_center": {
+        "x": 0.67388,
+        "y": 0.46424
+      },
+      "movement": 0.07136
+    },
+    {
+      "frame": 389,
+      "time_s": 12.967,
+      "timestamp": "00:12.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16232,
+      "body_center": {
+        "x": 0.6737,
+        "y": 0.46395
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 390,
+      "time_s": 13.0,
+      "timestamp": "00:13.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16235,
+      "body_center": {
+        "x": 0.67356,
+        "y": 0.46404
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 391,
+      "time_s": 13.033,
+      "timestamp": "00:13.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16192,
+      "body_center": {
+        "x": 0.67357,
+        "y": 0.46429
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 392,
+      "time_s": 13.067,
+      "timestamp": "00:13.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16206,
+      "body_center": {
+        "x": 0.67336,
+        "y": 0.46346
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 393,
+      "time_s": 13.1,
+      "timestamp": "00:13.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16278,
+      "body_center": {
+        "x": 0.673,
+        "y": 0.4632
+      },
+      "movement": 0.07197
+    },
+    {
+      "frame": 394,
+      "time_s": 13.133,
+      "timestamp": "00:13.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16242,
+      "body_center": {
+        "x": 0.67316,
+        "y": 0.46348
+      },
+      "movement": 0.06295
+    },
+    {
+      "frame": 395,
+      "time_s": 13.167,
+      "timestamp": "00:13.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16413,
+      "body_center": {
+        "x": 0.67201,
+        "y": 0.46357
+      },
+      "movement": 0.06021
+    },
+    {
+      "frame": 396,
+      "time_s": 13.2,
+      "timestamp": "00:13.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16411,
+      "body_center": {
+        "x": 0.67183,
+        "y": 0.46445
+      },
+      "movement": 0.06021
+    },
+    {
+      "frame": 397,
+      "time_s": 13.233,
+      "timestamp": "00:13.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16396,
+      "body_center": {
+        "x": 0.67184,
+        "y": 0.46456
+      },
+      "movement": 0.07527
+    },
+    {
+      "frame": 398,
+      "time_s": 13.267,
+      "timestamp": "00:13.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16313,
+      "body_center": {
+        "x": 0.67226,
+        "y": 0.46458
+      },
+      "movement": 0.07527
+    },
+    {
+      "frame": 399,
+      "time_s": 13.3,
+      "timestamp": "00:13.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16323,
+      "body_center": {
+        "x": 0.67221,
+        "y": 0.4644
+      },
+      "movement": 0.06021
+    },
+    {
+      "frame": 400,
+      "time_s": 13.333,
+      "timestamp": "00:13.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16318,
+      "body_center": {
+        "x": 0.67219,
+        "y": 0.46434
+      },
+      "movement": 0.06021
+    },
+    {
+      "frame": 401,
+      "time_s": 13.367,
+      "timestamp": "00:13.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16247,
+      "body_center": {
+        "x": 0.6719,
+        "y": 0.46439
+      },
+      "movement": 0.05621
+    },
+    {
+      "frame": 402,
+      "time_s": 13.4,
+      "timestamp": "00:13.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1625,
+      "body_center": {
+        "x": 0.67113,
+        "y": 0.46442
+      },
+      "movement": 0.05621
+    },
+    {
+      "frame": 403,
+      "time_s": 13.433,
+      "timestamp": "00:13.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1626,
+      "body_center": {
+        "x": 0.67127,
+        "y": 0.46582
+      },
+      "movement": 0.05621
+    },
+    {
+      "frame": 404,
+      "time_s": 13.467,
+      "timestamp": "00:13.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16283,
+      "body_center": {
+        "x": 0.67121,
+        "y": 0.46595
+      },
+      "movement": 0.07527
+    },
+    {
+      "frame": 405,
+      "time_s": 13.5,
+      "timestamp": "00:13.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16287,
+      "body_center": {
+        "x": 0.67109,
+        "y": 0.46567
+      },
+      "movement": 0.08347
+    },
+    {
+      "frame": 406,
+      "time_s": 13.533,
+      "timestamp": "00:13.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16291,
+      "body_center": {
+        "x": 0.67065,
+        "y": 0.46572
+      },
+      "movement": 0.10874
+    },
+    {
+      "frame": 407,
+      "time_s": 13.567,
+      "timestamp": "00:13.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16286,
+      "body_center": {
+        "x": 0.6706,
+        "y": 0.46554
+      },
+      "movement": 0.14436
+    },
+    {
+      "frame": 408,
+      "time_s": 13.6,
+      "timestamp": "00:13.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15965,
+      "body_center": {
+        "x": 0.66951,
+        "y": 0.4656
+      },
+      "movement": 0.15371
+    },
+    {
+      "frame": 409,
+      "time_s": 13.633,
+      "timestamp": "00:13.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15898,
+      "body_center": {
+        "x": 0.66917,
+        "y": 0.46606
+      },
+      "movement": 0.15371
+    },
+    {
+      "frame": 410,
+      "time_s": 13.667,
+      "timestamp": "00:13.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1586,
+      "body_center": {
+        "x": 0.66811,
+        "y": 0.46874
+      },
+      "movement": 0.15371
+    },
+    {
+      "frame": 411,
+      "time_s": 13.7,
+      "timestamp": "00:13.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15871,
+      "body_center": {
+        "x": 0.66791,
+        "y": 0.47337
+      },
+      "movement": 0.16522
+    },
+    {
+      "frame": 412,
+      "time_s": 13.733,
+      "timestamp": "00:13.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1577,
+      "body_center": {
+        "x": 0.66854,
+        "y": 0.47279
+      },
+      "movement": 0.2073
+    },
+    {
+      "frame": 413,
+      "time_s": 13.767,
+      "timestamp": "00:13.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15381,
+      "body_center": {
+        "x": 0.67096,
+        "y": 0.47101
+      },
+      "movement": 0.32241
+    },
+    {
+      "frame": 414,
+      "time_s": 13.8,
+      "timestamp": "00:13.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15377,
+      "body_center": {
+        "x": 0.67084,
+        "y": 0.47024
+      },
+      "movement": 0.32241
+    },
+    {
+      "frame": 415,
+      "time_s": 13.833,
+      "timestamp": "00:13.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15326,
+      "body_center": {
+        "x": 0.67088,
+        "y": 0.46959
+      },
+      "movement": 0.32241
+    },
+    {
+      "frame": 416,
+      "time_s": 13.867,
+      "timestamp": "00:13.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15245,
+      "body_center": {
+        "x": 0.66909,
+        "y": 0.4693
+      },
+      "movement": 0.33477
+    },
+    {
+      "frame": 417,
+      "time_s": 13.9,
+      "timestamp": "00:13.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1504,
+      "body_center": {
+        "x": 0.66791,
+        "y": 0.46801
+      },
+      "movement": 0.32241
+    },
+    {
+      "frame": 418,
+      "time_s": 13.933,
+      "timestamp": "00:13.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14923,
+      "body_center": {
+        "x": 0.66641,
+        "y": 0.46747
+      },
+      "movement": 0.32241
+    },
+    {
+      "frame": 419,
+      "time_s": 13.967,
+      "timestamp": "00:13.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14712,
+      "body_center": {
+        "x": 0.66445,
+        "y": 0.46621
+      },
+      "movement": 0.33477
+    },
+    {
+      "frame": 420,
+      "time_s": 14.0,
+      "timestamp": "00:14.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14569,
+      "body_center": {
+        "x": 0.66297,
+        "y": 0.46606
+      },
+      "movement": 0.33477
+    },
+    {
+      "frame": 421,
+      "time_s": 14.033,
+      "timestamp": "00:14.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1452,
+      "body_center": {
+        "x": 0.66242,
+        "y": 0.46637
+      },
+      "movement": 0.33477
+    },
+    {
+      "frame": 422,
+      "time_s": 14.067,
+      "timestamp": "00:14.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14358,
+      "body_center": {
+        "x": 0.66141,
+        "y": 0.46765
+      },
+      "movement": 0.33477
+    },
+    {
+      "frame": 423,
+      "time_s": 14.1,
+      "timestamp": "00:14.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14175,
+      "body_center": {
+        "x": 0.66051,
+        "y": 0.46663
+      },
+      "movement": 0.32241
+    },
+    {
+      "frame": 424,
+      "time_s": 14.133,
+      "timestamp": "00:14.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14135,
+      "body_center": {
+        "x": 0.66032,
+        "y": 0.46183
+      },
+      "movement": 0.30803
+    },
+    {
+      "frame": 425,
+      "time_s": 14.167,
+      "timestamp": "00:14.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13828,
+      "body_center": {
+        "x": 0.65874,
+        "y": 0.45781
+      },
+      "movement": 0.28992
+    },
+    {
+      "frame": 426,
+      "time_s": 14.2,
+      "timestamp": "00:14.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1385,
+      "body_center": {
+        "x": 0.65888,
+        "y": 0.45043
+      },
+      "movement": 0.28992
+    },
+    {
+      "frame": 427,
+      "time_s": 14.233,
+      "timestamp": "00:14.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13723,
+      "body_center": {
+        "x": 0.65819,
+        "y": 0.45001
+      },
+      "movement": 0.28992
+    },
+    {
+      "frame": 428,
+      "time_s": 14.267,
+      "timestamp": "00:14.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13704,
+      "body_center": {
+        "x": 0.65818,
+        "y": 0.45128
+      },
+      "movement": 0.28992
+    },
+    {
+      "frame": 429,
+      "time_s": 14.3,
+      "timestamp": "00:14.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13687,
+      "body_center": {
+        "x": 0.65839,
+        "y": 0.45144
+      },
+      "movement": 0.27226
+    },
+    {
+      "frame": 430,
+      "time_s": 14.333,
+      "timestamp": "00:14.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1348,
+      "body_center": {
+        "x": 0.65945,
+        "y": 0.45113
+      },
+      "movement": 0.24857
+    },
+    {
+      "frame": 431,
+      "time_s": 14.367,
+      "timestamp": "00:14.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13472,
+      "body_center": {
+        "x": 0.65967,
+        "y": 0.45124
+      },
+      "movement": 0.24857
+    },
+    {
+      "frame": 432,
+      "time_s": 14.4,
+      "timestamp": "00:14.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13494,
+      "body_center": {
+        "x": 0.65977,
+        "y": 0.44902
+      },
+      "movement": 0.24203
+    },
+    {
+      "frame": 433,
+      "time_s": 14.433,
+      "timestamp": "00:14.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13522,
+      "body_center": {
+        "x": 0.65983,
+        "y": 0.44572
+      },
+      "movement": 0.18082
+    },
+    {
+      "frame": 434,
+      "time_s": 14.467,
+      "timestamp": "00:14.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13551,
+      "body_center": {
+        "x": 0.65984,
+        "y": 0.44591
+      },
+      "movement": 0.24203
+    },
+    {
+      "frame": 435,
+      "time_s": 14.5,
+      "timestamp": "00:14.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13618,
+      "body_center": {
+        "x": 0.6596,
+        "y": 0.44572
+      },
+      "movement": 0.18082
+    },
+    {
+      "frame": 436,
+      "time_s": 14.533,
+      "timestamp": "00:14.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13664,
+      "body_center": {
+        "x": 0.65923,
+        "y": 0.44505
+      },
+      "movement": 0.24203
+    },
+    {
+      "frame": 437,
+      "time_s": 14.567,
+      "timestamp": "00:14.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13832,
+      "body_center": {
+        "x": 0.65598,
+        "y": 0.44976
+      },
+      "movement": 0.24203
+    },
+    {
+      "frame": 438,
+      "time_s": 14.6,
+      "timestamp": "00:14.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13754,
+      "body_center": {
+        "x": 0.65599,
+        "y": 0.44866
+      },
+      "movement": 0.3862
+    },
+    {
+      "frame": 439,
+      "time_s": 14.633,
+      "timestamp": "00:14.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13716,
+      "body_center": {
+        "x": 0.65608,
+        "y": 0.44784
+      },
+      "movement": 0.3862
+    },
+    {
+      "frame": 440,
+      "time_s": 14.667,
+      "timestamp": "00:14.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13792,
+      "body_center": {
+        "x": 0.65536,
+        "y": 0.44983
+      },
+      "movement": 0.30007
+    },
+    {
+      "frame": 441,
+      "time_s": 14.7,
+      "timestamp": "00:14.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13754,
+      "body_center": {
+        "x": 0.65524,
+        "y": 0.45059
+      },
+      "movement": 0.30007
+    },
+    {
+      "frame": 442,
+      "time_s": 14.733,
+      "timestamp": "00:14.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13664,
+      "body_center": {
+        "x": 0.65469,
+        "y": 0.45225
+      },
+      "movement": 0.3862
+    },
+    {
+      "frame": 443,
+      "time_s": 14.767,
+      "timestamp": "00:14.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13461,
+      "body_center": {
+        "x": 0.65583,
+        "y": 0.45018
+      },
+      "movement": 0.39221
+    },
+    {
+      "frame": 444,
+      "time_s": 14.8,
+      "timestamp": "00:14.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13576,
+      "body_center": {
+        "x": 0.65696,
+        "y": 0.44798
+      },
+      "movement": 0.3862
+    },
+    {
+      "frame": 445,
+      "time_s": 14.833,
+      "timestamp": "00:14.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13779,
+      "body_center": {
+        "x": 0.65871,
+        "y": 0.44766
+      },
+      "movement": 0.3862
+    },
+    {
+      "frame": 446,
+      "time_s": 14.867,
+      "timestamp": "00:14.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13835,
+      "body_center": {
+        "x": 0.65917,
+        "y": 0.44899
+      },
+      "movement": 0.3862
+    },
+    {
+      "frame": 447,
+      "time_s": 14.9,
+      "timestamp": "00:14.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13719,
+      "body_center": {
+        "x": 0.66015,
+        "y": 0.44898
+      },
+      "movement": 0.3862
+    },
+    {
+      "frame": 448,
+      "time_s": 14.933,
+      "timestamp": "00:14.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1389,
+      "body_center": {
+        "x": 0.6594,
+        "y": 0.45643
+      },
+      "movement": 0.39221
+    },
+    {
+      "frame": 449,
+      "time_s": 14.967,
+      "timestamp": "00:14.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13715,
+      "body_center": {
+        "x": 0.66024,
+        "y": 0.45425
+      },
+      "movement": 0.40328
+    },
+    {
+      "frame": 450,
+      "time_s": 15.0,
+      "timestamp": "00:15.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13724,
+      "body_center": {
+        "x": 0.6602,
+        "y": 0.45517
+      },
+      "movement": 0.39221
+    },
+    {
+      "frame": 451,
+      "time_s": 15.033,
+      "timestamp": "00:15.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13749,
+      "body_center": {
+        "x": 0.66039,
+        "y": 0.45469
+      },
+      "movement": 0.39221
+    },
+    {
+      "frame": 452,
+      "time_s": 15.067,
+      "timestamp": "00:15.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.13952,
+      "body_center": {
+        "x": 0.66195,
+        "y": 0.45391
+      },
+      "movement": 0.36745
+    },
+    {
+      "frame": 453,
+      "time_s": 15.1,
+      "timestamp": "00:15.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14086,
+      "body_center": {
+        "x": 0.66239,
+        "y": 0.45773
+      },
+      "movement": 0.36745
+    },
+    {
+      "frame": 454,
+      "time_s": 15.133,
+      "timestamp": "00:15.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1408,
+      "body_center": {
+        "x": 0.66321,
+        "y": 0.45397
+      },
+      "movement": 0.36745
+    },
+    {
+      "frame": 455,
+      "time_s": 15.167,
+      "timestamp": "00:15.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14313,
+      "body_center": {
+        "x": 0.66516,
+        "y": 0.45374
+      },
+      "movement": 0.35738
+    },
+    {
+      "frame": 456,
+      "time_s": 15.2,
+      "timestamp": "00:15.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14319,
+      "body_center": {
+        "x": 0.66517,
+        "y": 0.45397
+      },
+      "movement": 0.29353
+    },
+    {
+      "frame": 457,
+      "time_s": 15.233,
+      "timestamp": "00:15.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14456,
+      "body_center": {
+        "x": 0.66631,
+        "y": 0.4566
+      },
+      "movement": 0.29353
+    },
+    {
+      "frame": 458,
+      "time_s": 15.267,
+      "timestamp": "00:15.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14489,
+      "body_center": {
+        "x": 0.66723,
+        "y": 0.45604
+      },
+      "movement": 0.29353
+    },
+    {
+      "frame": 459,
+      "time_s": 15.3,
+      "timestamp": "00:15.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14463,
+      "body_center": {
+        "x": 0.66758,
+        "y": 0.4574
+      },
+      "movement": 0.2562
+    },
+    {
+      "frame": 460,
+      "time_s": 15.333,
+      "timestamp": "00:15.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14551,
+      "body_center": {
+        "x": 0.66851,
+        "y": 0.45751
+      },
+      "movement": 0.22101
+    },
+    {
+      "frame": 461,
+      "time_s": 15.367,
+      "timestamp": "00:15.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14522,
+      "body_center": {
+        "x": 0.66959,
+        "y": 0.45612
+      },
+      "movement": 0.21825
+    },
+    {
+      "frame": 462,
+      "time_s": 15.4,
+      "timestamp": "00:15.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14518,
+      "body_center": {
+        "x": 0.66954,
+        "y": 0.45606
+      },
+      "movement": 0.21793
+    },
+    {
+      "frame": 463,
+      "time_s": 15.433,
+      "timestamp": "00:15.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14566,
+      "body_center": {
+        "x": 0.6697,
+        "y": 0.45648
+      },
+      "movement": 0.21793
+    },
+    {
+      "frame": 464,
+      "time_s": 15.467,
+      "timestamp": "00:15.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14788,
+      "body_center": {
+        "x": 0.67087,
+        "y": 0.45594
+      },
+      "movement": 0.1958
+    },
+    {
+      "frame": 465,
+      "time_s": 15.5,
+      "timestamp": "00:15.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1503,
+      "body_center": {
+        "x": 0.67195,
+        "y": 0.45612
+      },
+      "movement": 0.1958
+    },
+    {
+      "frame": 466,
+      "time_s": 15.533,
+      "timestamp": "00:15.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15197,
+      "body_center": {
+        "x": 0.67304,
+        "y": 0.45621
+      },
+      "movement": 0.1958
+    },
+    {
+      "frame": 467,
+      "time_s": 15.567,
+      "timestamp": "00:15.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15228,
+      "body_center": {
+        "x": 0.67369,
+        "y": 0.45557
+      },
+      "movement": 0.21793
+    },
+    {
+      "frame": 468,
+      "time_s": 15.6,
+      "timestamp": "00:15.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15149,
+      "body_center": {
+        "x": 0.67377,
+        "y": 0.45549
+      },
+      "movement": 0.21793
+    },
+    {
+      "frame": 469,
+      "time_s": 15.633,
+      "timestamp": "00:15.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15065,
+      "body_center": {
+        "x": 0.67395,
+        "y": 0.45511
+      },
+      "movement": 0.22101
+    },
+    {
+      "frame": 470,
+      "time_s": 15.667,
+      "timestamp": "00:15.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15028,
+      "body_center": {
+        "x": 0.67399,
+        "y": 0.45553
+      },
+      "movement": 0.2562
+    },
+    {
+      "frame": 471,
+      "time_s": 15.7,
+      "timestamp": "00:15.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14945,
+      "body_center": {
+        "x": 0.67351,
+        "y": 0.45689
+      },
+      "movement": 0.27684
+    },
+    {
+      "frame": 472,
+      "time_s": 15.733,
+      "timestamp": "00:15.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.14992,
+      "body_center": {
+        "x": 0.67342,
+        "y": 0.45939
+      },
+      "movement": 0.29271
+    },
+    {
+      "frame": 473,
+      "time_s": 15.767,
+      "timestamp": "00:15.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15159,
+      "body_center": {
+        "x": 0.67335,
+        "y": 0.46455
+      },
+      "movement": 0.29271
+    },
+    {
+      "frame": 474,
+      "time_s": 15.8,
+      "timestamp": "00:15.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15341,
+      "body_center": {
+        "x": 0.67312,
+        "y": 0.46819
+      },
+      "movement": 0.40006
+    },
+    {
+      "frame": 475,
+      "time_s": 15.833,
+      "timestamp": "00:15.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15483,
+      "body_center": {
+        "x": 0.67263,
+        "y": 0.47026
+      },
+      "movement": 0.41376
+    },
+    {
+      "frame": 476,
+      "time_s": 15.867,
+      "timestamp": "00:15.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1572,
+      "body_center": {
+        "x": 0.67294,
+        "y": 0.47237
+      },
+      "movement": 0.41567
+    },
+    {
+      "frame": 477,
+      "time_s": 15.9,
+      "timestamp": "00:15.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.15951,
+      "body_center": {
+        "x": 0.67421,
+        "y": 0.47165
+      },
+      "movement": 0.41567
+    },
+    {
+      "frame": 478,
+      "time_s": 15.933,
+      "timestamp": "00:15.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16252,
+      "body_center": {
+        "x": 0.67583,
+        "y": 0.47316
+      },
+      "movement": 0.41567
+    },
+    {
+      "frame": 479,
+      "time_s": 15.967,
+      "timestamp": "00:15.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16279,
+      "body_center": {
+        "x": 0.67594,
+        "y": 0.47418
+      },
+      "movement": 0.41376
+    },
+    {
+      "frame": 480,
+      "time_s": 16.0,
+      "timestamp": "00:16.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16548,
+      "body_center": {
+        "x": 0.67741,
+        "y": 0.47617
+      },
+      "movement": 0.40006
+    },
+    {
+      "frame": 481,
+      "time_s": 16.033,
+      "timestamp": "00:16.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16716,
+      "body_center": {
+        "x": 0.67822,
+        "y": 0.4795
+      },
+      "movement": 0.27684
+    },
+    {
+      "frame": 482,
+      "time_s": 16.067,
+      "timestamp": "00:16.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16831,
+      "body_center": {
+        "x": 0.67842,
+        "y": 0.48199
+      },
+      "movement": 0.21923
+    },
+    {
+      "frame": 483,
+      "time_s": 16.1,
+      "timestamp": "00:16.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16938,
+      "body_center": {
+        "x": 0.67915,
+        "y": 0.48177
+      },
+      "movement": 0.2012
+    },
+    {
+      "frame": 484,
+      "time_s": 16.133,
+      "timestamp": "00:16.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16986,
+      "body_center": {
+        "x": 0.67995,
+        "y": 0.48202
+      },
+      "movement": 0.2012
+    },
+    {
+      "frame": 485,
+      "time_s": 16.167,
+      "timestamp": "00:16.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17076,
+      "body_center": {
+        "x": 0.68063,
+        "y": 0.48182
+      },
+      "movement": 0.2012
+    },
+    {
+      "frame": 486,
+      "time_s": 16.2,
+      "timestamp": "00:16.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17065,
+      "body_center": {
+        "x": 0.68066,
+        "y": 0.48191
+      },
+      "movement": 0.21923
+    },
+    {
+      "frame": 487,
+      "time_s": 16.233,
+      "timestamp": "00:16.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17145,
+      "body_center": {
+        "x": 0.68111,
+        "y": 0.48108
+      },
+      "movement": 0.21923
+    },
+    {
+      "frame": 488,
+      "time_s": 16.267,
+      "timestamp": "00:16.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17135,
+      "body_center": {
+        "x": 0.68109,
+        "y": 0.4798
+      },
+      "movement": 0.21923
+    },
+    {
+      "frame": 489,
+      "time_s": 16.3,
+      "timestamp": "00:16.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17157,
+      "body_center": {
+        "x": 0.68134,
+        "y": 0.47869
+      },
+      "movement": 0.21923
+    },
+    {
+      "frame": 490,
+      "time_s": 16.333,
+      "timestamp": "00:16.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17213,
+      "body_center": {
+        "x": 0.6813,
+        "y": 0.4769
+      },
+      "movement": 0.22732
+    },
+    {
+      "frame": 491,
+      "time_s": 16.367,
+      "timestamp": "00:16.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17187,
+      "body_center": {
+        "x": 0.68161,
+        "y": 0.47556
+      },
+      "movement": 0.22732
+    },
+    {
+      "frame": 492,
+      "time_s": 16.4,
+      "timestamp": "00:16.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17092,
+      "body_center": {
+        "x": 0.68232,
+        "y": 0.47316
+      },
+      "movement": 0.22732
+    },
+    {
+      "frame": 493,
+      "time_s": 16.433,
+      "timestamp": "00:16.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16938,
+      "body_center": {
+        "x": 0.68397,
+        "y": 0.46985
+      },
+      "movement": 0.22732
+    },
+    {
+      "frame": 494,
+      "time_s": 16.467,
+      "timestamp": "00:16.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17075,
+      "body_center": {
+        "x": 0.68326,
+        "y": 0.46874
+      },
+      "movement": 0.22732
+    },
+    {
+      "frame": 495,
+      "time_s": 16.5,
+      "timestamp": "00:16.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16748,
+      "body_center": {
+        "x": 0.68465,
+        "y": 0.46528
+      },
+      "movement": 0.23506
+    },
+    {
+      "frame": 496,
+      "time_s": 16.533,
+      "timestamp": "00:16.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16856,
+      "body_center": {
+        "x": 0.68428,
+        "y": 0.46109
+      },
+      "movement": 0.296
+    },
+    {
+      "frame": 497,
+      "time_s": 16.567,
+      "timestamp": "00:16.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16636,
+      "body_center": {
+        "x": 0.68451,
+        "y": 0.46169
+      },
+      "movement": 0.27573
+    },
+    {
+      "frame": 498,
+      "time_s": 16.6,
+      "timestamp": "00:16.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16511,
+      "body_center": {
+        "x": 0.68449,
+        "y": 0.46176
+      },
+      "movement": 0.27573
+    },
+    {
+      "frame": 499,
+      "time_s": 16.633,
+      "timestamp": "00:16.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16426,
+      "body_center": {
+        "x": 0.6842,
+        "y": 0.46217
+      },
+      "movement": 0.22732
+    },
+    {
+      "frame": 500,
+      "time_s": 16.667,
+      "timestamp": "00:16.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16358,
+      "body_center": {
+        "x": 0.68364,
+        "y": 0.46287
+      },
+      "movement": 0.22732
+    },
+    {
+      "frame": 501,
+      "time_s": 16.7,
+      "timestamp": "00:16.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16516,
+      "body_center": {
+        "x": 0.68205,
+        "y": 0.46262
+      },
+      "movement": 0.27573
+    },
+    {
+      "frame": 502,
+      "time_s": 16.733,
+      "timestamp": "00:16.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16643,
+      "body_center": {
+        "x": 0.68057,
+        "y": 0.46162
+      },
+      "movement": 0.16098
+    },
+    {
+      "frame": 503,
+      "time_s": 16.767,
+      "timestamp": "00:16.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16573,
+      "body_center": {
+        "x": 0.68042,
+        "y": 0.46007
+      },
+      "movement": 0.11461
+    },
+    {
+      "frame": 504,
+      "time_s": 16.8,
+      "timestamp": "00:16.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16572,
+      "body_center": {
+        "x": 0.68039,
+        "y": 0.45995
+      },
+      "movement": 0.16098
+    },
+    {
+      "frame": 505,
+      "time_s": 16.833,
+      "timestamp": "00:16.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1667,
+      "body_center": {
+        "x": 0.67993,
+        "y": 0.45972
+      },
+      "movement": 0.16098
+    },
+    {
+      "frame": 506,
+      "time_s": 16.867,
+      "timestamp": "00:16.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16856,
+      "body_center": {
+        "x": 0.67964,
+        "y": 0.45755
+      },
+      "movement": 0.21176
+    },
+    {
+      "frame": 507,
+      "time_s": 16.9,
+      "timestamp": "00:16.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17035,
+      "body_center": {
+        "x": 0.67983,
+        "y": 0.45496
+      },
+      "movement": 0.21176
+    },
+    {
+      "frame": 508,
+      "time_s": 16.933,
+      "timestamp": "00:16.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17149,
+      "body_center": {
+        "x": 0.68033,
+        "y": 0.45527
+      },
+      "movement": 0.21019
+    },
+    {
+      "frame": 509,
+      "time_s": 16.967,
+      "timestamp": "00:16.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17172,
+      "body_center": {
+        "x": 0.68047,
+        "y": 0.45524
+      },
+      "movement": 0.21019
+    },
+    {
+      "frame": 510,
+      "time_s": 17.0,
+      "timestamp": "00:17.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17019,
+      "body_center": {
+        "x": 0.68165,
+        "y": 0.45538
+      },
+      "movement": 0.21019
+    },
+    {
+      "frame": 511,
+      "time_s": 17.033,
+      "timestamp": "00:17.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16918,
+      "body_center": {
+        "x": 0.68235,
+        "y": 0.45538
+      },
+      "movement": 0.21176
+    },
+    {
+      "frame": 512,
+      "time_s": 17.067,
+      "timestamp": "00:17.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16764,
+      "body_center": {
+        "x": 0.68383,
+        "y": 0.45535
+      },
+      "movement": 0.25916
+    },
+    {
+      "frame": 513,
+      "time_s": 17.1,
+      "timestamp": "00:17.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16611,
+      "body_center": {
+        "x": 0.68457,
+        "y": 0.45624
+      },
+      "movement": 0.25916
+    },
+    {
+      "frame": 514,
+      "time_s": 17.133,
+      "timestamp": "00:17.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16565,
+      "body_center": {
+        "x": 0.68452,
+        "y": 0.45696
+      },
+      "movement": 0.25916
+    },
+    {
+      "frame": 515,
+      "time_s": 17.167,
+      "timestamp": "00:17.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16472,
+      "body_center": {
+        "x": 0.68399,
+        "y": 0.46027
+      },
+      "movement": 0.3229
+    },
+    {
+      "frame": 516,
+      "time_s": 17.2,
+      "timestamp": "00:17.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16912,
+      "body_center": {
+        "x": 0.68109,
+        "y": 0.46257
+      },
+      "movement": 0.33632
+    },
+    {
+      "frame": 517,
+      "time_s": 17.233,
+      "timestamp": "00:17.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17351,
+      "body_center": {
+        "x": 0.67786,
+        "y": 0.46578
+      },
+      "movement": 0.33632
+    },
+    {
+      "frame": 518,
+      "time_s": 17.267,
+      "timestamp": "00:17.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1743,
+      "body_center": {
+        "x": 0.67632,
+        "y": 0.46782
+      },
+      "movement": 0.33632
+    },
+    {
+      "frame": 519,
+      "time_s": 17.3,
+      "timestamp": "00:17.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17436,
+      "body_center": {
+        "x": 0.67468,
+        "y": 0.46926
+      },
+      "movement": 0.33632
+    },
+    {
+      "frame": 520,
+      "time_s": 17.333,
+      "timestamp": "00:17.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1719,
+      "body_center": {
+        "x": 0.67448,
+        "y": 0.47108
+      },
+      "movement": 0.33632
+    },
+    {
+      "frame": 521,
+      "time_s": 17.367,
+      "timestamp": "00:17.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17022,
+      "body_center": {
+        "x": 0.67432,
+        "y": 0.47466
+      },
+      "movement": 0.33632
+    },
+    {
+      "frame": 522,
+      "time_s": 17.4,
+      "timestamp": "00:17.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16982,
+      "body_center": {
+        "x": 0.67409,
+        "y": 0.47653
+      },
+      "movement": 0.3229
+    },
+    {
+      "frame": 523,
+      "time_s": 17.433,
+      "timestamp": "00:17.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16851,
+      "body_center": {
+        "x": 0.67504,
+        "y": 0.47741
+      },
+      "movement": 0.31968
+    },
+    {
+      "frame": 524,
+      "time_s": 17.467,
+      "timestamp": "00:17.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16888,
+      "body_center": {
+        "x": 0.67479,
+        "y": 0.47699
+      },
+      "movement": 0.26083
+    },
+    {
+      "frame": 525,
+      "time_s": 17.5,
+      "timestamp": "00:17.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16868,
+      "body_center": {
+        "x": 0.67471,
+        "y": 0.47877
+      },
+      "movement": 0.2338
+    },
+    {
+      "frame": 526,
+      "time_s": 17.533,
+      "timestamp": "00:17.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16841,
+      "body_center": {
+        "x": 0.67475,
+        "y": 0.47895
+      },
+      "movement": 0.23199
+    },
+    {
+      "frame": 527,
+      "time_s": 17.567,
+      "timestamp": "00:17.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16978,
+      "body_center": {
+        "x": 0.67385,
+        "y": 0.479
+      },
+      "movement": 0.23199
+    },
+    {
+      "frame": 528,
+      "time_s": 17.6,
+      "timestamp": "00:17.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17101,
+      "body_center": {
+        "x": 0.67294,
+        "y": 0.47881
+      },
+      "movement": 0.22149
+    },
+    {
+      "frame": 529,
+      "time_s": 17.633,
+      "timestamp": "00:17.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17199,
+      "body_center": {
+        "x": 0.67243,
+        "y": 0.4787
+      },
+      "movement": 0.19681
+    },
+    {
+      "frame": 530,
+      "time_s": 17.667,
+      "timestamp": "00:17.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1726,
+      "body_center": {
+        "x": 0.67094,
+        "y": 0.47836
+      },
+      "movement": 0.19681
+    },
+    {
+      "frame": 531,
+      "time_s": 17.7,
+      "timestamp": "00:17.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17374,
+      "body_center": {
+        "x": 0.6696,
+        "y": 0.47823
+      },
+      "movement": 0.22149
+    },
+    {
+      "frame": 532,
+      "time_s": 17.733,
+      "timestamp": "00:17.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17505,
+      "body_center": {
+        "x": 0.66842,
+        "y": 0.47775
+      },
+      "movement": 0.19681
+    },
+    {
+      "frame": 533,
+      "time_s": 17.767,
+      "timestamp": "00:17.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17621,
+      "body_center": {
+        "x": 0.66679,
+        "y": 0.47757
+      },
+      "movement": 0.19681
+    },
+    {
+      "frame": 534,
+      "time_s": 17.8,
+      "timestamp": "00:17.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17597,
+      "body_center": {
+        "x": 0.6664,
+        "y": 0.47693
+      },
+      "movement": 0.19681
+    },
+    {
+      "frame": 535,
+      "time_s": 17.833,
+      "timestamp": "00:17.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17602,
+      "body_center": {
+        "x": 0.66612,
+        "y": 0.47582
+      },
+      "movement": 0.19681
+    },
+    {
+      "frame": 536,
+      "time_s": 17.867,
+      "timestamp": "00:17.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17648,
+      "body_center": {
+        "x": 0.66458,
+        "y": 0.47553
+      },
+      "movement": 0.19681
+    },
+    {
+      "frame": 537,
+      "time_s": 17.9,
+      "timestamp": "00:17.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17517,
+      "body_center": {
+        "x": 0.6633,
+        "y": 0.47531
+      },
+      "movement": 0.18546
+    },
+    {
+      "frame": 538,
+      "time_s": 17.933,
+      "timestamp": "00:17.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17442,
+      "body_center": {
+        "x": 0.66295,
+        "y": 0.47476
+      },
+      "movement": 0.16019
+    },
+    {
+      "frame": 539,
+      "time_s": 17.967,
+      "timestamp": "00:17.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17444,
+      "body_center": {
+        "x": 0.66203,
+        "y": 0.47416
+      },
+      "movement": 0.15431
+    },
+    {
+      "frame": 540,
+      "time_s": 18.0,
+      "timestamp": "00:18.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17359,
+      "body_center": {
+        "x": 0.66114,
+        "y": 0.47392
+      },
+      "movement": 0.13275
+    },
+    {
+      "frame": 541,
+      "time_s": 18.033,
+      "timestamp": "00:18.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17361,
+      "body_center": {
+        "x": 0.6606,
+        "y": 0.47339
+      },
+      "movement": 0.13275
+    },
+    {
+      "frame": 542,
+      "time_s": 18.067,
+      "timestamp": "00:18.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17406,
+      "body_center": {
+        "x": 0.66016,
+        "y": 0.47259
+      },
+      "movement": 0.1197
+    },
+    {
+      "frame": 543,
+      "time_s": 18.1,
+      "timestamp": "00:18.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.174,
+      "body_center": {
+        "x": 0.65968,
+        "y": 0.47241
+      },
+      "movement": 0.11337
+    },
+    {
+      "frame": 544,
+      "time_s": 18.133,
+      "timestamp": "00:18.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17331,
+      "body_center": {
+        "x": 0.65923,
+        "y": 0.47235
+      },
+      "movement": 0.11335
+    },
+    {
+      "frame": 545,
+      "time_s": 18.167,
+      "timestamp": "00:18.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17306,
+      "body_center": {
+        "x": 0.65882,
+        "y": 0.47239
+      },
+      "movement": 0.08936
+    },
+    {
+      "frame": 546,
+      "time_s": 18.2,
+      "timestamp": "00:18.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17194,
+      "body_center": {
+        "x": 0.65828,
+        "y": 0.47198
+      },
+      "movement": 0.07996
+    },
+    {
+      "frame": 547,
+      "time_s": 18.233,
+      "timestamp": "00:18.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17164,
+      "body_center": {
+        "x": 0.65827,
+        "y": 0.47176
+      },
+      "movement": 0.07996
+    },
+    {
+      "frame": 548,
+      "time_s": 18.267,
+      "timestamp": "00:18.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17123,
+      "body_center": {
+        "x": 0.65794,
+        "y": 0.47233
+      },
+      "movement": 0.07939
+    },
+    {
+      "frame": 549,
+      "time_s": 18.3,
+      "timestamp": "00:18.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1709,
+      "body_center": {
+        "x": 0.65787,
+        "y": 0.47232
+      },
+      "movement": 0.07529
+    },
+    {
+      "frame": 550,
+      "time_s": 18.333,
+      "timestamp": "00:18.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17074,
+      "body_center": {
+        "x": 0.65794,
+        "y": 0.47188
+      },
+      "movement": 0.07529
+    },
+    {
+      "frame": 551,
+      "time_s": 18.367,
+      "timestamp": "00:18.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17023,
+      "body_center": {
+        "x": 0.65783,
+        "y": 0.47193
+      },
+      "movement": 0.06994
+    },
+    {
+      "frame": 552,
+      "time_s": 18.4,
+      "timestamp": "00:18.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17012,
+      "body_center": {
+        "x": 0.65779,
+        "y": 0.47151
+      },
+      "movement": 0.07529
+    },
+    {
+      "frame": 553,
+      "time_s": 18.433,
+      "timestamp": "00:18.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16922,
+      "body_center": {
+        "x": 0.65736,
+        "y": 0.47166
+      },
+      "movement": 0.0585
+    },
+    {
+      "frame": 554,
+      "time_s": 18.467,
+      "timestamp": "00:18.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16875,
+      "body_center": {
+        "x": 0.65758,
+        "y": 0.4714
+      },
+      "movement": 0.0585
+    },
+    {
+      "frame": 555,
+      "time_s": 18.5,
+      "timestamp": "00:18.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16852,
+      "body_center": {
+        "x": 0.65764,
+        "y": 0.47142
+      },
+      "movement": 0.04134
+    },
+    {
+      "frame": 556,
+      "time_s": 18.533,
+      "timestamp": "00:18.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16793,
+      "body_center": {
+        "x": 0.65829,
+        "y": 0.47085
+      },
+      "movement": 0.0585
+    },
+    {
+      "frame": 557,
+      "time_s": 18.567,
+      "timestamp": "00:18.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16814,
+      "body_center": {
+        "x": 0.65814,
+        "y": 0.47094
+      },
+      "movement": 0.0585
+    },
+    {
+      "frame": 558,
+      "time_s": 18.6,
+      "timestamp": "00:18.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16812,
+      "body_center": {
+        "x": 0.65821,
+        "y": 0.47023
+      },
+      "movement": 0.0585
+    },
+    {
+      "frame": 559,
+      "time_s": 18.633,
+      "timestamp": "00:18.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16812,
+      "body_center": {
+        "x": 0.65822,
+        "y": 0.4702
+      },
+      "movement": 0.04523
+    },
+    {
+      "frame": 560,
+      "time_s": 18.667,
+      "timestamp": "00:18.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16844,
+      "body_center": {
+        "x": 0.65805,
+        "y": 0.47036
+      },
+      "movement": 0.04523
+    },
+    {
+      "frame": 561,
+      "time_s": 18.7,
+      "timestamp": "00:18.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16846,
+      "body_center": {
+        "x": 0.65808,
+        "y": 0.47034
+      },
+      "movement": 0.04523
+    },
+    {
+      "frame": 562,
+      "time_s": 18.733,
+      "timestamp": "00:18.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16971,
+      "body_center": {
+        "x": 0.65753,
+        "y": 0.47038
+      },
+      "movement": 0.04523
+    },
+    {
+      "frame": 563,
+      "time_s": 18.767,
+      "timestamp": "00:18.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17059,
+      "body_center": {
+        "x": 0.65815,
+        "y": 0.47033
+      },
+      "movement": 0.04134
+    },
+    {
+      "frame": 564,
+      "time_s": 18.8,
+      "timestamp": "00:18.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17102,
+      "body_center": {
+        "x": 0.65793,
+        "y": 0.47046
+      },
+      "movement": 0.04134
+    },
+    {
+      "frame": 565,
+      "time_s": 18.833,
+      "timestamp": "00:18.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17119,
+      "body_center": {
+        "x": 0.65803,
+        "y": 0.47035
+      },
+      "movement": 0.02976
+    },
+    {
+      "frame": 566,
+      "time_s": 18.867,
+      "timestamp": "00:18.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17175,
+      "body_center": {
+        "x": 0.65842,
+        "y": 0.47035
+      },
+      "movement": 0.03042
+    },
+    {
+      "frame": 567,
+      "time_s": 18.9,
+      "timestamp": "00:18.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17182,
+      "body_center": {
+        "x": 0.6587,
+        "y": 0.47034
+      },
+      "movement": 0.02976
+    },
+    {
+      "frame": 568,
+      "time_s": 18.933,
+      "timestamp": "00:18.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1719,
+      "body_center": {
+        "x": 0.65874,
+        "y": 0.4703
+      },
+      "movement": 0.03042
+    },
+    {
+      "frame": 569,
+      "time_s": 18.967,
+      "timestamp": "00:18.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17207,
+      "body_center": {
+        "x": 0.65867,
+        "y": 0.47029
+      },
+      "movement": 0.03042
+    },
+    {
+      "frame": 570,
+      "time_s": 19.0,
+      "timestamp": "00:19.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17221,
+      "body_center": {
+        "x": 0.65868,
+        "y": 0.47016
+      },
+      "movement": 0.03042
+    },
+    {
+      "frame": 571,
+      "time_s": 19.033,
+      "timestamp": "00:19.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17231,
+      "body_center": {
+        "x": 0.65865,
+        "y": 0.46999
+      },
+      "movement": 0.03042
+    },
+    {
+      "frame": 572,
+      "time_s": 19.067,
+      "timestamp": "00:19.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1724,
+      "body_center": {
+        "x": 0.65882,
+        "y": 0.46994
+      },
+      "movement": 0.05084
+    },
+    {
+      "frame": 573,
+      "time_s": 19.1,
+      "timestamp": "00:19.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17276,
+      "body_center": {
+        "x": 0.65894,
+        "y": 0.46993
+      },
+      "movement": 0.05084
+    },
+    {
+      "frame": 574,
+      "time_s": 19.133,
+      "timestamp": "00:19.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17341,
+      "body_center": {
+        "x": 0.65923,
+        "y": 0.4701
+      },
+      "movement": 0.05868
+    },
+    {
+      "frame": 575,
+      "time_s": 19.167,
+      "timestamp": "00:19.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17364,
+      "body_center": {
+        "x": 0.65933,
+        "y": 0.47082
+      },
+      "movement": 0.06023
+    },
+    {
+      "frame": 576,
+      "time_s": 19.2,
+      "timestamp": "00:19.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17426,
+      "body_center": {
+        "x": 0.65968,
+        "y": 0.47082
+      },
+      "movement": 0.12241
+    },
+    {
+      "frame": 577,
+      "time_s": 19.233,
+      "timestamp": "00:19.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17419,
+      "body_center": {
+        "x": 0.65968,
+        "y": 0.47159
+      },
+      "movement": 0.1327
+    },
+    {
+      "frame": 578,
+      "time_s": 19.267,
+      "timestamp": "00:19.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17347,
+      "body_center": {
+        "x": 0.66028,
+        "y": 0.47264
+      },
+      "movement": 0.13622
+    },
+    {
+      "frame": 579,
+      "time_s": 19.3,
+      "timestamp": "00:19.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17247,
+      "body_center": {
+        "x": 0.66108,
+        "y": 0.47323
+      },
+      "movement": 0.15139
+    },
+    {
+      "frame": 580,
+      "time_s": 19.333,
+      "timestamp": "00:19.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17299,
+      "body_center": {
+        "x": 0.66235,
+        "y": 0.47464
+      },
+      "movement": 0.15139
+    },
+    {
+      "frame": 581,
+      "time_s": 19.367,
+      "timestamp": "00:19.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17211,
+      "body_center": {
+        "x": 0.66309,
+        "y": 0.47494
+      },
+      "movement": 0.15139
+    },
+    {
+      "frame": 582,
+      "time_s": 19.4,
+      "timestamp": "00:19.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17188,
+      "body_center": {
+        "x": 0.66413,
+        "y": 0.47502
+      },
+      "movement": 0.15139
+    },
+    {
+      "frame": 583,
+      "time_s": 19.433,
+      "timestamp": "00:19.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16987,
+      "body_center": {
+        "x": 0.66498,
+        "y": 0.47506
+      },
+      "movement": 0.15139
+    },
+    {
+      "frame": 584,
+      "time_s": 19.467,
+      "timestamp": "00:19.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16975,
+      "body_center": {
+        "x": 0.66509,
+        "y": 0.47651
+      },
+      "movement": 0.15139
+    },
+    {
+      "frame": 585,
+      "time_s": 19.5,
+      "timestamp": "00:19.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16842,
+      "body_center": {
+        "x": 0.66595,
+        "y": 0.4768
+      },
+      "movement": 0.15008
+    },
+    {
+      "frame": 586,
+      "time_s": 19.533,
+      "timestamp": "00:19.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16676,
+      "body_center": {
+        "x": 0.66678,
+        "y": 0.47683
+      },
+      "movement": 0.13622
+    },
+    {
+      "frame": 587,
+      "time_s": 19.567,
+      "timestamp": "00:19.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16678,
+      "body_center": {
+        "x": 0.66684,
+        "y": 0.47711
+      },
+      "movement": 0.13616
+    },
+    {
+      "frame": 588,
+      "time_s": 19.6,
+      "timestamp": "00:19.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16676,
+      "body_center": {
+        "x": 0.66693,
+        "y": 0.47762
+      },
+      "movement": 0.13616
+    },
+    {
+      "frame": 589,
+      "time_s": 19.633,
+      "timestamp": "00:19.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16681,
+      "body_center": {
+        "x": 0.6669,
+        "y": 0.47836
+      },
+      "movement": 0.1122
+    },
+    {
+      "frame": 590,
+      "time_s": 19.667,
+      "timestamp": "00:19.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16687,
+      "body_center": {
+        "x": 0.66687,
+        "y": 0.4785
+      },
+      "movement": 0.09383
+    },
+    {
+      "frame": 591,
+      "time_s": 19.7,
+      "timestamp": "00:19.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16693,
+      "body_center": {
+        "x": 0.66684,
+        "y": 0.47856
+      },
+      "movement": 0.09383
+    },
+    {
+      "frame": 592,
+      "time_s": 19.733,
+      "timestamp": "00:19.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16777,
+      "body_center": {
+        "x": 0.66629,
+        "y": 0.47885
+      },
+      "movement": 0.09383
+    },
+    {
+      "frame": 593,
+      "time_s": 19.767,
+      "timestamp": "00:19.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16786,
+      "body_center": {
+        "x": 0.66623,
+        "y": 0.4792
+      },
+      "movement": 0.06277
+    },
+    {
+      "frame": 594,
+      "time_s": 19.8,
+      "timestamp": "00:19.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16801,
+      "body_center": {
+        "x": 0.6659,
+        "y": 0.48006
+      },
+      "movement": 0.09383
+    },
+    {
+      "frame": 595,
+      "time_s": 19.833,
+      "timestamp": "00:19.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16811,
+      "body_center": {
+        "x": 0.66599,
+        "y": 0.48011
+      },
+      "movement": 0.06277
+    },
+    {
+      "frame": 596,
+      "time_s": 19.867,
+      "timestamp": "00:19.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16836,
+      "body_center": {
+        "x": 0.6658,
+        "y": 0.48031
+      },
+      "movement": 0.06277
+    },
+    {
+      "frame": 597,
+      "time_s": 19.9,
+      "timestamp": "00:19.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1688,
+      "body_center": {
+        "x": 0.66538,
+        "y": 0.48087
+      },
+      "movement": 0.06983
+    },
+    {
+      "frame": 598,
+      "time_s": 19.933,
+      "timestamp": "00:19.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16947,
+      "body_center": {
+        "x": 0.66549,
+        "y": 0.48277
+      },
+      "movement": 0.08172
+    },
+    {
+      "frame": 599,
+      "time_s": 19.967,
+      "timestamp": "00:19.97",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16951,
+      "body_center": {
+        "x": 0.66544,
+        "y": 0.48262
+      },
+      "movement": 0.06983
+    },
+    {
+      "frame": 600,
+      "time_s": 20.0,
+      "timestamp": "00:20.00",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17008,
+      "body_center": {
+        "x": 0.66515,
+        "y": 0.48338
+      },
+      "movement": 0.08172
+    },
+    {
+      "frame": 601,
+      "time_s": 20.033,
+      "timestamp": "00:20.03",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17037,
+      "body_center": {
+        "x": 0.66502,
+        "y": 0.48363
+      },
+      "movement": 0.06983
+    },
+    {
+      "frame": 602,
+      "time_s": 20.067,
+      "timestamp": "00:20.07",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17087,
+      "body_center": {
+        "x": 0.66459,
+        "y": 0.48384
+      },
+      "movement": 0.08172
+    },
+    {
+      "frame": 603,
+      "time_s": 20.1,
+      "timestamp": "00:20.10",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17057,
+      "body_center": {
+        "x": 0.66425,
+        "y": 0.48404
+      },
+      "movement": 0.09205
+    },
+    {
+      "frame": 604,
+      "time_s": 20.133,
+      "timestamp": "00:20.13",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17005,
+      "body_center": {
+        "x": 0.66395,
+        "y": 0.48342
+      },
+      "movement": 0.09205
+    },
+    {
+      "frame": 605,
+      "time_s": 20.167,
+      "timestamp": "00:20.17",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16985,
+      "body_center": {
+        "x": 0.66383,
+        "y": 0.48311
+      },
+      "movement": 0.09205
+    },
+    {
+      "frame": 606,
+      "time_s": 20.2,
+      "timestamp": "00:20.20",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16994,
+      "body_center": {
+        "x": 0.66381,
+        "y": 0.48259
+      },
+      "movement": 0.11468
+    },
+    {
+      "frame": 607,
+      "time_s": 20.233,
+      "timestamp": "00:20.23",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.16989,
+      "body_center": {
+        "x": 0.66371,
+        "y": 0.48265
+      },
+      "movement": 0.11468
+    },
+    {
+      "frame": 608,
+      "time_s": 20.267,
+      "timestamp": "00:20.27",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1704,
+      "body_center": {
+        "x": 0.66305,
+        "y": 0.48273
+      },
+      "movement": 0.11468
+    },
+    {
+      "frame": 609,
+      "time_s": 20.3,
+      "timestamp": "00:20.30",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17056,
+      "body_center": {
+        "x": 0.66224,
+        "y": 0.48285
+      },
+      "movement": 0.11468
+    },
+    {
+      "frame": 610,
+      "time_s": 20.333,
+      "timestamp": "00:20.33",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17066,
+      "body_center": {
+        "x": 0.66208,
+        "y": 0.4819
+      },
+      "movement": 0.12215
+    },
+    {
+      "frame": 611,
+      "time_s": 20.367,
+      "timestamp": "00:20.37",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17108,
+      "body_center": {
+        "x": 0.66184,
+        "y": 0.48258
+      },
+      "movement": 0.11468
+    },
+    {
+      "frame": 612,
+      "time_s": 20.4,
+      "timestamp": "00:20.40",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17218,
+      "body_center": {
+        "x": 0.66112,
+        "y": 0.48148
+      },
+      "movement": 0.12355
+    },
+    {
+      "frame": 613,
+      "time_s": 20.433,
+      "timestamp": "00:20.43",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17272,
+      "body_center": {
+        "x": 0.66057,
+        "y": 0.48227
+      },
+      "movement": 0.12355
+    },
+    {
+      "frame": 614,
+      "time_s": 20.467,
+      "timestamp": "00:20.47",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17293,
+      "body_center": {
+        "x": 0.66034,
+        "y": 0.48265
+      },
+      "movement": 0.12355
+    },
+    {
+      "frame": 615,
+      "time_s": 20.5,
+      "timestamp": "00:20.50",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17281,
+      "body_center": {
+        "x": 0.6602,
+        "y": 0.4828
+      },
+      "movement": 0.13375
+    },
+    {
+      "frame": 616,
+      "time_s": 20.533,
+      "timestamp": "00:20.53",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17273,
+      "body_center": {
+        "x": 0.66021,
+        "y": 0.48357
+      },
+      "movement": 0.12355
+    },
+    {
+      "frame": 617,
+      "time_s": 20.567,
+      "timestamp": "00:20.57",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17264,
+      "body_center": {
+        "x": 0.66023,
+        "y": 0.48384
+      },
+      "movement": 0.12355
+    },
+    {
+      "frame": 618,
+      "time_s": 20.6,
+      "timestamp": "00:20.60",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17261,
+      "body_center": {
+        "x": 0.66023,
+        "y": 0.48523
+      },
+      "movement": 0.13375
+    },
+    {
+      "frame": 619,
+      "time_s": 20.633,
+      "timestamp": "00:20.63",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17271,
+      "body_center": {
+        "x": 0.66016,
+        "y": 0.4858
+      },
+      "movement": 0.13375
+    },
+    {
+      "frame": 620,
+      "time_s": 20.667,
+      "timestamp": "00:20.67",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17267,
+      "body_center": {
+        "x": 0.66026,
+        "y": 0.48608
+      },
+      "movement": 0.10002
+    },
+    {
+      "frame": 621,
+      "time_s": 20.7,
+      "timestamp": "00:20.70",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1731,
+      "body_center": {
+        "x": 0.66042,
+        "y": 0.48831
+      },
+      "movement": 0.10002
+    },
+    {
+      "frame": 622,
+      "time_s": 20.733,
+      "timestamp": "00:20.73",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17349,
+      "body_center": {
+        "x": 0.66035,
+        "y": 0.48834
+      },
+      "movement": 0.10002
+    },
+    {
+      "frame": 623,
+      "time_s": 20.767,
+      "timestamp": "00:20.77",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17404,
+      "body_center": {
+        "x": 0.66028,
+        "y": 0.48932
+      },
+      "movement": 0.08713
+    },
+    {
+      "frame": 624,
+      "time_s": 20.8,
+      "timestamp": "00:20.80",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17476,
+      "body_center": {
+        "x": 0.66077,
+        "y": 0.49067
+      },
+      "movement": 0.10002
+    },
+    {
+      "frame": 625,
+      "time_s": 20.833,
+      "timestamp": "00:20.83",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.1746,
+      "body_center": {
+        "x": 0.66157,
+        "y": 0.49124
+      },
+      "movement": 0.08713
+    },
+    {
+      "frame": 626,
+      "time_s": 20.867,
+      "timestamp": "00:20.87",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17518,
+      "body_center": {
+        "x": 0.66201,
+        "y": 0.49129
+      },
+      "movement": 0.07424
+    },
+    {
+      "frame": 627,
+      "time_s": 20.9,
+      "timestamp": "00:20.90",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17467,
+      "body_center": {
+        "x": 0.66231,
+        "y": 0.49102
+      },
+      "movement": 0.12059
+    },
+    {
+      "frame": 628,
+      "time_s": 20.933,
+      "timestamp": "00:20.93",
+      "valid": true,
+      "analysis_mode": "upper_body",
+      "shoulder_width": 0.17376,
+      "body_center": {
+        "x": 0.66248,
+        "y": 0.49106
+      },
+      "movement": 0.07424
+    }
+  ],
+  "analysis_config": {
+    "movement_unit": "shoulder_widths_per_second",
+    "movement_threshold_reference_fps": 24.0,
+    "min_visibility": 0.5,
+    "min_shoulder_width": 0.04,
+    "movement_enter": 0.6000000000000001,
+    "movement_exit": 0.36,
+    "high_movement_threshold": 1.92,
+    "extreme_movement_threshold": 4.800000000000001,
+    "smoothing_window_s": 0.4,
+    "min_high_movement_duration_s": 0.5,
+    "min_extreme_movement_duration_s": 0.2,
+    "merge_gap_s": 0.5,
+    "min_movement_event_s": 0.2
+  }
+}

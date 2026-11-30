@@ -1,0 +1,2001 @@
+{
+    "schema_version": "2.0",
+    "analysis_type": "body_language",
+    "summary": {
+        "posture": {
+            "posture_pattern": "sustained_left_lean",
+            "findings": [
+                {
+                    "code": "sustained_left_lean",
+                    "type": "pattern",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 11.03,
+                        "periods": 3,
+                        "longest_period_s": 8.52,
+                        "total_event_time_s": 21.48,
+                        "recurring": true,
+                        "longest_period": {
+                            "start_time_s": 52.8,
+                            "end_time_s": 61.28,
+                            "start_timestamp": "00:52.80",
+                            "end_timestamp": "01:01.28",
+                            "duration_s": 8.52,
+                            "mean_deg": 7.59,
+                            "peak_deg": 15.58
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E003",
+                                "start_frame": 160,
+                                "end_frame": 339,
+                                "start_time_s": 6.4,
+                                "end_time_s": 13.56,
+                                "start_timestamp": "00:06.40",
+                                "end_timestamp": "00:13.56",
+                                "duration_s": 7.2,
+                                "mean_deg": 5.5,
+                                "peak_deg": 5.79
+                            },
+                            {
+                                "event_id": "E012",
+                                "start_frame": 1320,
+                                "end_frame": 1532,
+                                "start_time_s": 52.8,
+                                "end_time_s": 61.28,
+                                "start_timestamp": "00:52.80",
+                                "end_timestamp": "01:01.28",
+                                "duration_s": 8.52,
+                                "mean_deg": 7.59,
+                                "peak_deg": 15.58
+                            },
+                            {
+                                "event_id": "E025",
+                                "start_frame": 2986,
+                                "end_frame": 3129,
+                                "start_time_s": 119.44,
+                                "end_time_s": 125.16,
+                                "start_timestamp": "01:59.44",
+                                "end_timestamp": "02:05.16",
+                                "duration_s": 5.76,
+                                "mean_deg": 5.4,
+                                "peak_deg": 7.65
+                            }
+                        ]
+                    },
+                    "description": "Sustained leaning to the left for 11% of valid time across 3 period(s); longest 8.5s from 00:52.80 to 01:01.28."
+                },
+                {
+                    "code": "sustained_right_lean",
+                    "type": "pattern",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 6.37,
+                        "periods": 2,
+                        "longest_period_s": 6.24,
+                        "total_event_time_s": 12.36,
+                        "recurring": false,
+                        "longest_period": {
+                            "start_time_s": 183.44,
+                            "end_time_s": 189.64,
+                            "start_timestamp": "03:03.44",
+                            "end_timestamp": "03:09.64",
+                            "duration_s": 6.24,
+                            "mean_deg": 6.16,
+                            "peak_deg": 8.97
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E034",
+                                "start_frame": 4132,
+                                "end_frame": 4284,
+                                "start_time_s": 165.28,
+                                "end_time_s": 171.36,
+                                "start_timestamp": "02:45.28",
+                                "end_timestamp": "02:51.36",
+                                "duration_s": 6.12,
+                                "mean_deg": 5.07,
+                                "peak_deg": 6.78
+                            },
+                            {
+                                "event_id": "E041",
+                                "start_frame": 4586,
+                                "end_frame": 4741,
+                                "start_time_s": 183.44,
+                                "end_time_s": 189.64,
+                                "start_timestamp": "03:03.44",
+                                "end_timestamp": "03:09.64",
+                                "duration_s": 6.24,
+                                "mean_deg": 6.16,
+                                "peak_deg": 8.97
+                            }
+                        ]
+                    },
+                    "description": "Sustained leaning to the right for 6% of valid time across 2 period(s); longest 6.2s from 03:03.44 to 03:09.64."
+                },
+                {
+                    "code": "uneven_shoulders",
+                    "type": "pattern",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 8.08,
+                        "periods": 2,
+                        "dominant_lower_side": "left",
+                        "total_event_time_s": 15.68,
+                        "periods_detail": [
+                            {
+                                "event_id": "E011",
+                                "start_frame": 1279,
+                                "end_frame": 1531,
+                                "start_time_s": 51.16,
+                                "end_time_s": 61.24,
+                                "start_timestamp": "00:51.16",
+                                "end_timestamp": "01:01.24",
+                                "duration_s": 10.12,
+                                "mean_deg": 4.41,
+                                "peak_deg": 7.5
+                            },
+                            {
+                                "event_id": "E037",
+                                "start_frame": 4295,
+                                "end_frame": 4433,
+                                "start_time_s": 171.8,
+                                "end_time_s": 177.32,
+                                "start_timestamp": "02:51.80",
+                                "end_timestamp": "02:57.32",
+                                "duration_s": 5.56,
+                                "mean_deg": 4.02,
+                                "peak_deg": 5.03
+                            }
+                        ]
+                    },
+                    "description": "Shoulders were noticeably uneven (left shoulder lower) for 8% of valid time across 2 period(s); the dominant lower side was left."
+                },
+                {
+                    "code": "frequent_transient_movement",
+                    "type": "observation",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 24.1,
+                        "periods": 21,
+                        "total_event_time_s": 46.2,
+                        "periods_detail": [
+                            {
+                                "event_id": "E001",
+                                "start_time_s": 0.4,
+                                "end_time_s": 1.56,
+                                "start_timestamp": "00:00.40",
+                                "end_timestamp": "00:01.56",
+                                "duration_s": 1.2
+                            },
+                            {
+                                "event_id": "E004",
+                                "start_time_s": 16.12,
+                                "end_time_s": 20.04,
+                                "start_timestamp": "00:16.12",
+                                "end_timestamp": "00:20.04",
+                                "duration_s": 3.96
+                            },
+                            {
+                                "event_id": "E006",
+                                "start_time_s": 22.6,
+                                "end_time_s": 25.48,
+                                "start_timestamp": "00:22.60",
+                                "end_timestamp": "00:25.48",
+                                "duration_s": 2.92
+                            },
+                            {
+                                "event_id": "E007",
+                                "start_time_s": 29.0,
+                                "end_time_s": 30.0,
+                                "start_timestamp": "00:29.00",
+                                "end_timestamp": "00:30.00",
+                                "duration_s": 1.04
+                            },
+                            {
+                                "event_id": "E008",
+                                "start_time_s": 32.88,
+                                "end_time_s": 37.72,
+                                "start_timestamp": "00:32.88",
+                                "end_timestamp": "00:37.72",
+                                "duration_s": 4.88
+                            },
+                            {
+                                "event_id": "E015",
+                                "start_time_s": 65.96,
+                                "end_time_s": 70.68,
+                                "start_timestamp": "01:05.96",
+                                "end_timestamp": "01:10.68",
+                                "duration_s": 4.76
+                            },
+                            {
+                                "event_id": "E016",
+                                "start_time_s": 71.76,
+                                "end_time_s": 73.2,
+                                "start_timestamp": "01:11.76",
+                                "end_timestamp": "01:13.20",
+                                "duration_s": 1.48
+                            },
+                            {
+                                "event_id": "E017",
+                                "start_time_s": 79.64,
+                                "end_time_s": 81.44,
+                                "start_timestamp": "01:19.64",
+                                "end_timestamp": "01:21.44",
+                                "duration_s": 1.84
+                            },
+                            {
+                                "event_id": "E019",
+                                "start_time_s": 84.16,
+                                "end_time_s": 84.76,
+                                "start_timestamp": "01:24.16",
+                                "end_timestamp": "01:24.76",
+                                "duration_s": 0.64
+                            },
+                            {
+                                "event_id": "E020",
+                                "start_time_s": 85.84,
+                                "end_time_s": 87.0,
+                                "start_timestamp": "01:25.84",
+                                "end_timestamp": "01:27.00",
+                                "duration_s": 1.2
+                            },
+                            {
+                                "event_id": "E021",
+                                "start_time_s": 90.96,
+                                "end_time_s": 92.44,
+                                "start_timestamp": "01:30.96",
+                                "end_timestamp": "01:32.44",
+                                "duration_s": 1.52
+                            },
+                            {
+                                "event_id": "E022",
+                                "start_time_s": 97.6,
+                                "end_time_s": 100.8,
+                                "start_timestamp": "01:37.60",
+                                "end_timestamp": "01:40.80",
+                                "duration_s": 3.24
+                            },
+                            {
+                                "event_id": "E023",
+                                "start_time_s": 101.28,
+                                "end_time_s": 101.8,
+                                "start_timestamp": "01:41.28",
+                                "end_timestamp": "01:41.80",
+                                "duration_s": 0.56
+                            },
+                            {
+                                "event_id": "E024",
+                                "start_time_s": 110.8,
+                                "end_time_s": 113.72,
+                                "start_timestamp": "01:50.80",
+                                "end_timestamp": "01:53.72",
+                                "duration_s": 2.96
+                            },
+                            {
+                                "event_id": "E026",
+                                "start_time_s": 130.16,
+                                "end_time_s": 131.08,
+                                "start_timestamp": "02:10.16",
+                                "end_timestamp": "02:11.08",
+                                "duration_s": 0.96
+                            },
+                            {
+                                "event_id": "E027",
+                                "start_time_s": 131.16,
+                                "end_time_s": 133.6,
+                                "start_timestamp": "02:11.16",
+                                "end_timestamp": "02:13.60",
+                                "duration_s": 2.48
+                            },
+                            {
+                                "event_id": "E028",
+                                "start_time_s": 141.44,
+                                "end_time_s": 142.0,
+                                "start_timestamp": "02:21.44",
+                                "end_timestamp": "02:22.00",
+                                "duration_s": 0.6
+                            },
+                            {
+                                "event_id": "E029",
+                                "start_time_s": 143.4,
+                                "end_time_s": 143.96,
+                                "start_timestamp": "02:23.40",
+                                "end_timestamp": "02:23.96",
+                                "duration_s": 0.6
+                            },
+                            {
+                                "event_id": "E033",
+                                "start_time_s": 161.6,
+                                "end_time_s": 162.88,
+                                "start_timestamp": "02:41.60",
+                                "end_timestamp": "02:42.88",
+                                "duration_s": 1.32
+                            },
+                            {
+                                "event_id": "E036",
+                                "start_time_s": 171.76,
+                                "end_time_s": 176.36,
+                                "start_timestamp": "02:51.76",
+                                "end_timestamp": "02:56.36",
+                                "duration_s": 4.64
+                            },
+                            {
+                                "event_id": "E039",
+                                "start_time_s": 177.72,
+                                "end_time_s": 181.08,
+                                "start_timestamp": "02:57.72",
+                                "end_timestamp": "03:01.08",
+                                "duration_s": 3.4
+                            }
+                        ]
+                    },
+                    "description": "Frequent brief movements (24% of valid time) were observed; these were treated as normal movement rather than sustained posture issues."
+                },
+                {
+                    "code": "prolonged_looking_down",
+                    "type": "pattern",
+                    "priority": "medium",
+                    "metrics": {
+                        "pct_of_valid_time": 14.24,
+                        "periods": 6,
+                        "measurable_time_s": 193.8,
+                        "longest_period_s": 6.84,
+                        "total_event_time_s": 27.6,
+                        "longest_period": {
+                            "start_time_s": 61.36,
+                            "end_time_s": 68.16,
+                            "start_timestamp": "01:01.36",
+                            "end_timestamp": "01:08.16",
+                            "duration_s": 6.84
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E010",
+                                "start_frame": 1210,
+                                "end_frame": 1292,
+                                "start_time_s": 48.4,
+                                "end_time_s": 51.68,
+                                "start_timestamp": "00:48.40",
+                                "end_timestamp": "00:51.68",
+                                "duration_s": 3.32,
+                                "mean_pitch_proxy": 0.1547,
+                                "peak_pitch_proxy": 0.1869
+                            },
+                            {
+                                "event_id": "E014",
+                                "start_frame": 1534,
+                                "end_frame": 1704,
+                                "start_time_s": 61.36,
+                                "end_time_s": 68.16,
+                                "start_timestamp": "01:01.36",
+                                "end_timestamp": "01:08.16",
+                                "duration_s": 6.84,
+                                "mean_pitch_proxy": 0.2441,
+                                "peak_pitch_proxy": 0.3468
+                            },
+                            {
+                                "event_id": "E030",
+                                "start_frame": 3610,
+                                "end_frame": 3730,
+                                "start_time_s": 144.4,
+                                "end_time_s": 149.2,
+                                "start_timestamp": "02:24.40",
+                                "end_timestamp": "02:29.20",
+                                "duration_s": 4.84,
+                                "mean_pitch_proxy": 0.1725,
+                                "peak_pitch_proxy": 0.2005
+                            },
+                            {
+                                "event_id": "E031",
+                                "start_frame": 3757,
+                                "end_frame": 3875,
+                                "start_time_s": 150.28,
+                                "end_time_s": 155.0,
+                                "start_timestamp": "02:30.28",
+                                "end_timestamp": "02:35.00",
+                                "duration_s": 4.76,
+                                "mean_pitch_proxy": 0.2016,
+                                "peak_pitch_proxy": 0.2719
+                            },
+                            {
+                                "event_id": "E032",
+                                "start_frame": 3910,
+                                "end_frame": 4022,
+                                "start_time_s": 156.4,
+                                "end_time_s": 160.88,
+                                "start_timestamp": "02:36.40",
+                                "end_timestamp": "02:40.88",
+                                "duration_s": 4.52,
+                                "mean_pitch_proxy": 0.1525,
+                                "peak_pitch_proxy": 0.2054
+                            },
+                            {
+                                "event_id": "E040",
+                                "start_frame": 4494,
+                                "end_frame": 4576,
+                                "start_time_s": 179.76,
+                                "end_time_s": 183.04,
+                                "start_timestamp": "02:59.76",
+                                "end_timestamp": "03:03.04",
+                                "duration_s": 3.32,
+                                "mean_pitch_proxy": 0.1635,
+                                "peak_pitch_proxy": 0.1756
+                            }
+                        ]
+                    },
+                    "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 6.8s, from 01:01.36 to 01:08.16."
+                },
+                {
+                    "code": "forward_posture_slouch",
+                    "type": "pattern",
+                    "priority": "high",
+                    "metrics": {
+                        "pct_of_valid_time": 24.1,
+                        "periods": 7,
+                        "measurable_time_s": 194.04,
+                        "longest_period_s": 12.16,
+                        "total_event_time_s": 46.76,
+                        "longest_period": {
+                            "start_time_s": 176.72,
+                            "end_time_s": 188.84,
+                            "start_timestamp": "02:56.72",
+                            "end_timestamp": "03:08.84",
+                            "duration_s": 12.16
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E002",
+                                "start_frame": 37,
+                                "end_frame": 126,
+                                "start_time_s": 1.48,
+                                "end_time_s": 5.04,
+                                "start_timestamp": "00:01.48",
+                                "end_timestamp": "00:05.04",
+                                "duration_s": 3.6,
+                                "mean_shift_shoulder_widths": 0.132,
+                                "peak_shift_shoulder_widths": 0.223
+                            },
+                            {
+                                "event_id": "E005",
+                                "start_frame": 565,
+                                "end_frame": 825,
+                                "start_time_s": 22.6,
+                                "end_time_s": 33.0,
+                                "start_timestamp": "00:22.60",
+                                "end_timestamp": "00:33.00",
+                                "duration_s": 10.44,
+                                "mean_shift_shoulder_widths": 0.165,
+                                "peak_shift_shoulder_widths": 0.26
+                            },
+                            {
+                                "event_id": "E009",
+                                "start_frame": 902,
+                                "end_frame": 1096,
+                                "start_time_s": 36.08,
+                                "end_time_s": 43.84,
+                                "start_timestamp": "00:36.08",
+                                "end_timestamp": "00:43.84",
+                                "duration_s": 7.8,
+                                "mean_shift_shoulder_widths": 0.196,
+                                "peak_shift_shoulder_widths": 0.354
+                            },
+                            {
+                                "event_id": "E013",
+                                "start_frame": 1453,
+                                "end_frame": 1531,
+                                "start_time_s": 58.12,
+                                "end_time_s": 61.24,
+                                "start_timestamp": "00:58.12",
+                                "end_timestamp": "01:01.24",
+                                "duration_s": 3.16,
+                                "mean_shift_shoulder_widths": 0.321,
+                                "peak_shift_shoulder_widths": 0.405
+                            },
+                            {
+                                "event_id": "E018",
+                                "start_frame": 2010,
+                                "end_frame": 2160,
+                                "start_time_s": 80.4,
+                                "end_time_s": 86.4,
+                                "start_timestamp": "01:20.40",
+                                "end_timestamp": "01:26.40",
+                                "duration_s": 6.04,
+                                "mean_shift_shoulder_widths": 0.273,
+                                "peak_shift_shoulder_widths": 0.375
+                            },
+                            {
+                                "event_id": "E035",
+                                "start_frame": 4290,
+                                "end_frame": 4378,
+                                "start_time_s": 171.6,
+                                "end_time_s": 175.12,
+                                "start_timestamp": "02:51.60",
+                                "end_timestamp": "02:55.12",
+                                "duration_s": 3.56,
+                                "mean_shift_shoulder_widths": 0.283,
+                                "peak_shift_shoulder_widths": 0.545
+                            },
+                            {
+                                "event_id": "E038",
+                                "start_frame": 4418,
+                                "end_frame": 4721,
+                                "start_time_s": 176.72,
+                                "end_time_s": 188.84,
+                                "start_timestamp": "02:56.72",
+                                "end_timestamp": "03:08.84",
+                                "duration_s": 12.16,
+                                "mean_shift_shoulder_widths": 0.27,
+                                "peak_shift_shoulder_widths": 0.435
+                            }
+                        ]
+                    },
+                    "description": "A sustained forward head and upper-body position was measured relative to the shoulders. The longest stretch lasted 12.2s, from 02:56.72 to 03:08.84."
+                },
+                {
+                    "code": "upper_body_analysis",
+                    "type": "data_quality",
+                    "metrics": {
+                        "upper_body_fallback_pct": 75.04
+                    },
+                    "description": "Upper-body fallback was used for 75% of analyzed frames because the hips were not reliably visible. Lean measurements during those frames represent upper-body inclination, not full torso lean."
+                }
+            ],
+            "priority_issues": [
+                {
+                    "code": "forward_posture_slouch",
+                    "type": "pattern",
+                    "priority": "high",
+                    "metrics": {
+                        "pct_of_valid_time": 24.1,
+                        "periods": 7,
+                        "measurable_time_s": 194.04,
+                        "longest_period_s": 12.16,
+                        "total_event_time_s": 46.76,
+                        "longest_period": {
+                            "start_time_s": 176.72,
+                            "end_time_s": 188.84,
+                            "start_timestamp": "02:56.72",
+                            "end_timestamp": "03:08.84",
+                            "duration_s": 12.16
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E002",
+                                "start_frame": 37,
+                                "end_frame": 126,
+                                "start_time_s": 1.48,
+                                "end_time_s": 5.04,
+                                "start_timestamp": "00:01.48",
+                                "end_timestamp": "00:05.04",
+                                "duration_s": 3.6,
+                                "mean_shift_shoulder_widths": 0.132,
+                                "peak_shift_shoulder_widths": 0.223
+                            },
+                            {
+                                "event_id": "E005",
+                                "start_frame": 565,
+                                "end_frame": 825,
+                                "start_time_s": 22.6,
+                                "end_time_s": 33.0,
+                                "start_timestamp": "00:22.60",
+                                "end_timestamp": "00:33.00",
+                                "duration_s": 10.44,
+                                "mean_shift_shoulder_widths": 0.165,
+                                "peak_shift_shoulder_widths": 0.26
+                            },
+                            {
+                                "event_id": "E009",
+                                "start_frame": 902,
+                                "end_frame": 1096,
+                                "start_time_s": 36.08,
+                                "end_time_s": 43.84,
+                                "start_timestamp": "00:36.08",
+                                "end_timestamp": "00:43.84",
+                                "duration_s": 7.8,
+                                "mean_shift_shoulder_widths": 0.196,
+                                "peak_shift_shoulder_widths": 0.354
+                            },
+                            {
+                                "event_id": "E013",
+                                "start_frame": 1453,
+                                "end_frame": 1531,
+                                "start_time_s": 58.12,
+                                "end_time_s": 61.24,
+                                "start_timestamp": "00:58.12",
+                                "end_timestamp": "01:01.24",
+                                "duration_s": 3.16,
+                                "mean_shift_shoulder_widths": 0.321,
+                                "peak_shift_shoulder_widths": 0.405
+                            },
+                            {
+                                "event_id": "E018",
+                                "start_frame": 2010,
+                                "end_frame": 2160,
+                                "start_time_s": 80.4,
+                                "end_time_s": 86.4,
+                                "start_timestamp": "01:20.40",
+                                "end_timestamp": "01:26.40",
+                                "duration_s": 6.04,
+                                "mean_shift_shoulder_widths": 0.273,
+                                "peak_shift_shoulder_widths": 0.375
+                            },
+                            {
+                                "event_id": "E035",
+                                "start_frame": 4290,
+                                "end_frame": 4378,
+                                "start_time_s": 171.6,
+                                "end_time_s": 175.12,
+                                "start_timestamp": "02:51.60",
+                                "end_timestamp": "02:55.12",
+                                "duration_s": 3.56,
+                                "mean_shift_shoulder_widths": 0.283,
+                                "peak_shift_shoulder_widths": 0.545
+                            },
+                            {
+                                "event_id": "E038",
+                                "start_frame": 4418,
+                                "end_frame": 4721,
+                                "start_time_s": 176.72,
+                                "end_time_s": 188.84,
+                                "start_timestamp": "02:56.72",
+                                "end_timestamp": "03:08.84",
+                                "duration_s": 12.16,
+                                "mean_shift_shoulder_widths": 0.27,
+                                "peak_shift_shoulder_widths": 0.435
+                            }
+                        ]
+                    },
+                    "description": "A sustained forward head and upper-body position was measured relative to the shoulders. The longest stretch lasted 12.2s, from 02:56.72 to 03:08.84."
+                },
+                {
+                    "code": "prolonged_looking_down",
+                    "type": "pattern",
+                    "priority": "medium",
+                    "metrics": {
+                        "pct_of_valid_time": 14.24,
+                        "periods": 6,
+                        "measurable_time_s": 193.8,
+                        "longest_period_s": 6.84,
+                        "total_event_time_s": 27.6,
+                        "longest_period": {
+                            "start_time_s": 61.36,
+                            "end_time_s": 68.16,
+                            "start_timestamp": "01:01.36",
+                            "end_timestamp": "01:08.16",
+                            "duration_s": 6.84
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E010",
+                                "start_frame": 1210,
+                                "end_frame": 1292,
+                                "start_time_s": 48.4,
+                                "end_time_s": 51.68,
+                                "start_timestamp": "00:48.40",
+                                "end_timestamp": "00:51.68",
+                                "duration_s": 3.32,
+                                "mean_pitch_proxy": 0.1547,
+                                "peak_pitch_proxy": 0.1869
+                            },
+                            {
+                                "event_id": "E014",
+                                "start_frame": 1534,
+                                "end_frame": 1704,
+                                "start_time_s": 61.36,
+                                "end_time_s": 68.16,
+                                "start_timestamp": "01:01.36",
+                                "end_timestamp": "01:08.16",
+                                "duration_s": 6.84,
+                                "mean_pitch_proxy": 0.2441,
+                                "peak_pitch_proxy": 0.3468
+                            },
+                            {
+                                "event_id": "E030",
+                                "start_frame": 3610,
+                                "end_frame": 3730,
+                                "start_time_s": 144.4,
+                                "end_time_s": 149.2,
+                                "start_timestamp": "02:24.40",
+                                "end_timestamp": "02:29.20",
+                                "duration_s": 4.84,
+                                "mean_pitch_proxy": 0.1725,
+                                "peak_pitch_proxy": 0.2005
+                            },
+                            {
+                                "event_id": "E031",
+                                "start_frame": 3757,
+                                "end_frame": 3875,
+                                "start_time_s": 150.28,
+                                "end_time_s": 155.0,
+                                "start_timestamp": "02:30.28",
+                                "end_timestamp": "02:35.00",
+                                "duration_s": 4.76,
+                                "mean_pitch_proxy": 0.2016,
+                                "peak_pitch_proxy": 0.2719
+                            },
+                            {
+                                "event_id": "E032",
+                                "start_frame": 3910,
+                                "end_frame": 4022,
+                                "start_time_s": 156.4,
+                                "end_time_s": 160.88,
+                                "start_timestamp": "02:36.40",
+                                "end_timestamp": "02:40.88",
+                                "duration_s": 4.52,
+                                "mean_pitch_proxy": 0.1525,
+                                "peak_pitch_proxy": 0.2054
+                            },
+                            {
+                                "event_id": "E040",
+                                "start_frame": 4494,
+                                "end_frame": 4576,
+                                "start_time_s": 179.76,
+                                "end_time_s": 183.04,
+                                "start_timestamp": "02:59.76",
+                                "end_timestamp": "03:03.04",
+                                "duration_s": 3.32,
+                                "mean_pitch_proxy": 0.1635,
+                                "peak_pitch_proxy": 0.1756
+                            }
+                        ]
+                    },
+                    "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 6.8s, from 01:01.36 to 01:08.16."
+                },
+                {
+                    "code": "sustained_left_lean",
+                    "type": "pattern",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 11.03,
+                        "periods": 3,
+                        "longest_period_s": 8.52,
+                        "total_event_time_s": 21.48,
+                        "recurring": true,
+                        "longest_period": {
+                            "start_time_s": 52.8,
+                            "end_time_s": 61.28,
+                            "start_timestamp": "00:52.80",
+                            "end_timestamp": "01:01.28",
+                            "duration_s": 8.52,
+                            "mean_deg": 7.59,
+                            "peak_deg": 15.58
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E003",
+                                "start_frame": 160,
+                                "end_frame": 339,
+                                "start_time_s": 6.4,
+                                "end_time_s": 13.56,
+                                "start_timestamp": "00:06.40",
+                                "end_timestamp": "00:13.56",
+                                "duration_s": 7.2,
+                                "mean_deg": 5.5,
+                                "peak_deg": 5.79
+                            },
+                            {
+                                "event_id": "E012",
+                                "start_frame": 1320,
+                                "end_frame": 1532,
+                                "start_time_s": 52.8,
+                                "end_time_s": 61.28,
+                                "start_timestamp": "00:52.80",
+                                "end_timestamp": "01:01.28",
+                                "duration_s": 8.52,
+                                "mean_deg": 7.59,
+                                "peak_deg": 15.58
+                            },
+                            {
+                                "event_id": "E025",
+                                "start_frame": 2986,
+                                "end_frame": 3129,
+                                "start_time_s": 119.44,
+                                "end_time_s": 125.16,
+                                "start_timestamp": "01:59.44",
+                                "end_timestamp": "02:05.16",
+                                "duration_s": 5.76,
+                                "mean_deg": 5.4,
+                                "peak_deg": 7.65
+                            }
+                        ]
+                    },
+                    "description": "Sustained leaning to the left for 11% of valid time across 3 period(s); longest 8.5s from 00:52.80 to 01:01.28."
+                },
+                {
+                    "code": "uneven_shoulders",
+                    "type": "pattern",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 8.08,
+                        "periods": 2,
+                        "dominant_lower_side": "left",
+                        "total_event_time_s": 15.68,
+                        "periods_detail": [
+                            {
+                                "event_id": "E011",
+                                "start_frame": 1279,
+                                "end_frame": 1531,
+                                "start_time_s": 51.16,
+                                "end_time_s": 61.24,
+                                "start_timestamp": "00:51.16",
+                                "end_timestamp": "01:01.24",
+                                "duration_s": 10.12,
+                                "mean_deg": 4.41,
+                                "peak_deg": 7.5
+                            },
+                            {
+                                "event_id": "E037",
+                                "start_frame": 4295,
+                                "end_frame": 4433,
+                                "start_time_s": 171.8,
+                                "end_time_s": 177.32,
+                                "start_timestamp": "02:51.80",
+                                "end_timestamp": "02:57.32",
+                                "duration_s": 5.56,
+                                "mean_deg": 4.02,
+                                "peak_deg": 5.03
+                            }
+                        ]
+                    },
+                    "description": "Shoulders were noticeably uneven (left shoulder lower) for 8% of valid time across 2 period(s); the dominant lower side was left."
+                },
+                {
+                    "code": "sustained_right_lean",
+                    "type": "pattern",
+                    "priority": "low",
+                    "metrics": {
+                        "pct_of_valid_time": 6.37,
+                        "periods": 2,
+                        "longest_period_s": 6.24,
+                        "total_event_time_s": 12.36,
+                        "recurring": false,
+                        "longest_period": {
+                            "start_time_s": 183.44,
+                            "end_time_s": 189.64,
+                            "start_timestamp": "03:03.44",
+                            "end_timestamp": "03:09.64",
+                            "duration_s": 6.24,
+                            "mean_deg": 6.16,
+                            "peak_deg": 8.97
+                        },
+                        "periods_detail": [
+                            {
+                                "event_id": "E034",
+                                "start_frame": 4132,
+                                "end_frame": 4284,
+                                "start_time_s": 165.28,
+                                "end_time_s": 171.36,
+                                "start_timestamp": "02:45.28",
+                                "end_timestamp": "02:51.36",
+                                "duration_s": 6.12,
+                                "mean_deg": 5.07,
+                                "peak_deg": 6.78
+                            },
+                            {
+                                "event_id": "E041",
+                                "start_frame": 4586,
+                                "end_frame": 4741,
+                                "start_time_s": 183.44,
+                                "end_time_s": 189.64,
+                                "start_timestamp": "03:03.44",
+                                "end_timestamp": "03:09.64",
+                                "duration_s": 6.24,
+                                "mean_deg": 6.16,
+                                "peak_deg": 8.97
+                            }
+                        ]
+                    },
+                    "description": "Sustained leaning to the right for 6% of valid time across 2 period(s); longest 6.2s from 03:03.44 to 03:09.64."
+                }
+            ],
+            "coaching_interpretation": [
+                "A forward head and upper-body position relative to the shoulders lasted longer than three seconds.",
+                "An ear-normalized downward head pitch lasted longer than three seconds. Review the linked moment to determine whether the presenter was looking at notes or reading.",
+                "Sustained left leaning was present for 11% of the valid analysis time. The pattern occurred across 3 period(s) and the longest occurrence lasted 8.5s.",
+                "Shoulder asymmetry was notable, with the left shoulder lower for 8% of valid time. This suggests a recurrent weight shift or habitual torso imbalance.",
+                "Sustained right leaning was present for 6% of the valid analysis time. The pattern occurred across 2 period(s) and the longest occurrence lasted 6.2s."
+            ],
+            "summary_text": "Sustained leaning to the left for 11% of valid time across 3 period(s); longest 8.5s from 00:52.80 to 01:01.28. Sustained leaning to the right for 6% of valid time across 2 period(s); longest 6.2s from 03:03.44 to 03:09.64. Shoulders were noticeably uneven (left shoulder lower) for 8% of valid time across 2 period(s); the dominant lower side was left. Frequent brief movements (24% of valid time) were observed; these were treated as normal movement rather than sustained posture issues. A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 6.8s, from 01:01.36 to 01:08.16. A sustained forward head and upper-body position was measured relative to the shoulders. The longest stretch lasted 12.2s, from 02:56.72 to 03:08.84.",
+            "data_quality": {
+                "total_frames": 5020,
+                "valid_frames": 4851,
+                "valid_frame_ratio": 0.9663,
+                "total_duration_s": 200.8,
+                "valid_duration_s": 194.04,
+                "longest_tracking_gap_s": 5.0,
+                "invalid_reason_counts": {
+                    "no_pose_detected": 160,
+                    "body_too_narrow_or_turned": 9
+                },
+                "reliability": "high"
+            },
+            "interpretation_notes": [
+                "Measurements are 2D projections from a single camera; angles depend on camera position and roll.",
+                "'generally_centered' means the available upper-body/torso measurement stayed within the configured lean thresholds. It is not a judgement of ideal posture and does not by itself indicate effective communication.",
+                "When hips are not reliably visible, the analyzer uses an upper-body fallback. Those lean measurements must not be interpreted as full-body torso lean.",
+                "Movements shorter than 5s are reported as transient and are not treated as posture problems; natural movement is expected during presentations.",
+                "When use_baseline is on, leaning is measured relative to the presenter's own median position in this video, not relative to vertical. See lean_bias.baseline_deg for the absolute offset.",
+                "Looking-down estimates use nose position relative to the visible-ear midpoint, normalized by ear span, and are skipped when the ears appear strongly turned. Forward-lean measurements compare the nose with the shoulder midpoint relative to the presenter's median position. Both are camera-based estimates and may be affected by camera angle or landmark visibility.",
+                "Thresholds are configurable heuristics, not clinical standards."
+            ]
+        },
+        "gestures": {
+            "total_frames": 5020,
+            "total_duration_s": 200.84,
+            "valid_pose_frames": 4860,
+            "valid_pose_percentage": 96.8,
+            "left_hand_visible_percentage": 31.2,
+            "right_hand_visible_percentage": 37.8,
+            "both_hands_visible_percentage": 23.4,
+            "movement_detected_percentage": 9.9,
+            "both_hands_moving_percentage": 3.8,
+            "large_movement_percentage": 3.4,
+            "eligible_hand_frames": 9612,
+            "excluded_non_gesture_frames": 108,
+            "non_gesture_event_counts": {
+                "self_touch": 4,
+                "book_page_turn": 2,
+                "hand_on_podium": 2
+            },
+            "large_gesture_events": 16,
+            "extreme_gesture_events": 4,
+            "stationary_periods": 4,
+            "repetitive_periods": 27,
+            "pose_tracking_gaps": 2,
+            "hand_visibility_gaps": 38,
+            "movement_event_count": 54,
+            "total_movement_event_time_s": 33.92,
+            "total_large_gesture_time_s": 10.32,
+            "total_extreme_gesture_time_s": 0.36,
+            "total_repetition_time_s": 26.88,
+            "longest_large_gesture_s": 5.04,
+            "longest_extreme_gesture_s": 0.12,
+            "longest_repetition_s": 2.48
+        },
+        "looking_down_ratio": 0.1308047808764939,
+        "filtered_page_turns": 2,
+        "filtered_self_touch_events": 4,
+        "all_modules_sufficient_data": true,
+        "module_data_status": {
+            "posture": true,
+            "gestures": true,
+            "body_movement": true,
+            "head_movement": true
+        }
+    },
+    "priority_issues": [
+        {
+            "analyzer": "posture",
+            "code": "forward_posture_slouch",
+            "priority": "high",
+            "description": "A sustained forward head and upper-body position was measured relative to the shoulders. The longest stretch lasted 12.2s, from 02:56.72 to 03:08.84.",
+            "evidence": {
+                "pct_of_valid_time": 24.1,
+                "periods": 7,
+                "measurable_time_s": 194.04,
+                "longest_period_s": 12.16,
+                "total_event_time_s": 46.76,
+                "longest_period": {
+                    "start_time_s": 176.72,
+                    "end_time_s": 188.84,
+                    "start_timestamp": "02:56.72",
+                    "end_timestamp": "03:08.84",
+                    "duration_s": 12.16
+                },
+                "periods_detail": [
+                    {
+                        "event_id": "E002",
+                        "start_frame": 37,
+                        "end_frame": 126,
+                        "start_time_s": 1.48,
+                        "end_time_s": 5.04,
+                        "start_timestamp": "00:01.48",
+                        "end_timestamp": "00:05.04",
+                        "duration_s": 3.6,
+                        "mean_shift_shoulder_widths": 0.132,
+                        "peak_shift_shoulder_widths": 0.223
+                    },
+                    {
+                        "event_id": "E005",
+                        "start_frame": 565,
+                        "end_frame": 825,
+                        "start_time_s": 22.6,
+                        "end_time_s": 33.0,
+                        "start_timestamp": "00:22.60",
+                        "end_timestamp": "00:33.00",
+                        "duration_s": 10.44,
+                        "mean_shift_shoulder_widths": 0.165,
+                        "peak_shift_shoulder_widths": 0.26
+                    },
+                    {
+                        "event_id": "E009",
+                        "start_frame": 902,
+                        "end_frame": 1096,
+                        "start_time_s": 36.08,
+                        "end_time_s": 43.84,
+                        "start_timestamp": "00:36.08",
+                        "end_timestamp": "00:43.84",
+                        "duration_s": 7.8,
+                        "mean_shift_shoulder_widths": 0.196,
+                        "peak_shift_shoulder_widths": 0.354
+                    },
+                    {
+                        "event_id": "E013",
+                        "start_frame": 1453,
+                        "end_frame": 1531,
+                        "start_time_s": 58.12,
+                        "end_time_s": 61.24,
+                        "start_timestamp": "00:58.12",
+                        "end_timestamp": "01:01.24",
+                        "duration_s": 3.16,
+                        "mean_shift_shoulder_widths": 0.321,
+                        "peak_shift_shoulder_widths": 0.405
+                    },
+                    {
+                        "event_id": "E018",
+                        "start_frame": 2010,
+                        "end_frame": 2160,
+                        "start_time_s": 80.4,
+                        "end_time_s": 86.4,
+                        "start_timestamp": "01:20.40",
+                        "end_timestamp": "01:26.40",
+                        "duration_s": 6.04,
+                        "mean_shift_shoulder_widths": 0.273,
+                        "peak_shift_shoulder_widths": 0.375
+                    },
+                    {
+                        "event_id": "E035",
+                        "start_frame": 4290,
+                        "end_frame": 4378,
+                        "start_time_s": 171.6,
+                        "end_time_s": 175.12,
+                        "start_timestamp": "02:51.60",
+                        "end_timestamp": "02:55.12",
+                        "duration_s": 3.56,
+                        "mean_shift_shoulder_widths": 0.283,
+                        "peak_shift_shoulder_widths": 0.545
+                    },
+                    {
+                        "event_id": "E038",
+                        "start_frame": 4418,
+                        "end_frame": 4721,
+                        "start_time_s": 176.72,
+                        "end_time_s": 188.84,
+                        "start_timestamp": "02:56.72",
+                        "end_timestamp": "03:08.84",
+                        "duration_s": 12.16,
+                        "mean_shift_shoulder_widths": 0.27,
+                        "peak_shift_shoulder_widths": 0.435
+                    }
+                ]
+            },
+            "metrics": {
+                "pct_of_valid_time": 24.1,
+                "periods": 7,
+                "measurable_time_s": 194.04,
+                "longest_period_s": 12.16,
+                "total_event_time_s": 46.76,
+                "longest_period": {
+                    "start_time_s": 176.72,
+                    "end_time_s": 188.84,
+                    "start_timestamp": "02:56.72",
+                    "end_timestamp": "03:08.84",
+                    "duration_s": 12.16
+                },
+                "periods_detail": [
+                    {
+                        "event_id": "E002",
+                        "start_frame": 37,
+                        "end_frame": 126,
+                        "start_time_s": 1.48,
+                        "end_time_s": 5.04,
+                        "start_timestamp": "00:01.48",
+                        "end_timestamp": "00:05.04",
+                        "duration_s": 3.6,
+                        "mean_shift_shoulder_widths": 0.132,
+                        "peak_shift_shoulder_widths": 0.223
+                    },
+                    {
+                        "event_id": "E005",
+                        "start_frame": 565,
+                        "end_frame": 825,
+                        "start_time_s": 22.6,
+                        "end_time_s": 33.0,
+                        "start_timestamp": "00:22.60",
+                        "end_timestamp": "00:33.00",
+                        "duration_s": 10.44,
+                        "mean_shift_shoulder_widths": 0.165,
+                        "peak_shift_shoulder_widths": 0.26
+                    },
+                    {
+                        "event_id": "E009",
+                        "start_frame": 902,
+                        "end_frame": 1096,
+                        "start_time_s": 36.08,
+                        "end_time_s": 43.84,
+                        "start_timestamp": "00:36.08",
+                        "end_timestamp": "00:43.84",
+                        "duration_s": 7.8,
+                        "mean_shift_shoulder_widths": 0.196,
+                        "peak_shift_shoulder_widths": 0.354
+                    },
+                    {
+                        "event_id": "E013",
+                        "start_frame": 1453,
+                        "end_frame": 1531,
+                        "start_time_s": 58.12,
+                        "end_time_s": 61.24,
+                        "start_timestamp": "00:58.12",
+                        "end_timestamp": "01:01.24",
+                        "duration_s": 3.16,
+                        "mean_shift_shoulder_widths": 0.321,
+                        "peak_shift_shoulder_widths": 0.405
+                    },
+                    {
+                        "event_id": "E018",
+                        "start_frame": 2010,
+                        "end_frame": 2160,
+                        "start_time_s": 80.4,
+                        "end_time_s": 86.4,
+                        "start_timestamp": "01:20.40",
+                        "end_timestamp": "01:26.40",
+                        "duration_s": 6.04,
+                        "mean_shift_shoulder_widths": 0.273,
+                        "peak_shift_shoulder_widths": 0.375
+                    },
+                    {
+                        "event_id": "E035",
+                        "start_frame": 4290,
+                        "end_frame": 4378,
+                        "start_time_s": 171.6,
+                        "end_time_s": 175.12,
+                        "start_timestamp": "02:51.60",
+                        "end_timestamp": "02:55.12",
+                        "duration_s": 3.56,
+                        "mean_shift_shoulder_widths": 0.283,
+                        "peak_shift_shoulder_widths": 0.545
+                    },
+                    {
+                        "event_id": "E038",
+                        "start_frame": 4418,
+                        "end_frame": 4721,
+                        "start_time_s": 176.72,
+                        "end_time_s": 188.84,
+                        "start_timestamp": "02:56.72",
+                        "end_timestamp": "03:08.84",
+                        "duration_s": 12.16,
+                        "mean_shift_shoulder_widths": 0.27,
+                        "peak_shift_shoulder_widths": 0.435
+                    }
+                ]
+            },
+            "timing": null
+        },
+        {
+            "analyzer": "gestures",
+            "code": "REPETITIVE_HAND_MOVEMENT",
+            "priority": "medium",
+            "description": "Repeated large hand-movement bursts were detected within short time windows. This may be worth coaching when the same movement is repeated without adding new emphasis.",
+            "evidence": {
+                "period_count": 27,
+                "total_duration_s": 26.88,
+                "dominant_hand": "left",
+                "dominant_hand_periods": 18
+            },
+            "metrics": null,
+            "timing": {
+                "periods": [
+                    {
+                        "period_id": "REPETITION-001",
+                        "hand": "right",
+                        "start_time_s": 63.32,
+                        "end_time_s": 64.48,
+                        "start_timestamp": "01:03.32",
+                        "end_timestamp": "01:04.48",
+                        "duration_s": 1.16,
+                        "duration_timestamp": "00:01.16",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-002",
+                        "hand": "left",
+                        "start_time_s": 64.44,
+                        "end_time_s": 64.879,
+                        "start_timestamp": "01:04.44",
+                        "end_timestamp": "01:04.88",
+                        "duration_s": 0.439,
+                        "duration_timestamp": "00:00.44",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-003",
+                        "hand": "left",
+                        "start_time_s": 65.04,
+                        "end_time_s": 66.16,
+                        "start_timestamp": "01:05.04",
+                        "end_timestamp": "01:06.16",
+                        "duration_s": 1.12,
+                        "duration_timestamp": "00:01.12",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-004",
+                        "hand": "left",
+                        "start_time_s": 67.28,
+                        "end_time_s": 67.44,
+                        "start_timestamp": "01:07.28",
+                        "end_timestamp": "01:07.44",
+                        "duration_s": 0.16,
+                        "duration_timestamp": "00:00.16",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-005",
+                        "hand": "right",
+                        "start_time_s": 66.12,
+                        "end_time_s": 67.64,
+                        "start_timestamp": "01:06.12",
+                        "end_timestamp": "01:07.64",
+                        "duration_s": 1.52,
+                        "duration_timestamp": "00:01.52",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-006",
+                        "hand": "left",
+                        "start_time_s": 68.32,
+                        "end_time_s": 68.64,
+                        "start_timestamp": "01:08.32",
+                        "end_timestamp": "01:08.64",
+                        "duration_s": 0.32,
+                        "duration_timestamp": "00:00.32",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-007",
+                        "hand": "left",
+                        "start_time_s": 79.2,
+                        "end_time_s": 79.92,
+                        "start_timestamp": "01:19.20",
+                        "end_timestamp": "01:19.92",
+                        "duration_s": 0.72,
+                        "duration_timestamp": "00:00.72",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-008",
+                        "hand": "left",
+                        "start_time_s": 80.0,
+                        "end_time_s": 80.44,
+                        "start_timestamp": "01:20.00",
+                        "end_timestamp": "01:20.44",
+                        "duration_s": 0.44,
+                        "duration_timestamp": "00:00.44",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-009",
+                        "hand": "left",
+                        "start_time_s": 80.76,
+                        "end_time_s": 81.48,
+                        "start_timestamp": "01:20.76",
+                        "end_timestamp": "01:21.48",
+                        "duration_s": 0.72,
+                        "duration_timestamp": "00:00.72",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-010",
+                        "hand": "right",
+                        "start_time_s": 102.84,
+                        "end_time_s": 105.16,
+                        "start_timestamp": "01:42.84",
+                        "end_timestamp": "01:45.16",
+                        "duration_s": 2.32,
+                        "duration_timestamp": "00:02.32",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-011",
+                        "hand": "left",
+                        "start_time_s": 106.64,
+                        "end_time_s": 109.12,
+                        "start_timestamp": "01:46.64",
+                        "end_timestamp": "01:49.12",
+                        "duration_s": 2.48,
+                        "duration_timestamp": "00:02.48",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-012",
+                        "hand": "right",
+                        "start_time_s": 108.96,
+                        "end_time_s": 109.68,
+                        "start_timestamp": "01:48.96",
+                        "end_timestamp": "01:49.68",
+                        "duration_s": 0.72,
+                        "duration_timestamp": "00:00.72",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-013",
+                        "hand": "right",
+                        "start_time_s": 110.08,
+                        "end_time_s": 110.28,
+                        "start_timestamp": "01:50.08",
+                        "end_timestamp": "01:50.28",
+                        "duration_s": 0.2,
+                        "duration_timestamp": "00:00.20",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-014",
+                        "hand": "left",
+                        "start_time_s": 113.24,
+                        "end_time_s": 113.84,
+                        "start_timestamp": "01:53.24",
+                        "end_timestamp": "01:53.84",
+                        "duration_s": 0.6,
+                        "duration_timestamp": "00:00.60",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-015",
+                        "hand": "left",
+                        "start_time_s": 114.04,
+                        "end_time_s": 114.56,
+                        "start_timestamp": "01:54.04",
+                        "end_timestamp": "01:54.56",
+                        "duration_s": 0.52,
+                        "duration_timestamp": "00:00.52",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-016",
+                        "hand": "left",
+                        "start_time_s": 115.72,
+                        "end_time_s": 117.76,
+                        "start_timestamp": "01:55.72",
+                        "end_timestamp": "01:57.76",
+                        "duration_s": 2.04,
+                        "duration_timestamp": "00:02.04",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-017",
+                        "hand": "right",
+                        "start_time_s": 115.6,
+                        "end_time_s": 117.92,
+                        "start_timestamp": "01:55.60",
+                        "end_timestamp": "01:57.92",
+                        "duration_s": 2.32,
+                        "duration_timestamp": "00:02.32",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-018",
+                        "hand": "left",
+                        "start_time_s": 123.24,
+                        "end_time_s": 123.68,
+                        "start_timestamp": "02:03.24",
+                        "end_timestamp": "02:03.68",
+                        "duration_s": 0.44,
+                        "duration_timestamp": "00:00.44",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-019",
+                        "hand": "left",
+                        "start_time_s": 123.76,
+                        "end_time_s": 123.92,
+                        "start_timestamp": "02:03.76",
+                        "end_timestamp": "02:03.92",
+                        "duration_s": 0.16,
+                        "duration_timestamp": "00:00.16",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-020",
+                        "hand": "left",
+                        "start_time_s": 124.6,
+                        "end_time_s": 125.88,
+                        "start_timestamp": "02:04.60",
+                        "end_timestamp": "02:05.88",
+                        "duration_s": 1.28,
+                        "duration_timestamp": "00:01.28",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-021",
+                        "hand": "right",
+                        "start_time_s": 124.64,
+                        "end_time_s": 125.88,
+                        "start_timestamp": "02:04.64",
+                        "end_timestamp": "02:05.88",
+                        "duration_s": 1.24,
+                        "duration_timestamp": "00:01.24",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-022",
+                        "hand": "right",
+                        "start_time_s": 135.68,
+                        "end_time_s": 136.4,
+                        "start_timestamp": "02:15.68",
+                        "end_timestamp": "02:16.40",
+                        "duration_s": 0.72,
+                        "duration_timestamp": "00:00.72",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-023",
+                        "hand": "right",
+                        "start_time_s": 164.16,
+                        "end_time_s": 166.44,
+                        "start_timestamp": "02:44.16",
+                        "end_timestamp": "02:46.44",
+                        "duration_s": 2.28,
+                        "duration_timestamp": "00:02.28",
+                        "bursts": 3,
+                        "description": "Right hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-024",
+                        "hand": "left",
+                        "start_time_s": 172.64,
+                        "end_time_s": 173.44,
+                        "start_timestamp": "02:52.64",
+                        "end_timestamp": "02:53.44",
+                        "duration_s": 0.8,
+                        "duration_timestamp": "00:00.80",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-025",
+                        "hand": "left",
+                        "start_time_s": 173.96,
+                        "end_time_s": 175.28,
+                        "start_timestamp": "02:53.96",
+                        "end_timestamp": "02:55.28",
+                        "duration_s": 1.32,
+                        "duration_timestamp": "00:01.32",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-026",
+                        "hand": "left",
+                        "start_time_s": 175.56,
+                        "end_time_s": 175.96,
+                        "start_timestamp": "02:55.56",
+                        "end_timestamp": "02:55.96",
+                        "duration_s": 0.4,
+                        "duration_timestamp": "00:00.40",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    },
+                    {
+                        "period_id": "REPETITION-027",
+                        "hand": "left",
+                        "start_time_s": 176.16,
+                        "end_time_s": 176.6,
+                        "start_timestamp": "02:56.16",
+                        "end_timestamp": "02:56.60",
+                        "duration_s": 0.44,
+                        "duration_timestamp": "00:00.44",
+                        "bursts": 3,
+                        "description": "Left hand showed 3 large movement bursts within a 2.5-second window."
+                    }
+                ]
+            }
+        },
+        {
+            "analyzer": "posture",
+            "code": "prolonged_looking_down",
+            "priority": "medium",
+            "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 6.8s, from 01:01.36 to 01:08.16.",
+            "evidence": {
+                "pct_of_valid_time": 14.24,
+                "periods": 6,
+                "measurable_time_s": 193.8,
+                "longest_period_s": 6.84,
+                "total_event_time_s": 27.6,
+                "longest_period": {
+                    "start_time_s": 61.36,
+                    "end_time_s": 68.16,
+                    "start_timestamp": "01:01.36",
+                    "end_timestamp": "01:08.16",
+                    "duration_s": 6.84
+                },
+                "periods_detail": [
+                    {
+                        "event_id": "E010",
+                        "start_frame": 1210,
+                        "end_frame": 1292,
+                        "start_time_s": 48.4,
+                        "end_time_s": 51.68,
+                        "start_timestamp": "00:48.40",
+                        "end_timestamp": "00:51.68",
+                        "duration_s": 3.32,
+                        "mean_pitch_proxy": 0.1547,
+                        "peak_pitch_proxy": 0.1869
+                    },
+                    {
+                        "event_id": "E014",
+                        "start_frame": 1534,
+                        "end_frame": 1704,
+                        "start_time_s": 61.36,
+                        "end_time_s": 68.16,
+                        "start_timestamp": "01:01.36",
+                        "end_timestamp": "01:08.16",
+                        "duration_s": 6.84,
+                        "mean_pitch_proxy": 0.2441,
+                        "peak_pitch_proxy": 0.3468
+                    },
+                    {
+                        "event_id": "E030",
+                        "start_frame": 3610,
+                        "end_frame": 3730,
+                        "start_time_s": 144.4,
+                        "end_time_s": 149.2,
+                        "start_timestamp": "02:24.40",
+                        "end_timestamp": "02:29.20",
+                        "duration_s": 4.84,
+                        "mean_pitch_proxy": 0.1725,
+                        "peak_pitch_proxy": 0.2005
+                    },
+                    {
+                        "event_id": "E031",
+                        "start_frame": 3757,
+                        "end_frame": 3875,
+                        "start_time_s": 150.28,
+                        "end_time_s": 155.0,
+                        "start_timestamp": "02:30.28",
+                        "end_timestamp": "02:35.00",
+                        "duration_s": 4.76,
+                        "mean_pitch_proxy": 0.2016,
+                        "peak_pitch_proxy": 0.2719
+                    },
+                    {
+                        "event_id": "E032",
+                        "start_frame": 3910,
+                        "end_frame": 4022,
+                        "start_time_s": 156.4,
+                        "end_time_s": 160.88,
+                        "start_timestamp": "02:36.40",
+                        "end_timestamp": "02:40.88",
+                        "duration_s": 4.52,
+                        "mean_pitch_proxy": 0.1525,
+                        "peak_pitch_proxy": 0.2054
+                    },
+                    {
+                        "event_id": "E040",
+                        "start_frame": 4494,
+                        "end_frame": 4576,
+                        "start_time_s": 179.76,
+                        "end_time_s": 183.04,
+                        "start_timestamp": "02:59.76",
+                        "end_timestamp": "03:03.04",
+                        "duration_s": 3.32,
+                        "mean_pitch_proxy": 0.1635,
+                        "peak_pitch_proxy": 0.1756
+                    }
+                ]
+            },
+            "metrics": {
+                "pct_of_valid_time": 14.24,
+                "periods": 6,
+                "measurable_time_s": 193.8,
+                "longest_period_s": 6.84,
+                "total_event_time_s": 27.6,
+                "longest_period": {
+                    "start_time_s": 61.36,
+                    "end_time_s": 68.16,
+                    "start_timestamp": "01:01.36",
+                    "end_timestamp": "01:08.16",
+                    "duration_s": 6.84
+                },
+                "periods_detail": [
+                    {
+                        "event_id": "E010",
+                        "start_frame": 1210,
+                        "end_frame": 1292,
+                        "start_time_s": 48.4,
+                        "end_time_s": 51.68,
+                        "start_timestamp": "00:48.40",
+                        "end_timestamp": "00:51.68",
+                        "duration_s": 3.32,
+                        "mean_pitch_proxy": 0.1547,
+                        "peak_pitch_proxy": 0.1869
+                    },
+                    {
+                        "event_id": "E014",
+                        "start_frame": 1534,
+                        "end_frame": 1704,
+                        "start_time_s": 61.36,
+                        "end_time_s": 68.16,
+                        "start_timestamp": "01:01.36",
+                        "end_timestamp": "01:08.16",
+                        "duration_s": 6.84,
+                        "mean_pitch_proxy": 0.2441,
+                        "peak_pitch_proxy": 0.3468
+                    },
+                    {
+                        "event_id": "E030",
+                        "start_frame": 3610,
+                        "end_frame": 3730,
+                        "start_time_s": 144.4,
+                        "end_time_s": 149.2,
+                        "start_timestamp": "02:24.40",
+                        "end_timestamp": "02:29.20",
+                        "duration_s": 4.84,
+                        "mean_pitch_proxy": 0.1725,
+                        "peak_pitch_proxy": 0.2005
+                    },
+                    {
+                        "event_id": "E031",
+                        "start_frame": 3757,
+                        "end_frame": 3875,
+                        "start_time_s": 150.28,
+                        "end_time_s": 155.0,
+                        "start_timestamp": "02:30.28",
+                        "end_timestamp": "02:35.00",
+                        "duration_s": 4.76,
+                        "mean_pitch_proxy": 0.2016,
+                        "peak_pitch_proxy": 0.2719
+                    },
+                    {
+                        "event_id": "E032",
+                        "start_frame": 3910,
+                        "end_frame": 4022,
+                        "start_time_s": 156.4,
+                        "end_time_s": 160.88,
+                        "start_timestamp": "02:36.40",
+                        "end_timestamp": "02:40.88",
+                        "duration_s": 4.52,
+                        "mean_pitch_proxy": 0.1525,
+                        "peak_pitch_proxy": 0.2054
+                    },
+                    {
+                        "event_id": "E040",
+                        "start_frame": 4494,
+                        "end_frame": 4576,
+                        "start_time_s": 179.76,
+                        "end_time_s": 183.04,
+                        "start_timestamp": "02:59.76",
+                        "end_timestamp": "03:03.04",
+                        "duration_s": 3.32,
+                        "mean_pitch_proxy": 0.1635,
+                        "peak_pitch_proxy": 0.1756
+                    }
+                ]
+            },
+            "timing": null
+        }
+    ],
+    "evidence": [
+        {
+            "event_id": "E010",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 1210,
+            "end_frame": 1292,
+            "frame_span": 83,
+            "start_time_s": 48.4,
+            "end_time_s": 51.68,
+            "start_timestamp": "00:48.40",
+            "end_timestamp": "00:51.68",
+            "duration_s": 3.32,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 3.3s.",
+            "mean_pitch_proxy": 0.1547,
+            "peak_pitch_proxy": 0.1869
+        },
+        {
+            "event_id": "E014",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 1534,
+            "end_frame": 1704,
+            "frame_span": 171,
+            "start_time_s": 61.36,
+            "end_time_s": 68.16,
+            "start_timestamp": "01:01.36",
+            "end_timestamp": "01:08.16",
+            "duration_s": 6.84,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 6.8s.",
+            "mean_pitch_proxy": 0.2441,
+            "peak_pitch_proxy": 0.3468
+        },
+        {
+            "event_id": "E030",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 3610,
+            "end_frame": 3730,
+            "frame_span": 121,
+            "start_time_s": 144.4,
+            "end_time_s": 149.2,
+            "start_timestamp": "02:24.40",
+            "end_timestamp": "02:29.20",
+            "duration_s": 4.84,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 4.8s.",
+            "mean_pitch_proxy": 0.1725,
+            "peak_pitch_proxy": 0.2005
+        },
+        {
+            "event_id": "E031",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 3757,
+            "end_frame": 3875,
+            "frame_span": 119,
+            "start_time_s": 150.28,
+            "end_time_s": 155.0,
+            "start_timestamp": "02:30.28",
+            "end_timestamp": "02:35.00",
+            "duration_s": 4.76,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 4.8s.",
+            "mean_pitch_proxy": 0.2016,
+            "peak_pitch_proxy": 0.2719
+        },
+        {
+            "event_id": "E032",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 3910,
+            "end_frame": 4022,
+            "frame_span": 113,
+            "start_time_s": 156.4,
+            "end_time_s": 160.88,
+            "start_timestamp": "02:36.40",
+            "end_timestamp": "02:40.88",
+            "duration_s": 4.52,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 4.5s.",
+            "mean_pitch_proxy": 0.1525,
+            "peak_pitch_proxy": 0.2054
+        },
+        {
+            "event_id": "E040",
+            "type": "PROLONGED_LOOKING_DOWN",
+            "is_posture_issue": true,
+            "side": null,
+            "start_frame": 4494,
+            "end_frame": 4576,
+            "frame_span": 83,
+            "start_time_s": 179.76,
+            "end_time_s": 183.04,
+            "start_timestamp": "02:59.76",
+            "end_timestamp": "03:03.04",
+            "duration_s": 3.32,
+            "mean_deg": null,
+            "peak_deg": null,
+            "description": "Looking down based on the ear-normalized head pitch proxy for 3.3s.",
+            "mean_pitch_proxy": 0.1635,
+            "peak_pitch_proxy": 0.1756
+        },
+        {
+            "event_id": "NON-GESTURE-001",
+            "type": "SELF_TOUCH",
+            "hand": "left",
+            "start_time_s": 61.6,
+            "end_time_s": 63.28,
+            "start_timestamp": "01:01.60",
+            "end_timestamp": "01:03.28",
+            "duration_s": 1.68,
+            "duration_timestamp": "00:01.68",
+            "peak_movement": 0.0,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-002",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 61.6,
+            "end_time_s": 63.28,
+            "start_timestamp": "01:01.60",
+            "end_timestamp": "01:03.28",
+            "duration_s": 1.68,
+            "duration_timestamp": "00:01.68",
+            "peak_movement": 0.0,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-003",
+            "type": "HAND_ON_PODIUM",
+            "hand": "left",
+            "start_time_s": 67.68,
+            "end_time_s": 67.72,
+            "start_timestamp": "01:07.68",
+            "end_timestamp": "01:07.72",
+            "duration_s": 0.04,
+            "duration_timestamp": "00:00.04",
+            "peak_movement": 0.0,
+            "description": "Hand held near the lower podium area while looking down; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-004",
+            "type": "BOOK_PAGE_TURN",
+            "hand": "left",
+            "start_time_s": 67.72,
+            "end_time_s": 67.76,
+            "start_timestamp": "01:07.72",
+            "end_timestamp": "01:07.76",
+            "duration_s": 0.04,
+            "duration_timestamp": "00:00.04",
+            "peak_movement": 0.1101,
+            "description": "Hand movement near the lower podium area while looking down; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-005",
+            "type": "HAND_ON_PODIUM",
+            "hand": "left",
+            "start_time_s": 67.76,
+            "end_time_s": 67.8,
+            "start_timestamp": "01:07.76",
+            "end_timestamp": "01:07.80",
+            "duration_s": 0.04,
+            "duration_timestamp": "00:00.04",
+            "peak_movement": 0.0,
+            "description": "Hand held near the lower podium area while looking down; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-006",
+            "type": "BOOK_PAGE_TURN",
+            "hand": "left",
+            "start_time_s": 67.8,
+            "end_time_s": 67.88,
+            "start_timestamp": "01:07.80",
+            "end_timestamp": "01:07.88",
+            "duration_s": 0.08,
+            "duration_timestamp": "00:00.08",
+            "peak_movement": 0.3673,
+            "description": "Hand movement near the lower podium area while looking down; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-007",
+            "type": "SELF_TOUCH",
+            "hand": "left",
+            "start_time_s": 191.56,
+            "end_time_s": 192.2,
+            "start_timestamp": "03:11.56",
+            "end_timestamp": "03:12.20",
+            "duration_s": 0.64,
+            "duration_timestamp": "00:00.64",
+            "peak_movement": 0.0,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+        },
+        {
+            "event_id": "NON-GESTURE-008",
+            "type": "SELF_TOUCH",
+            "hand": "right",
+            "start_time_s": 191.88,
+            "end_time_s": 192.0,
+            "start_timestamp": "03:11.88",
+            "end_timestamp": "03:12.00",
+            "duration_s": 0.12,
+            "duration_timestamp": "00:00.12",
+            "peak_movement": 0.0146,
+            "description": "Hand near the nose or ear; excluded from gesture metrics."
+        }
+    ],
+    "overall": {
+        "overall_observation": "The analysis identified a few evidence-backed patterns to review across posture, gestures, body movement, and head movement.",
+        "strengths": [],
+        "areas_to_improve": [
+            "A sustained tendency to lean toward the left was detected during part of the presentation.",
+            "Some hand movements were repeated frequently, which may make gestures feel less varied."
+        ],
+        "recommendations": [
+            "Try to keep your upper body naturally centered when you are not intentionally moving for emphasis.",
+            "Vary your gestures naturally and avoid repeating the same movement too frequently.",
+            "Position the camera far enough back to keep your hands visible while presenting."
+        ],
+        "limitations": [
+            "1 pose-tracking gap(s) were excluded from posture interpretation.",
+            "Upper-body fallback was used for 75.0% of the analysis, so full torso lean could not be measured during those periods.",
+            "Some pose-tracking gaps were excluded from hand-movement interpretation.",
+            "Hand-gesture analysis was limited because the hands were frequently outside the observable camera frame.",
+            "Some video frames did not contain enough reliable body landmarks for movement measurement.",
+            "Observed body movement was limited during the measurable portions of the recording. This should be interpreted together with camera framing and presentation style.",
+            "Some frames did not contain enough reliable nose and shoulder landmarks for head analysis.",
+            "At least one head-tracking gap exceeded 1.0 second. For example, a gap occurred from 03:15.80 to 03:20.80 (5.00s). Movement statistics during unavailable frames were not interpreted."
+        ]
+    },
+    "posture": {
+        "observations": [
+            "A sustained leftward posture tendency was detected for approximately 11.0% of valid analysis time.",
+            "21 brief posture movement period(s) were detected, but they were not classified as sustained posture problems.",
+            "10 meaningful posture change(s) were detected."
+        ],
+        "strengths": [],
+        "areas_to_improve": [
+            "A sustained tendency to lean toward the left was detected during part of the presentation."
+        ],
+        "recommendations": [
+            "Try to keep your upper body naturally centered when you are not intentionally moving for emphasis."
+        ],
+        "limitations": [
+            "1 pose-tracking gap(s) were excluded from posture interpretation.",
+            "Upper-body fallback was used for 75.0% of the analysis, so full torso lean could not be measured during those periods."
+        ]
+    },
+    "gestures": {
+        "observations": [
+            "Repeated hand-movement patterns were detected in 27 period(s).",
+            "High-amplitude hand gestures were measured; review them in context rather than treating size alone as a problem."
+        ],
+        "strengths": [],
+        "areas_to_improve": [
+            "Some hand movements were repeated frequently, which may make gestures feel less varied."
+        ],
+        "recommendations": [
+            "Vary your gestures naturally and avoid repeating the same movement too frequently.",
+            "Position the camera far enough back to keep your hands visible while presenting."
+        ],
+        "limitations": [
+            "Some pose-tracking gaps were excluded from hand-movement interpretation.",
+            "Hand-gesture analysis was limited because the hands were frequently outside the observable camera frame."
+        ]
+    },
+    "body_movement": {
+        "observations": [],
+        "strengths": [],
+        "areas_to_improve": [],
+        "recommendations": [],
+        "limitations": [
+            "Some video frames did not contain enough reliable body landmarks for movement measurement.",
+            "Observed body movement was limited during the measurable portions of the recording. This should be interpreted together with camera framing and presentation style."
+        ]
+    },
+    "head_movement": {
+        "observations": [
+            "Higher-intensity head movement was measured; its meaning depends on whether it supports the presentation in context."
+        ],
+        "strengths": [],
+        "areas_to_improve": [],
+        "recommendations": [],
+        "limitations": [
+            "Some frames did not contain enough reliable nose and shoulder landmarks for head analysis.",
+            "At least one head-tracking gap exceeded 1.0 second. For example, a gap occurred from 03:15.80 to 03:20.80 (5.00s). Movement statistics during unavailable frames were not interpreted."
+        ]
+    }
+}

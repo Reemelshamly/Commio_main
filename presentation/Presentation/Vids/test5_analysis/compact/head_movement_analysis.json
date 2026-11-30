@@ -1,0 +1,874 @@
+{
+  "schema_version": "2.0",
+  "analysis": "head_movement",
+  "recording": {
+    "total_frames": 629,
+    "fps": 30.00047771461329,
+    "duration_s": 20.966,
+    "duration_timestamp": "00:20.97"
+  },
+  "overall_summary": {
+    "valid_head_frames": 629,
+    "valid_head_percentage": 100.0,
+    "invalid_frames": 0,
+    "measurable_movement_frames": 629,
+    "mean_head_movement": 0.16357,
+    "median_head_movement": 0.15564,
+    "peak_head_movement": 0.39953,
+    "movement_percentage": 100.0,
+    "high_movement_percentage": 94.44,
+    "extreme_movement_percentage": 64.39,
+    "mean_tilt_deg": 3.508,
+    "median_tilt_deg": 2.719,
+    "peak_tilt_deg": 11.679,
+    "mean_relative_head_x": -0.10342,
+    "peak_relative_head_x": 0.26498,
+    "mean_relative_head_y": -0.51356,
+    "peak_relative_head_y": 0.6732,
+    "movement_event_count": 11,
+    "movement_episode_count": 1,
+    "movement_events_per_minute": 31.48,
+    "total_movement_event_time_s": 20.5,
+    "total_high_movement_time_s": 20.5,
+    "total_extreme_movement_time_s": 14.5,
+    "longest_movement_event": {
+      "event_id": "HEAD-MOVE-009",
+      "start_timestamp": "00:13.63",
+      "end_timestamp": "00:18.47",
+      "duration_s": 4.833,
+      "peak_movement": 0.39953
+    },
+    "longest_high_movement_event": {
+      "event_id": "HEAD-MOVE-009",
+      "start_timestamp": "00:13.63",
+      "end_timestamp": "00:18.47",
+      "duration_s": 4.833,
+      "peak_movement": 0.39953
+    },
+    "head_tilt_event_count": 2,
+    "head_down_tilt_event_count": 0,
+    "tracking_gap_count": 0,
+    "overall_interpretation": "11 measurable head-movement event(s) were identified, with movement present in 100.0% of measurable frames. 11 higher-intensity period(s) were identified, including 6 extreme-intensity period(s). 2 noticeable shoulder-line tilt period(s) were identified, with a maximum measured tilt of 11.7°."
+  },
+  "movement_events": [
+    {
+      "event_id": "HEAD-MOVE-001",
+      "type": "extreme_head_movement",
+      "start_frame": 9,
+      "end_frame": 62,
+      "frame_span": 54,
+      "start_time_s": 0.3,
+      "end_time_s": 2.1,
+      "start_timestamp": "00:00.30",
+      "end_timestamp": "00:02.10",
+      "duration_s": 1.8,
+      "duration_timestamp": "00:01.80",
+      "mean_value": 0.18596,
+      "peak_value": 0.37237
+    },
+    {
+      "event_id": "HEAD-MOVE-002",
+      "type": "high_head_movement",
+      "start_frame": 63,
+      "end_frame": 71,
+      "frame_span": 9,
+      "start_time_s": 2.1,
+      "end_time_s": 2.4,
+      "start_timestamp": "00:02.10",
+      "end_timestamp": "00:02.40",
+      "duration_s": 0.3,
+      "duration_timestamp": "00:00.30",
+      "mean_value": 0.08481,
+      "peak_value": 0.10523
+    },
+    {
+      "event_id": "HEAD-MOVE-003",
+      "type": "extreme_head_movement",
+      "start_frame": 72,
+      "end_frame": 146,
+      "frame_span": 75,
+      "start_time_s": 2.4,
+      "end_time_s": 4.9,
+      "start_timestamp": "00:02.40",
+      "end_timestamp": "00:04.90",
+      "duration_s": 2.5,
+      "duration_timestamp": "00:02.50",
+      "mean_value": 0.20419,
+      "peak_value": 0.38075
+    },
+    {
+      "event_id": "HEAD-MOVE-004",
+      "type": "high_head_movement",
+      "start_frame": 147,
+      "end_frame": 158,
+      "frame_span": 12,
+      "start_time_s": 4.9,
+      "end_time_s": 5.3,
+      "start_timestamp": "00:04.90",
+      "end_timestamp": "00:05.30",
+      "duration_s": 0.4,
+      "duration_timestamp": "00:00.40",
+      "mean_value": 0.07682,
+      "peak_value": 0.11052
+    },
+    {
+      "event_id": "HEAD-MOVE-005",
+      "type": "extreme_head_movement",
+      "start_frame": 159,
+      "end_frame": 200,
+      "frame_span": 42,
+      "start_time_s": 5.3,
+      "end_time_s": 6.7,
+      "start_timestamp": "00:05.30",
+      "end_timestamp": "00:06.70",
+      "duration_s": 1.4,
+      "duration_timestamp": "00:01.40",
+      "mean_value": 0.22588,
+      "peak_value": 0.34588
+    },
+    {
+      "event_id": "HEAD-MOVE-006",
+      "type": "high_head_movement",
+      "start_frame": 201,
+      "end_frame": 250,
+      "frame_span": 50,
+      "start_time_s": 6.7,
+      "end_time_s": 8.367,
+      "start_timestamp": "00:06.70",
+      "end_timestamp": "00:08.37",
+      "duration_s": 1.667,
+      "duration_timestamp": "00:01.67",
+      "mean_value": 0.06975,
+      "peak_value": 0.09474
+    },
+    {
+      "event_id": "HEAD-MOVE-007",
+      "type": "extreme_head_movement",
+      "start_frame": 251,
+      "end_frame": 320,
+      "frame_span": 70,
+      "start_time_s": 8.367,
+      "end_time_s": 10.7,
+      "start_timestamp": "00:08.37",
+      "end_timestamp": "00:10.70",
+      "duration_s": 2.333,
+      "duration_timestamp": "00:02.33",
+      "mean_value": 0.20782,
+      "peak_value": 0.32762
+    },
+    {
+      "event_id": "HEAD-MOVE-008",
+      "type": "high_head_movement",
+      "start_frame": 321,
+      "end_frame": 408,
+      "frame_span": 88,
+      "start_time_s": 10.7,
+      "end_time_s": 13.633,
+      "start_timestamp": "00:10.70",
+      "end_timestamp": "00:13.63",
+      "duration_s": 2.933,
+      "duration_timestamp": "00:02.93",
+      "mean_value": 0.06837,
+      "peak_value": 0.11387
+    },
+    {
+      "event_id": "HEAD-MOVE-009",
+      "type": "extreme_head_movement",
+      "start_frame": 409,
+      "end_frame": 553,
+      "frame_span": 145,
+      "start_time_s": 13.633,
+      "end_time_s": 18.466,
+      "start_timestamp": "00:13.63",
+      "end_timestamp": "00:18.47",
+      "duration_s": 4.833,
+      "duration_timestamp": "00:04.83",
+      "mean_value": 0.24322,
+      "peak_value": 0.39953
+    },
+    {
+      "event_id": "HEAD-MOVE-010",
+      "type": "high_head_movement",
+      "start_frame": 554,
+      "end_frame": 574,
+      "frame_span": 21,
+      "start_time_s": 18.466,
+      "end_time_s": 19.166,
+      "start_timestamp": "00:18.47",
+      "end_timestamp": "00:19.17",
+      "duration_s": 0.7,
+      "duration_timestamp": "00:00.70",
+      "mean_value": 0.05563,
+      "peak_value": 0.11111
+    },
+    {
+      "event_id": "HEAD-MOVE-011",
+      "type": "extreme_head_movement",
+      "start_frame": 575,
+      "end_frame": 623,
+      "frame_span": 49,
+      "start_time_s": 19.166,
+      "end_time_s": 20.8,
+      "start_timestamp": "00:19.17",
+      "end_timestamp": "00:20.80",
+      "duration_s": 1.634,
+      "duration_timestamp": "00:01.63",
+      "mean_value": 0.15236,
+      "peak_value": 0.24288
+    }
+  ],
+  "movement_episodes": [
+    {
+      "start_frame": 0,
+      "end_frame": 628,
+      "start_time_s": 0.0,
+      "end_time_s": 20.966,
+      "start_timestamp": "00:00.00",
+      "end_timestamp": "00:20.97",
+      "duration_s": 20.966,
+      "duration_timestamp": "00:20.97",
+      "mean_movement": 0.16357,
+      "peak_movement": 0.39953,
+      "peak_intensity": "extreme",
+      "episode_id": "HEAD-EPISODE-001"
+    }
+  ],
+  "head_tilt_events": [
+    {
+      "event_id": "HEAD-TILT-001",
+      "type": "head_tilt",
+      "start_frame": 288,
+      "end_frame": 316,
+      "frame_span": 29,
+      "start_time_s": 9.6,
+      "end_time_s": 10.566,
+      "start_timestamp": "00:09.60",
+      "end_timestamp": "00:10.57",
+      "duration_s": 0.967,
+      "duration_timestamp": "00:00.97",
+      "mean_value": 8.86809,
+      "peak_value": 10.06086
+    },
+    {
+      "event_id": "HEAD-TILT-002",
+      "type": "head_tilt",
+      "start_frame": 492,
+      "end_frame": 521,
+      "frame_span": 30,
+      "start_time_s": 16.4,
+      "end_time_s": 17.4,
+      "start_timestamp": "00:16.40",
+      "end_timestamp": "00:17.40",
+      "duration_s": 1.0,
+      "duration_timestamp": "00:01.00",
+      "mean_value": 10.01952,
+      "peak_value": 11.67899
+    }
+  ],
+  "head_down_tilt_events": [],
+  "tracking_gaps": [],
+  "findings": [
+    {
+      "type": "higher_head_movement",
+      "code": "HEAD_HIGH_MOVEMENT",
+      "priority": "high",
+      "severity": "high",
+      "description": "11 higher-intensity head-movement period(s) were detected. The strongest period occurred from 00:13.63 to 00:18.47, lasting 4.83s, with peak normalized movement of 0.400. Because extreme movement can result from turning, repositioning, or tracking changes, this should be reviewed in context rather than automatically treated as poor delivery.",
+      "evidence": {
+        "high_movement_periods": 11,
+        "extreme_movement_periods": 6,
+        "percentage_of_measurable_frames": 94.44,
+        "total_event_time_s": 20.5,
+        "strongest_event": "HEAD-MOVE-009",
+        "peak_normalized_movement": 0.39953
+      },
+      "timing": {
+        "sample_periods": [
+          {
+            "event_id": "HEAD-MOVE-001",
+            "start_frame": 9,
+            "end_frame": 62,
+            "start_time_s": 0.3,
+            "end_time_s": 2.1,
+            "start_timestamp": "00:00.30",
+            "end_timestamp": "00:02.10",
+            "duration_s": 1.8,
+            "duration_timestamp": "00:01.80",
+            "mean_value": 0.18596,
+            "peak_value": 0.37237
+          },
+          {
+            "event_id": "HEAD-MOVE-002",
+            "start_frame": 63,
+            "end_frame": 71,
+            "start_time_s": 2.1,
+            "end_time_s": 2.4,
+            "start_timestamp": "00:02.10",
+            "end_timestamp": "00:02.40",
+            "duration_s": 0.3,
+            "duration_timestamp": "00:00.30",
+            "mean_value": 0.08481,
+            "peak_value": 0.10523
+          },
+          {
+            "event_id": "HEAD-MOVE-003",
+            "start_frame": 72,
+            "end_frame": 146,
+            "start_time_s": 2.4,
+            "end_time_s": 4.9,
+            "start_timestamp": "00:02.40",
+            "end_timestamp": "00:04.90",
+            "duration_s": 2.5,
+            "duration_timestamp": "00:02.50",
+            "mean_value": 0.20419,
+            "peak_value": 0.38075
+          },
+          {
+            "event_id": "HEAD-MOVE-004",
+            "start_frame": 147,
+            "end_frame": 158,
+            "start_time_s": 4.9,
+            "end_time_s": 5.3,
+            "start_timestamp": "00:04.90",
+            "end_timestamp": "00:05.30",
+            "duration_s": 0.4,
+            "duration_timestamp": "00:00.40",
+            "mean_value": 0.07682,
+            "peak_value": 0.11052
+          },
+          {
+            "event_id": "HEAD-MOVE-005",
+            "start_frame": 159,
+            "end_frame": 200,
+            "start_time_s": 5.3,
+            "end_time_s": 6.7,
+            "start_timestamp": "00:05.30",
+            "end_timestamp": "00:06.70",
+            "duration_s": 1.4,
+            "duration_timestamp": "00:01.40",
+            "mean_value": 0.22588,
+            "peak_value": 0.34588
+          },
+          {
+            "event_id": "HEAD-MOVE-006",
+            "start_frame": 201,
+            "end_frame": 250,
+            "start_time_s": 6.7,
+            "end_time_s": 8.367,
+            "start_timestamp": "00:06.70",
+            "end_timestamp": "00:08.37",
+            "duration_s": 1.667,
+            "duration_timestamp": "00:01.67",
+            "mean_value": 0.06975,
+            "peak_value": 0.09474
+          },
+          {
+            "event_id": "HEAD-MOVE-007",
+            "start_frame": 251,
+            "end_frame": 320,
+            "start_time_s": 8.367,
+            "end_time_s": 10.7,
+            "start_timestamp": "00:08.37",
+            "end_timestamp": "00:10.70",
+            "duration_s": 2.333,
+            "duration_timestamp": "00:02.33",
+            "mean_value": 0.20782,
+            "peak_value": 0.32762
+          },
+          {
+            "event_id": "HEAD-MOVE-008",
+            "start_frame": 321,
+            "end_frame": 408,
+            "start_time_s": 10.7,
+            "end_time_s": 13.633,
+            "start_timestamp": "00:10.70",
+            "end_timestamp": "00:13.63",
+            "duration_s": 2.933,
+            "duration_timestamp": "00:02.93",
+            "mean_value": 0.06837,
+            "peak_value": 0.11387
+          }
+        ],
+        "strongest_period": {
+          "event_id": "HEAD-MOVE-009",
+          "start_timestamp": "00:13.63",
+          "end_timestamp": "00:18.47",
+          "duration_s": 4.833
+        }
+      },
+      "metrics": {
+        "count": 11,
+        "extreme_count": 6,
+        "percentage": 94.44,
+        "total_duration_s": 20.5,
+        "peak": 0.39953
+      }
+    },
+    {
+      "type": "head_tilt_periods",
+      "code": "HEAD_TILT",
+      "priority": "low",
+      "severity": "information",
+      "description": "2 noticeable shoulder-line tilt period(s) were detected. The longest period occurred from 00:16.40 to 00:17.40 (1.00s), while the largest measured tilt reached 11.68°. This measurement uses the shoulder-line angle as a visible proxy and should therefore be interpreted together with camera angle, body rotation, and presentation context.",
+      "evidence": {
+        "tilt_period_count": 2,
+        "mean_tilt_deg": 3.51,
+        "peak_tilt_deg": 11.68,
+        "longest_period_s": 1.0,
+        "peak_event": "HEAD-TILT-002"
+      },
+      "timing": {
+        "longest_period": {
+          "event_id": "HEAD-TILT-002",
+          "start_timestamp": "00:16.40",
+          "end_timestamp": "00:17.40",
+          "duration_s": 1.0
+        },
+        "strongest_period": {
+          "event_id": "HEAD-TILT-002",
+          "start_timestamp": "00:16.40",
+          "end_timestamp": "00:17.40",
+          "peak_tilt_deg": 11.67899
+        },
+        "sample_periods": [
+          {
+            "event_id": "HEAD-TILT-001",
+            "start_frame": 288,
+            "end_frame": 316,
+            "start_time_s": 9.6,
+            "end_time_s": 10.566,
+            "start_timestamp": "00:09.60",
+            "end_timestamp": "00:10.57",
+            "duration_s": 0.967,
+            "duration_timestamp": "00:00.97",
+            "mean_value": 8.86809,
+            "peak_value": 10.06086
+          },
+          {
+            "event_id": "HEAD-TILT-002",
+            "start_frame": 492,
+            "end_frame": 521,
+            "start_time_s": 16.4,
+            "end_time_s": 17.4,
+            "start_timestamp": "00:16.40",
+            "end_timestamp": "00:17.40",
+            "duration_s": 1.0,
+            "duration_timestamp": "00:01.00",
+            "mean_value": 10.01952,
+            "peak_value": 11.67899
+          }
+        ]
+      },
+      "metrics": {
+        "count": 2,
+        "mean_tilt_deg": 3.51,
+        "peak_tilt_deg": 11.68,
+        "longest_duration_s": 1.0
+      }
+    }
+  ],
+  "priority_issues": [
+    {
+      "code": "HEAD_HIGH_MOVEMENT",
+      "priority": "high",
+      "description": "11 higher-intensity head-movement period(s) were detected. The strongest period occurred from 00:13.63 to 00:18.47, lasting 4.83s, with peak normalized movement of 0.400. Because extreme movement can result from turning, repositioning, or tracking changes, this should be reviewed in context rather than automatically treated as poor delivery.",
+      "evidence": {
+        "high_movement_periods": 11,
+        "extreme_movement_periods": 6,
+        "percentage_of_measurable_frames": 94.44,
+        "total_event_time_s": 20.5,
+        "strongest_event": "HEAD-MOVE-009",
+        "peak_normalized_movement": 0.39953
+      },
+      "timing": {
+        "sample_periods": [
+          {
+            "event_id": "HEAD-MOVE-001",
+            "start_frame": 9,
+            "end_frame": 62,
+            "start_time_s": 0.3,
+            "end_time_s": 2.1,
+            "start_timestamp": "00:00.30",
+            "end_timestamp": "00:02.10",
+            "duration_s": 1.8,
+            "duration_timestamp": "00:01.80",
+            "mean_value": 0.18596,
+            "peak_value": 0.37237
+          },
+          {
+            "event_id": "HEAD-MOVE-002",
+            "start_frame": 63,
+            "end_frame": 71,
+            "start_time_s": 2.1,
+            "end_time_s": 2.4,
+            "start_timestamp": "00:02.10",
+            "end_timestamp": "00:02.40",
+            "duration_s": 0.3,
+            "duration_timestamp": "00:00.30",
+            "mean_value": 0.08481,
+            "peak_value": 0.10523
+          },
+          {
+            "event_id": "HEAD-MOVE-003",
+            "start_frame": 72,
+            "end_frame": 146,
+            "start_time_s": 2.4,
+            "end_time_s": 4.9,
+            "start_timestamp": "00:02.40",
+            "end_timestamp": "00:04.90",
+            "duration_s": 2.5,
+            "duration_timestamp": "00:02.50",
+            "mean_value": 0.20419,
+            "peak_value": 0.38075
+          },
+          {
+            "event_id": "HEAD-MOVE-004",
+            "start_frame": 147,
+            "end_frame": 158,
+            "start_time_s": 4.9,
+            "end_time_s": 5.3,
+            "start_timestamp": "00:04.90",
+            "end_timestamp": "00:05.30",
+            "duration_s": 0.4,
+            "duration_timestamp": "00:00.40",
+            "mean_value": 0.07682,
+            "peak_value": 0.11052
+          },
+          {
+            "event_id": "HEAD-MOVE-005",
+            "start_frame": 159,
+            "end_frame": 200,
+            "start_time_s": 5.3,
+            "end_time_s": 6.7,
+            "start_timestamp": "00:05.30",
+            "end_timestamp": "00:06.70",
+            "duration_s": 1.4,
+            "duration_timestamp": "00:01.40",
+            "mean_value": 0.22588,
+            "peak_value": 0.34588
+          },
+          {
+            "event_id": "HEAD-MOVE-006",
+            "start_frame": 201,
+            "end_frame": 250,
+            "start_time_s": 6.7,
+            "end_time_s": 8.367,
+            "start_timestamp": "00:06.70",
+            "end_timestamp": "00:08.37",
+            "duration_s": 1.667,
+            "duration_timestamp": "00:01.67",
+            "mean_value": 0.06975,
+            "peak_value": 0.09474
+          },
+          {
+            "event_id": "HEAD-MOVE-007",
+            "start_frame": 251,
+            "end_frame": 320,
+            "start_time_s": 8.367,
+            "end_time_s": 10.7,
+            "start_timestamp": "00:08.37",
+            "end_timestamp": "00:10.70",
+            "duration_s": 2.333,
+            "duration_timestamp": "00:02.33",
+            "mean_value": 0.20782,
+            "peak_value": 0.32762
+          },
+          {
+            "event_id": "HEAD-MOVE-008",
+            "start_frame": 321,
+            "end_frame": 408,
+            "start_time_s": 10.7,
+            "end_time_s": 13.633,
+            "start_timestamp": "00:10.70",
+            "end_timestamp": "00:13.63",
+            "duration_s": 2.933,
+            "duration_timestamp": "00:02.93",
+            "mean_value": 0.06837,
+            "peak_value": 0.11387
+          }
+        ],
+        "strongest_period": {
+          "event_id": "HEAD-MOVE-009",
+          "start_timestamp": "00:13.63",
+          "end_timestamp": "00:18.47",
+          "duration_s": 4.833
+        }
+      },
+      "metrics": {
+        "count": 11,
+        "extreme_count": 6,
+        "percentage": 94.44,
+        "total_duration_s": 20.5,
+        "peak": 0.39953
+      }
+    },
+    {
+      "code": "HEAD_TILT",
+      "priority": "low",
+      "description": "2 noticeable shoulder-line tilt period(s) were detected. The longest period occurred from 00:16.40 to 00:17.40 (1.00s), while the largest measured tilt reached 11.68°. This measurement uses the shoulder-line angle as a visible proxy and should therefore be interpreted together with camera angle, body rotation, and presentation context.",
+      "evidence": {
+        "tilt_period_count": 2,
+        "mean_tilt_deg": 3.51,
+        "peak_tilt_deg": 11.68,
+        "longest_period_s": 1.0,
+        "peak_event": "HEAD-TILT-002"
+      },
+      "timing": {
+        "longest_period": {
+          "event_id": "HEAD-TILT-002",
+          "start_timestamp": "00:16.40",
+          "end_timestamp": "00:17.40",
+          "duration_s": 1.0
+        },
+        "strongest_period": {
+          "event_id": "HEAD-TILT-002",
+          "start_timestamp": "00:16.40",
+          "end_timestamp": "00:17.40",
+          "peak_tilt_deg": 11.67899
+        },
+        "sample_periods": [
+          {
+            "event_id": "HEAD-TILT-001",
+            "start_frame": 288,
+            "end_frame": 316,
+            "start_time_s": 9.6,
+            "end_time_s": 10.566,
+            "start_timestamp": "00:09.60",
+            "end_timestamp": "00:10.57",
+            "duration_s": 0.967,
+            "duration_timestamp": "00:00.97",
+            "mean_value": 8.86809,
+            "peak_value": 10.06086
+          },
+          {
+            "event_id": "HEAD-TILT-002",
+            "start_frame": 492,
+            "end_frame": 521,
+            "start_time_s": 16.4,
+            "end_time_s": 17.4,
+            "start_timestamp": "00:16.40",
+            "end_timestamp": "00:17.40",
+            "duration_s": 1.0,
+            "duration_timestamp": "00:01.00",
+            "mean_value": 10.01952,
+            "peak_value": 11.67899
+          }
+        ]
+      },
+      "metrics": {
+        "count": 2,
+        "mean_tilt_deg": 3.51,
+        "peak_tilt_deg": 11.68,
+        "longest_duration_s": 1.0
+      }
+    }
+  ],
+  "coaching_interpretation": [
+    {
+      "code": "HEAD_HIGH_MOVEMENT",
+      "what_it_means": "Some periods contained stronger-than-normal head movement relative to shoulder width.",
+      "presentation_impact": "Intentional head movement can support engagement and emphasis, but repeated or unusually strong movement may draw attention away from the spoken message.",
+      "suggested_action": "Review the highlighted timestamps and keep stronger head movement mainly for intentional emphasis. During explanations or key information, return to a stable centered position.",
+      "evidence": {
+        "high_movement_periods": 11,
+        "extreme_movement_periods": 6,
+        "percentage_of_measurable_frames": 94.44,
+        "total_event_time_s": 20.5,
+        "strongest_event": "HEAD-MOVE-009",
+        "peak_normalized_movement": 0.39953
+      },
+      "timing": {
+        "sample_periods": [
+          {
+            "event_id": "HEAD-MOVE-001",
+            "start_frame": 9,
+            "end_frame": 62,
+            "start_time_s": 0.3,
+            "end_time_s": 2.1,
+            "start_timestamp": "00:00.30",
+            "end_timestamp": "00:02.10",
+            "duration_s": 1.8,
+            "duration_timestamp": "00:01.80",
+            "mean_value": 0.18596,
+            "peak_value": 0.37237
+          },
+          {
+            "event_id": "HEAD-MOVE-002",
+            "start_frame": 63,
+            "end_frame": 71,
+            "start_time_s": 2.1,
+            "end_time_s": 2.4,
+            "start_timestamp": "00:02.10",
+            "end_timestamp": "00:02.40",
+            "duration_s": 0.3,
+            "duration_timestamp": "00:00.30",
+            "mean_value": 0.08481,
+            "peak_value": 0.10523
+          },
+          {
+            "event_id": "HEAD-MOVE-003",
+            "start_frame": 72,
+            "end_frame": 146,
+            "start_time_s": 2.4,
+            "end_time_s": 4.9,
+            "start_timestamp": "00:02.40",
+            "end_timestamp": "00:04.90",
+            "duration_s": 2.5,
+            "duration_timestamp": "00:02.50",
+            "mean_value": 0.20419,
+            "peak_value": 0.38075
+          },
+          {
+            "event_id": "HEAD-MOVE-004",
+            "start_frame": 147,
+            "end_frame": 158,
+            "start_time_s": 4.9,
+            "end_time_s": 5.3,
+            "start_timestamp": "00:04.90",
+            "end_timestamp": "00:05.30",
+            "duration_s": 0.4,
+            "duration_timestamp": "00:00.40",
+            "mean_value": 0.07682,
+            "peak_value": 0.11052
+          },
+          {
+            "event_id": "HEAD-MOVE-005",
+            "start_frame": 159,
+            "end_frame": 200,
+            "start_time_s": 5.3,
+            "end_time_s": 6.7,
+            "start_timestamp": "00:05.30",
+            "end_timestamp": "00:06.70",
+            "duration_s": 1.4,
+            "duration_timestamp": "00:01.40",
+            "mean_value": 0.22588,
+            "peak_value": 0.34588
+          },
+          {
+            "event_id": "HEAD-MOVE-006",
+            "start_frame": 201,
+            "end_frame": 250,
+            "start_time_s": 6.7,
+            "end_time_s": 8.367,
+            "start_timestamp": "00:06.70",
+            "end_timestamp": "00:08.37",
+            "duration_s": 1.667,
+            "duration_timestamp": "00:01.67",
+            "mean_value": 0.06975,
+            "peak_value": 0.09474
+          },
+          {
+            "event_id": "HEAD-MOVE-007",
+            "start_frame": 251,
+            "end_frame": 320,
+            "start_time_s": 8.367,
+            "end_time_s": 10.7,
+            "start_timestamp": "00:08.37",
+            "end_timestamp": "00:10.70",
+            "duration_s": 2.333,
+            "duration_timestamp": "00:02.33",
+            "mean_value": 0.20782,
+            "peak_value": 0.32762
+          },
+          {
+            "event_id": "HEAD-MOVE-008",
+            "start_frame": 321,
+            "end_frame": 408,
+            "start_time_s": 10.7,
+            "end_time_s": 13.633,
+            "start_timestamp": "00:10.70",
+            "end_timestamp": "00:13.63",
+            "duration_s": 2.933,
+            "duration_timestamp": "00:02.93",
+            "mean_value": 0.06837,
+            "peak_value": 0.11387
+          }
+        ],
+        "strongest_period": {
+          "event_id": "HEAD-MOVE-009",
+          "start_timestamp": "00:13.63",
+          "end_timestamp": "00:18.47",
+          "duration_s": 4.833
+        }
+      }
+    },
+    {
+      "code": "HEAD_TILT",
+      "what_it_means": "The shoulder line showed noticeable tilt during several periods.",
+      "presentation_impact": "A sustained visible tilt can affect the perceived stability of the presenter, although camera angle and body rotation can also produce this measurement.",
+      "suggested_action": "Check the highlighted periods in the video. If the tilt comes from your own position, practice returning to a comfortable level shoulder position during important points. Also verify that the camera itself is level.",
+      "evidence": {
+        "tilt_period_count": 2,
+        "mean_tilt_deg": 3.51,
+        "peak_tilt_deg": 11.68,
+        "longest_period_s": 1.0,
+        "peak_event": "HEAD-TILT-002"
+      },
+      "timing": {
+        "longest_period": {
+          "event_id": "HEAD-TILT-002",
+          "start_timestamp": "00:16.40",
+          "end_timestamp": "00:17.40",
+          "duration_s": 1.0
+        },
+        "strongest_period": {
+          "event_id": "HEAD-TILT-002",
+          "start_timestamp": "00:16.40",
+          "end_timestamp": "00:17.40",
+          "peak_tilt_deg": 11.67899
+        },
+        "sample_periods": [
+          {
+            "event_id": "HEAD-TILT-001",
+            "start_frame": 288,
+            "end_frame": 316,
+            "start_time_s": 9.6,
+            "end_time_s": 10.566,
+            "start_timestamp": "00:09.60",
+            "end_timestamp": "00:10.57",
+            "duration_s": 0.967,
+            "duration_timestamp": "00:00.97",
+            "mean_value": 8.86809,
+            "peak_value": 10.06086
+          },
+          {
+            "event_id": "HEAD-TILT-002",
+            "start_frame": 492,
+            "end_frame": 521,
+            "start_time_s": 16.4,
+            "end_time_s": 17.4,
+            "start_timestamp": "00:16.40",
+            "end_timestamp": "00:17.40",
+            "duration_s": 1.0,
+            "duration_timestamp": "00:01.00",
+            "mean_value": 10.01952,
+            "peak_value": 11.67899
+          }
+        ]
+      }
+    }
+  ],
+  "warnings": [],
+  "analysis_config": {
+    "min_visibility": 0.5,
+    "frame_width": 1280,
+    "frame_height": 720,
+    "head_down_event_source": "posture_analyzer",
+    "head_down_pitch_proxy": "(nose_y - ear_mid_y) / ear_span; larger means more down",
+    "requested_fps": 24.0,
+    "effective_fps": 30.00047771461329,
+    "min_shoulder_width": 0.04,
+    "movement_enter": 0.015,
+    "movement_exit": 0.01,
+    "high_movement_threshold": 0.05,
+    "extreme_movement_threshold": 0.12,
+    "min_high_movement_duration": 0.3,
+    "min_extreme_movement_duration": 0.15,
+    "smoothing_window_s": 0.3,
+    "merge_gap_s": 0.4,
+    "tilt_enter_deg": 8.0,
+    "tilt_exit_deg": 5.0,
+    "min_tilt_event_s": 0.5,
+    "tracking_gap_warning_s": 1.0
+  }
+}

@@ -181,7 +181,12 @@ async def create_recorded_interview(request: Request, background_tasks: Backgrou
         logging.exception("Could not create recorded interview session")
         raise HTTPException(status_code=500, detail="Could not save recorded interview inputs.") from exc
 
-    background_tasks.add_task(process_recorded_session, session_id, asr_engine=asr_engine or "whisper")
+    if video_path is not None:
+        background_tasks.add_task(
+            process_recorded_session,
+            session_id,
+            asr_engine=asr_engine or "whisper",
+        )
     return recorded_session_status(session)
 
 
@@ -207,7 +212,11 @@ async def get_recorded_interview_artifacts(session_id: str):
     return recorded_tips_artifacts(normalized_id)
 
 
-async def upload_recorded_interview_video(session_id: str, request: Request):
+async def upload_recorded_interview_video(
+    session_id: str,
+    request: Request,
+    background_tasks: BackgroundTasks,
+):
     """Upload a video file for an existing recorded interview session."""
     try:
         normalized_id = str(uuid.UUID(session_id))
@@ -254,16 +263,13 @@ async def upload_recorded_interview_video(session_id: str, request: Request):
         logging.exception("Could not update session with video path")
         raise HTTPException(status_code=500, detail="Could not update session with video path.") from exc
 
-    # Re-trigger background processing now that video is available
-    try:
-        import asyncio
-        asyncio.get_event_loop().run_in_executor(
-            None, process_recorded_session, normalized_id, session.get("asr_engine") or "whisper"
-        )
-    except Exception as exc:
-        logging.exception("Could not restart processing after video upload")
-
-    return recorded_session_status(session)
+    background_tasks.add_task(
+        process_recorded_session,
+        normalized_id,
+        session.get("asr_engine") or "whisper",
+    )
+    updated_session = get_recorded_session(normalized_id)
+    return recorded_session_status(updated_session or session)
 
 
 @asynccontextmanager
@@ -422,6 +428,25 @@ async def role_play_turn(request: RolePlayRequest):
 @app.get("/api/health")
 async def health_check():
     return {"status": "ok", "service": "commio-ai-backend"}
+
+
+@app.post("/api/facial-analysis")
+async def facial_analysis(request: Request):
+    payload = await request.json()
+    video_path = payload.get("video_path")
+    if not video_path or not Path(video_path).exists():
+        raise HTTPException(status_code=404, detail="Video not found")
+    from utils.facial_analysis import run_facial_analysis
+
+    try:
+        result = run_facial_analysis(
+            Path(video_path),
+            Path(video_path).parent / f"{Path(video_path).stem}_facial_analysis",
+        )
+    except Exception as exc:
+        logging.exception("Facial analysis failed for %s", video_path)
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    return result
 
 
 # ─── Speech recognition (ASR) ─────────────────────────────────────────────
@@ -772,6 +797,7 @@ Telemetry Metrics:
 - Eye Contact Score: {request.eye_contact_score}/100
 - Speech Pace Score: {request.speech_pace_score}/100
 - Filler Words Used: {request.filler_word_count}
+- Facial analysis (gaze direction, eye landmarks, blendshapes, facial expressions) was run on the recorded interview; mention relevant observations in post-analysis.
 
 Timestamped Eye Contact and Body Language Samples:
 {telemetry_text}
@@ -1220,6 +1246,70 @@ async def screen_all_applications(job_id: str):
             persisted.append(updated.model_dump(mode="json"))
 
     return {"success": True, "applications": persisted}
+
+
+@app.post("/api/presentation/analyze")
+async def analyze_presentation(request: Request):
+    try:
+        form = await request.form()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Invalid multipart form data.") from exc
+
+    analysis_type = form.get("analysisType")
+    video = form.get("video")
+    slides = form.get("slidesPdf")
+
+    if not isinstance(analysis_type, str) or analysis_type not in {"body_language", "content_slides", "both"}:
+        raise HTTPException(status_code=400, detail="A valid analysisType is required.")
+    if video is None or not hasattr(video, "read"):
+        raise HTTPException(status_code=400, detail="A presentation video is required.")
+
+    video_bytes = await video.read()
+    if not video_bytes:
+        raise HTTPException(status_code=400, detail="The uploaded presentation video is empty.")
+    if len(video_bytes) > 500 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="The presentation video exceeds the 500 MB limit.")
+
+    slides_bytes = None
+    slides_filename = None
+    if analysis_type in {"content_slides", "both"} and (slides is None or not hasattr(slides, "read")):
+        raise HTTPException(status_code=400, detail="A slides PDF is required for Content & Slides analysis.")
+    if slides is not None and hasattr(slides, "read"):
+        slides_bytes = await slides.read()
+        slides_filename = getattr(slides, "filename", None)
+        if slides_bytes and len(slides_bytes) > 200 * 1024 * 1024:
+            raise HTTPException(status_code=413, detail="The slides PDF exceeds the 200 MB limit.")
+
+    def _text(name: str) -> str | None:
+        value = form.get(name)
+        if isinstance(value, str):
+            value = value.strip()
+            return value or None
+        return None
+
+    try:
+        from agents.presentation_analysis import PresentationAnalysisError, analyze_presentation_request
+
+        return await analyze_presentation_request(
+            analysis_type=analysis_type,
+            video_filename=getattr(video, "filename", "presentation.mp4") or "presentation.mp4",
+            video_bytes=video_bytes,
+            slides_filename=slides_filename,
+            slides_bytes=slides_bytes,
+            presentation_type=_text("presentationType"),
+            topic=_text("topic"),
+            audience=_text("audience"),
+            objectives=_text("objectives"),
+            reference_material=_text("referenceMaterial"),
+        )
+    except PresentationAnalysisError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logging.exception("Presentation analysis failed")
+        detail = str(exc).strip() or "Presentation analysis could not be completed."
+        raise HTTPException(status_code=500, detail=detail) from exc
 
 
 if __name__ == "__main__":

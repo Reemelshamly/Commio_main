@@ -1,0 +1,401 @@
+{
+  "module": "posture",
+  "schema_version": "2.0",
+  "source": {
+    "landmarks_file": "Presentation\\Vids\\test5_analysis\\landmarks.json",
+    "fps": 24.0,
+    "frame_width": 1280,
+    "frame_height": 720
+  },
+  "analysis_config": {
+    "frame_width": 1280,
+    "frame_height": 720,
+    "use_baseline": true,
+    "mirrored": false,
+    "min_visibility": 0.5,
+    "min_shoulder_width": 0.04,
+    "min_torso_length": 0.08,
+    "max_plausible_lean_deg": 60.0,
+    "max_gap_s": 1.0,
+    "median_window_s": 0.4,
+    "mean_window_s": 0.6,
+    "lean_enter_deg": 5.0,
+    "lean_exit_deg": 3.0,
+    "uneven_enter_deg": 4.0,
+    "uneven_exit_deg": 2.5,
+    "min_sustained_s": 5.0,
+    "merge_gap_s": 1.0,
+    "min_transient_event_s": 0.5,
+    "head_down_pitch_enter": 0.1524,
+    "head_down_pitch_exit": 0.1524,
+    "forward_lean_enter_shoulder_widths": 0.1,
+    "forward_lean_exit_shoulder_widths": 0.06,
+    "min_head_posture_event_s": 3.0,
+    "min_tracking_gap_event_s": 2.0,
+    "min_valid_time_s": 10.0,
+    "significant_lean_pct": 10.0,
+    "finding_min_pct": 5.0,
+    "camera_bias_warning_deg": 3.0
+  },
+  "sign_conventions": {
+    "assumes": "presenter faces the camera; MediaPipe left/right landmark labels",
+    "lateral_lean_deg": "positive = leaning toward the presenter's left when full-body hips are available; in upper-body fallback, positive means upper-body inclination toward the presenter's left",
+    "upper_body_lean_deg": "positive = upper-body inclination toward the presenter's left",
+    "shoulder_tilt_deg": "positive = presenter's left shoulder lower",
+    "hip_tilt_deg": "positive = presenter's left hip lower",
+    "head_offset_deg": "positive = head displaced toward the presenter's left relative to the shoulder centre",
+    "head_vs_torso_deg": "head offset minus available lean measurement",
+    "torso_angle_deg": "unsigned deviation of the available torso/upper-body line from vertical",
+    "coordinates": "normalised image coordinates, x right, y down"
+  },
+  "warnings": [
+    "Some or all frames used upper-body fallback because the hips were not reliably visible. Full torso lean cannot be measured during those frames.",
+    "Median lateral_lean_deg over the whole recording is +3.0 deg; this can indicate camera roll/offset rather than posture. Verify camera level."
+  ],
+  "overall_summary": {
+    "posture_pattern": "generally_centered",
+    "findings": [
+      {
+        "code": "frequent_transient_movement",
+        "type": "observation",
+        "priority": "low",
+        "metrics": {
+          "pct_of_valid_time": 45.63,
+          "periods": 4,
+          "total_event_time_s": 9.57,
+          "periods_detail": [
+            {
+              "event_id": "E003",
+              "start_time_s": 6.833,
+              "end_time_s": 9.133,
+              "start_timestamp": "00:06.83",
+              "end_timestamp": "00:09.13",
+              "duration_s": 2.33
+            },
+            {
+              "event_id": "E004",
+              "start_time_s": 9.733,
+              "end_time_s": 10.666,
+              "start_timestamp": "00:09.73",
+              "end_timestamp": "00:10.67",
+              "duration_s": 0.97
+            },
+            {
+              "event_id": "E005",
+              "start_time_s": 11.033,
+              "end_time_s": 14.066,
+              "start_timestamp": "00:11.03",
+              "end_timestamp": "00:14.07",
+              "duration_s": 3.07
+            },
+            {
+              "event_id": "E006",
+              "start_time_s": 17.8,
+              "end_time_s": 20.966,
+              "start_timestamp": "00:17.80",
+              "end_timestamp": "00:20.97",
+              "duration_s": 3.2
+            }
+          ]
+        },
+        "description": "Frequent brief movements (46% of valid time) were observed; these were treated as normal movement rather than sustained posture issues."
+      },
+      {
+        "code": "prolonged_looking_down",
+        "type": "pattern",
+        "priority": "high",
+        "metrics": {
+          "pct_of_valid_time": 78.68,
+          "periods": 2,
+          "measurable_time_s": 20.97,
+          "longest_period_s": 12.97,
+          "total_event_time_s": 16.5,
+          "longest_period": {
+            "start_time_s": 6.0,
+            "end_time_s": 18.933,
+            "start_timestamp": "00:06.00",
+            "end_timestamp": "00:18.93",
+            "duration_s": 12.97
+          },
+          "periods_detail": [
+            {
+              "event_id": "E001",
+              "start_frame": 29,
+              "end_frame": 134,
+              "start_time_s": 0.966,
+              "end_time_s": 4.466,
+              "start_timestamp": "00:00.97",
+              "end_timestamp": "00:04.47",
+              "duration_s": 3.53,
+              "mean_pitch_proxy": 0.1548,
+              "peak_pitch_proxy": 0.1892
+            },
+            {
+              "event_id": "E002",
+              "start_frame": 180,
+              "end_frame": 568,
+              "start_time_s": 6.0,
+              "end_time_s": 18.933,
+              "start_timestamp": "00:06.00",
+              "end_timestamp": "00:18.93",
+              "duration_s": 12.97,
+              "mean_pitch_proxy": 0.1813,
+              "peak_pitch_proxy": 0.2452
+            }
+          ]
+        },
+        "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 13.0s, from 00:06.00 to 00:18.93."
+      },
+      {
+        "code": "upper_body_analysis",
+        "type": "data_quality",
+        "metrics": {
+          "upper_body_fallback_pct": 41.97
+        },
+        "description": "Upper-body fallback was used for 42% of analyzed frames because the hips were not reliably visible. Lean measurements during those frames represent upper-body inclination, not full torso lean."
+      }
+    ],
+    "priority_issues": [
+      {
+        "code": "prolonged_looking_down",
+        "type": "pattern",
+        "priority": "high",
+        "metrics": {
+          "pct_of_valid_time": 78.68,
+          "periods": 2,
+          "measurable_time_s": 20.97,
+          "longest_period_s": 12.97,
+          "total_event_time_s": 16.5,
+          "longest_period": {
+            "start_time_s": 6.0,
+            "end_time_s": 18.933,
+            "start_timestamp": "00:06.00",
+            "end_timestamp": "00:18.93",
+            "duration_s": 12.97
+          },
+          "periods_detail": [
+            {
+              "event_id": "E001",
+              "start_frame": 29,
+              "end_frame": 134,
+              "start_time_s": 0.966,
+              "end_time_s": 4.466,
+              "start_timestamp": "00:00.97",
+              "end_timestamp": "00:04.47",
+              "duration_s": 3.53,
+              "mean_pitch_proxy": 0.1548,
+              "peak_pitch_proxy": 0.1892
+            },
+            {
+              "event_id": "E002",
+              "start_frame": 180,
+              "end_frame": 568,
+              "start_time_s": 6.0,
+              "end_time_s": 18.933,
+              "start_timestamp": "00:06.00",
+              "end_timestamp": "00:18.93",
+              "duration_s": 12.97,
+              "mean_pitch_proxy": 0.1813,
+              "peak_pitch_proxy": 0.2452
+            }
+          ]
+        },
+        "description": "A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 13.0s, from 00:06.00 to 00:18.93."
+      }
+    ],
+    "coaching_interpretation": [
+      "An ear-normalized downward head pitch lasted longer than three seconds. Review the linked moment to determine whether the presenter was looking at notes or reading."
+    ],
+    "summary_text": "Frequent brief movements (46% of valid time) were observed; these were treated as normal movement rather than sustained posture issues. A sustained downward head pitch was measured using the nose position relative to the visible ears. The longest stretch lasted 13.0s, from 00:06.00 to 00:18.93.",
+    "data_quality": {
+      "total_frames": 629,
+      "valid_frames": 629,
+      "valid_frame_ratio": 1.0,
+      "total_duration_s": 20.97,
+      "valid_duration_s": 20.97,
+      "longest_tracking_gap_s": 0.0,
+      "invalid_reason_counts": {},
+      "reliability": "high"
+    },
+    "interpretation_notes": [
+      "Measurements are 2D projections from a single camera; angles depend on camera position and roll.",
+      "'generally_centered' means the available upper-body/torso measurement stayed within the configured lean thresholds. It is not a judgement of ideal posture and does not by itself indicate effective communication.",
+      "When hips are not reliably visible, the analyzer uses an upper-body fallback. Those lean measurements must not be interpreted as full-body torso lean.",
+      "Movements shorter than 5s are reported as transient and are not treated as posture problems; natural movement is expected during presentations.",
+      "When use_baseline is on, leaning is measured relative to the presenter's own median position in this video, not relative to vertical. See lean_bias.baseline_deg for the absolute offset.",
+      "Looking-down estimates use nose position relative to the visible-ear midpoint, normalized by ear span, and are skipped when the ears appear strongly turned. Forward-lean measurements compare the nose with the shoulder midpoint relative to the presenter's median position. Both are camera-based estimates and may be affected by camera angle or landmark visibility.",
+      "Thresholds are configurable heuristics, not clinical standards."
+    ]
+  },
+  "temporal_statistics": {
+    "valid_analysis_time_s": 20.97,
+    "lean_measurement_coverage_pct": 100.0,
+    "analysis_mode_distribution_pct": {
+      "full_body": 58.03,
+      "upper_body": 41.97
+    },
+    "posture_time_distribution_pct": {
+      "generally_centered": 54.37,
+      "sustained_left_lean": 0.0,
+      "sustained_right_lean": 0.0,
+      "transient_movement": 45.63
+    },
+    "uneven_shoulders_pct": 0.0,
+    "meaningful_posture_changes": 0,
+    "longest_sustained_lean": null,
+    "torso_angle": {
+      "average_deg": 5.272,
+      "median_deg": 5.349,
+      "p95_deg": 8.08,
+      "max_deviation_deg": 9.308,
+      "max_deviation_frame": 397,
+      "max_deviation_time_s": 13.233
+    },
+    "lean_bias": {
+      "mean_lateral_lean_deg": 0.478,
+      "note": "signed; see sign_conventions",
+      "baseline_deg": 3.05,
+      "baseline_applied": true
+    },
+    "shoulder_alignment": {
+      "mean_abs_tilt_deg": 3.403,
+      "median_tilt_deg": 2.575
+    },
+    "hip_alignment": {
+      "coverage_pct": 69.96,
+      "mean_abs_tilt_deg": 4.433,
+      "median_tilt_deg": 4.004
+    },
+    "head_alignment": {
+      "coverage_pct": 69.96,
+      "mean_abs_head_vs_torso_deg": 11.381,
+      "median_head_vs_torso_deg": -12.277,
+      "max_abs_head_vs_torso_deg": 18.865
+    },
+    "head_posture_measurement_time_s": {
+      "head_down_pitch": 20.97,
+      "forward_depth": 20.97
+    },
+    "event_counts": {
+      "sustained_left_lean": 0,
+      "sustained_right_lean": 0,
+      "sustained_uneven_shoulders": 0,
+      "prolonged_looking_down": 2,
+      "forward_posture_slouch": 0,
+      "transient_movements": 4,
+      "tracking_gaps": 0
+    },
+    "sustained_lean_time_s": {
+      "left": 0.0,
+      "right": 0.0
+    }
+  },
+  "posture_events": [
+    {
+      "event_id": "E001",
+      "type": "PROLONGED_LOOKING_DOWN",
+      "is_posture_issue": true,
+      "side": null,
+      "start_frame": 29,
+      "end_frame": 134,
+      "frame_span": 106,
+      "start_time_s": 0.966,
+      "end_time_s": 4.466,
+      "start_timestamp": "00:00.97",
+      "end_timestamp": "00:04.47",
+      "duration_s": 3.53,
+      "mean_deg": null,
+      "peak_deg": null,
+      "description": "Looking down based on the ear-normalized head pitch proxy for 3.5s.",
+      "mean_pitch_proxy": 0.1548,
+      "peak_pitch_proxy": 0.1892
+    },
+    {
+      "event_id": "E002",
+      "type": "PROLONGED_LOOKING_DOWN",
+      "is_posture_issue": true,
+      "side": null,
+      "start_frame": 180,
+      "end_frame": 568,
+      "frame_span": 389,
+      "start_time_s": 6.0,
+      "end_time_s": 18.933,
+      "start_timestamp": "00:06.00",
+      "end_timestamp": "00:18.93",
+      "duration_s": 12.97,
+      "mean_deg": null,
+      "peak_deg": null,
+      "description": "Looking down based on the ear-normalized head pitch proxy for 13.0s.",
+      "mean_pitch_proxy": 0.1813,
+      "peak_pitch_proxy": 0.2452
+    },
+    {
+      "event_id": "E003",
+      "type": "transient_movement",
+      "is_posture_issue": false,
+      "side": "right",
+      "start_frame": 205,
+      "end_frame": 274,
+      "frame_span": 70,
+      "start_time_s": 6.833,
+      "end_time_s": 9.133,
+      "start_timestamp": "00:06.83",
+      "end_timestamp": "00:09.13",
+      "duration_s": 2.33,
+      "mean_deg": 8.39,
+      "peak_deg": 11.61,
+      "description": "Brief movement to the right (2.3s, peak 11.6 deg); too short to count as a posture problem."
+    },
+    {
+      "event_id": "E004",
+      "type": "transient_movement",
+      "is_posture_issue": false,
+      "side": "left",
+      "start_frame": 292,
+      "end_frame": 320,
+      "frame_span": 29,
+      "start_time_s": 9.733,
+      "end_time_s": 10.666,
+      "start_timestamp": "00:09.73",
+      "end_timestamp": "00:10.67",
+      "duration_s": 0.97,
+      "mean_deg": 4.57,
+      "peak_deg": 5.02,
+      "description": "Brief movement to the left (1.0s, peak 5.0 deg); too short to count as a posture problem."
+    },
+    {
+      "event_id": "E005",
+      "type": "transient_movement",
+      "is_posture_issue": false,
+      "side": "right",
+      "start_frame": 331,
+      "end_frame": 422,
+      "frame_span": 92,
+      "start_time_s": 11.033,
+      "end_time_s": 14.066,
+      "start_timestamp": "00:11.03",
+      "end_timestamp": "00:14.07",
+      "duration_s": 3.07,
+      "mean_deg": 10.08,
+      "peak_deg": 12.36,
+      "description": "Brief movement to the right (3.1s, peak 12.4 deg); too short to count as a posture problem."
+    },
+    {
+      "event_id": "E006",
+      "type": "transient_movement",
+      "is_posture_issue": false,
+      "side": "right",
+      "start_frame": 534,
+      "end_frame": 629,
+      "frame_span": 96,
+      "start_time_s": 17.8,
+      "end_time_s": 20.966,
+      "start_timestamp": "00:17.80",
+      "end_timestamp": "00:20.97",
+      "duration_s": 3.2,
+      "mean_deg": 7.99,
+      "peak_deg": 9.32,
+      "description": "Brief movement to the right (3.2s, peak 9.3 deg); too short to count as a posture problem."
+    }
+  ]
+}
