@@ -1,8 +1,17 @@
 export type PresentationAnalysisType = "body_language" | "content_slides" | "both";
 
+export interface PresentationBodyEvidence {
+  start_time_s: number;
+  end_time_s: number;
+  start_timestamp?: string;
+  end_timestamp?: string;
+  text: string;
+}
+
 export interface PresentationBodyCategory {
   name: string;
   observations: unknown[];
+  evidence?: PresentationBodyEvidence[];
   metrics: Record<string, unknown>;
   limitations: string[];
 }

@@ -118,7 +118,102 @@ def _build_activity_timeline(result: dict[str, Any]) -> list[dict[str, Any]]:
     return timeline
 
 
-def _build_body_categories(feedback: dict[str, Any]) -> dict[str, dict[str, Any]]:
+def _build_category_evidence(
+    feedback: dict[str, Any],
+    category_key: str,
+    analyzer_outputs: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    evidence: list[dict[str, Any]] = []
+
+    def collect(value: Any, default_text: str = "") -> None:
+        if not isinstance(value, dict):
+            return
+
+        start = _as_float(value.get("start_time_s"))
+        end = _as_float(value.get("end_time_s"))
+        if start is not None and end is not None and end >= start:
+            text = value.get("description")
+            text = text.strip() if isinstance(text, str) else ""
+            if not text:
+                event_type = value.get("type")
+                if isinstance(event_type, str) and event_type.strip():
+                    text = f"{event_type.replace('_', ' ').strip().capitalize()} detected."
+            text = text or default_text
+            if text:
+                evidence.append(
+                    {
+                        "start_time_s": start,
+                        "end_time_s": end,
+                        "start_timestamp": value.get("start_timestamp") if isinstance(value.get("start_timestamp"), str) else "",
+                        "end_timestamp": value.get("end_timestamp") if isinstance(value.get("end_timestamp"), str) else "",
+                        "text": text,
+                    }
+                )
+
+        for field in (
+            "periods_detail",
+            "events",
+            "sample_periods",
+            "movement_events",
+            "posture_events",
+            "head_tilt_events",
+            "head_down_tilt_events",
+            "gesture_events",
+            "large_gesture_events",
+            "extreme_gesture_events",
+            "stationary_periods",
+            "repetitive_movement_periods",
+        ):
+            children = value.get(field)
+            if isinstance(children, list):
+                for child in children:
+                    collect(child, default_text)
+
+        for field in ("longest_period", "metrics", "evidence", "timing"):
+            child = value.get(field)
+            if isinstance(child, dict):
+                collect(child, default_text)
+
+    summary = feedback.get("summary") if isinstance(feedback.get("summary"), dict) else {}
+    summary_section = summary.get(category_key) if isinstance(summary.get(category_key), dict) else {}
+    findings = summary_section.get("findings")
+    if isinstance(findings, list):
+        for finding in findings:
+            if isinstance(finding, dict):
+                description = finding.get("description")
+                collect(finding, description.strip() if isinstance(description, str) else "")
+
+    section = feedback.get(category_key)
+    if isinstance(section, dict):
+        collect(section)
+
+    priority_issues = feedback.get("priority_issues")
+    if isinstance(priority_issues, list):
+        for issue in priority_issues:
+            if not isinstance(issue, dict) or issue.get("analyzer") != category_key:
+                continue
+            description = issue.get("description")
+            collect(issue, description.strip() if isinstance(description, str) else "")
+
+    analyzer_output = (analyzer_outputs or {}).get(category_key)
+    if isinstance(analyzer_output, dict):
+        collect(analyzer_output)
+
+    unique_evidence: dict[tuple[float, float, str], dict[str, Any]] = {}
+    for item in evidence:
+        identity = (
+            round(item["start_time_s"], 3),
+            round(item["end_time_s"], 3),
+            item["text"].casefold(),
+        )
+        unique_evidence.setdefault(identity, item)
+    return sorted(unique_evidence.values(), key=lambda item: (item["start_time_s"], item["end_time_s"]))
+
+
+def _build_body_categories(
+    feedback: dict[str, Any],
+    analyzer_outputs: dict[str, Any] | None = None,
+) -> dict[str, dict[str, Any]]:
     mapping = {
         "posture": "Posture",
         "gestures": "Gestures",
@@ -143,6 +238,7 @@ def _build_body_categories(feedback: dict[str, Any]) -> dict[str, dict[str, Any]
         categories[key] = {
             "name": name,
             "observations": observations,
+            "evidence": _build_category_evidence(feedback, key, analyzer_outputs),
             "metrics": metrics,
             "limitations": [str(x) for x in limitations],
         }
@@ -179,6 +275,33 @@ sys.stdout.reconfigure(encoding="utf-8")
 video = Path(sys.argv[1])
 from pipeline import analyze_presentation
 result = analyze_presentation(str(video), use_llm_coaching=False)
+analyzer_outputs = {}
+for category, filename, fields in (
+    ("posture", "posture_analysis.json", ("posture_events",)),
+    ("gestures", "gesture_analysis.json", (
+        "movement_events",
+        "gesture_events",
+        "large_gesture_events",
+        "extreme_gesture_events",
+        "stationary_periods",
+        "repetitive_movement_periods",
+    )),
+    ("body_movement", "body_movement_analysis.json", ("movement_events",)),
+    ("head_movement", "head_movement_analysis.json", (
+        "movement_events",
+        "head_tilt_events",
+        "head_down_tilt_events",
+    )),
+):
+    analyzer_path = Path("Vids") / filename
+    if analyzer_path.is_file():
+        analysis = json.loads(analyzer_path.read_text(encoding="utf-8"))
+        analyzer_outputs[category] = {
+            field: analysis[field]
+            for field in fields
+            if isinstance(analysis.get(field), list)
+        }
+result["analyzer_outputs"] = analyzer_outputs
 print("__COMMIO_RESULT__" + json.dumps(result, ensure_ascii=False))
 '''
     env = os.environ.copy()
@@ -225,7 +348,12 @@ print("__COMMIO_RESULT__" + json.dumps(result, ensure_ascii=False))
     overall = feedback.get("overall") if isinstance(feedback.get("overall"), dict) else {}
     body_language = {
         "analysis_observation": overall.get("overall_observation") or final_result.get("summary"),
-        "categories": _build_body_categories(feedback),
+        "categories": _build_body_categories(
+            feedback,
+            final_result.get("analyzer_outputs")
+            if isinstance(final_result.get("analyzer_outputs"), dict)
+            else None,
+        ),
         "priority_issues": feedback.get("priority_issues") if isinstance(feedback.get("priority_issues"), list) else [],
         "not_assessed": [x for x in (feedback.get("not_assessed") or []) if isinstance(x, dict) and isinstance(x.get("name"), str) and isinstance(x.get("reason"), str)],
         "limitations": [str(x) for x in (overall.get("limitations") or []) if x is not None],
