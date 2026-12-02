@@ -125,9 +125,34 @@ def _build_category_evidence(
 ) -> list[dict[str, Any]]:
     evidence: list[dict[str, Any]] = []
 
-    def collect(value: Any, default_text: str = "") -> None:
+    def collect(value: Any, default_text: str = "", inherited_priority: str | None = None) -> None:
         if not isinstance(value, dict):
             return
+
+        raw_priority = value.get("priority")
+        priority = (
+            raw_priority
+            if isinstance(raw_priority, str)
+            and raw_priority in {"critical", "high", "medium", "low", "important"}
+            else None
+        )
+        severity = value.get("severity")
+        if priority is None and isinstance(severity, str):
+            priority = (
+                "critical" if severity == "critical"
+                else "high" if severity == "high"
+                else "medium" if severity in {"medium", "attention", "coaching"}
+                else "low" if severity == "low"
+                else inherited_priority
+            )
+        elif priority is None:
+            priority = inherited_priority
+        description = value.get("description")
+        child_default_text = (
+            description.strip()
+            if isinstance(description, str) and description.strip()
+            else default_text
+        )
 
         start = _as_float(value.get("start_time_s"))
         end = _as_float(value.get("end_time_s"))
@@ -140,18 +165,22 @@ def _build_category_evidence(
                     text = f"{event_type.replace('_', ' ').strip().capitalize()} detected."
             text = text or default_text
             if text:
-                evidence.append(
-                    {
-                        "start_time_s": start,
-                        "end_time_s": end,
-                        "start_timestamp": value.get("start_timestamp") if isinstance(value.get("start_timestamp"), str) else "",
-                        "end_timestamp": value.get("end_timestamp") if isinstance(value.get("end_timestamp"), str) else "",
-                        "text": text,
-                    }
-                )
+                item = {
+                    "start_time_s": start,
+                    "end_time_s": end,
+                    "start_timestamp": value.get("start_timestamp") if isinstance(value.get("start_timestamp"), str) else "",
+                    "end_timestamp": value.get("end_timestamp") if isinstance(value.get("end_timestamp"), str) else "",
+                    "text": text,
+                }
+                if priority:
+                    item["priority"] = priority
+                evidence.append(item)
 
         for field in (
+            "findings",
+            "priority_issues",
             "periods_detail",
+            "periods",
             "events",
             "sample_periods",
             "movement_events",
@@ -167,12 +196,12 @@ def _build_category_evidence(
             children = value.get(field)
             if isinstance(children, list):
                 for child in children:
-                    collect(child, default_text)
+                    collect(child, child_default_text, priority)
 
         for field in ("longest_period", "metrics", "evidence", "timing"):
             child = value.get(field)
             if isinstance(child, dict):
-                collect(child, default_text)
+                collect(child, child_default_text, priority)
 
     summary = feedback.get("summary") if isinstance(feedback.get("summary"), dict) else {}
     summary_section = summary.get(category_key) if isinstance(summary.get(category_key), dict) else {}
@@ -200,13 +229,18 @@ def _build_category_evidence(
         collect(analyzer_output)
 
     unique_evidence: dict[tuple[float, float, str], dict[str, Any]] = {}
+    priority_rank = {"critical": 0, "high": 1, "important": 1, "medium": 2, "low": 3}
     for item in evidence:
         identity = (
             round(item["start_time_s"], 3),
             round(item["end_time_s"], 3),
             item["text"].casefold(),
         )
-        unique_evidence.setdefault(identity, item)
+        existing = unique_evidence.get(identity)
+        item_rank = priority_rank.get(item.get("priority"), 4)
+        existing_rank = priority_rank.get(existing.get("priority"), 4) if existing else 4
+        if existing is None or item_rank < existing_rank:
+            unique_evidence[identity] = item
     return sorted(unique_evidence.values(), key=lambda item: (item["start_time_s"], item["end_time_s"]))
 
 

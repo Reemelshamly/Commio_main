@@ -32,6 +32,31 @@ function getText(value: unknown): string {
   return "";
 }
 
+function getConciseText(text: string, maxLength: number): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  const firstSentence = normalized.split(/(?<=[.!?])\s/)[0] || normalized;
+  if (firstSentence.length <= maxLength) return firstSentence;
+  const excerpt = firstSentence.slice(0, maxLength - 1);
+  const lastSpace = excerpt.lastIndexOf(" ");
+  return `${excerpt.slice(0, lastSpace > maxLength / 2 ? lastSpace : excerpt.length).trimEnd()}…`;
+}
+
+function ConciseText({ text, maxLength }: { text: string; maxLength: number }) {
+  const conciseText = getConciseText(text, maxLength);
+  const normalizedText = text.replace(/\s+/g, " ").trim();
+  return (
+    <div className="presentation-body-concise-copy">
+      <p>{conciseText}</p>
+      {conciseText !== normalizedText && (
+        <details>
+          <summary>Read more</summary>
+          <p>{text}</p>
+        </details>
+      )}
+    </div>
+  );
+}
+
 function getTime(value: unknown): number | null {
   if (!isRecord(value)) return null;
   for (const key of ["start_time_s", "start", "time_s", "timestamp", "time", "start_timestamp"]) {
@@ -64,7 +89,45 @@ function getObservationEvidence(value: unknown): PresentationBodyEvidence | null
     start_timestamp: typeof value.start_timestamp === "string" ? value.start_timestamp : undefined,
     end_timestamp: typeof value.end_timestamp === "string" ? value.end_timestamp : undefined,
     text: text || "Timestamped observation",
+    priority: getEvidencePriority(value),
   };
+}
+
+function getEvidencePriority(value: unknown): PresentationBodyEvidence["priority"] {
+  if (!isRecord(value)) return undefined;
+  const priority = String(value.priority || "").toLowerCase();
+  switch (priority) {
+    case "critical":
+    case "high":
+    case "medium":
+    case "low":
+    case "important":
+      return priority;
+    default:
+      break;
+  }
+  const severity = String(value.severity || "").toLowerCase();
+  if (severity === "critical" || severity === "high") return "high";
+  if (severity === "medium" || severity === "attention" || severity === "coaching") return "medium";
+  if (severity === "low") return "low";
+  return undefined;
+}
+
+function getPriorityRank(priority: PresentationBodyEvidence["priority"]): number {
+  switch (priority) {
+    case "critical":
+      return 0;
+    case "high":
+      return 1;
+    case "important":
+      return 2;
+    case "medium":
+      return 3;
+    case "low":
+      return 4;
+    default:
+      return 5;
+  }
 }
 
 function getCategoryEvidence(
@@ -76,9 +139,19 @@ function getCategoryEvidence(
     ...observations.map(getObservationEvidence).filter((item): item is PresentationBodyEvidence => item !== null),
   ];
   const unique = new Map<string, PresentationBodyEvidence>();
+  const priorityRank: Record<NonNullable<PresentationBodyEvidence["priority"]>, number> = {
+    critical: 0,
+    high: 1,
+    important: 1,
+    medium: 2,
+    low: 3,
+  };
   for (const item of candidates) {
     const key = `${item.start_time_s.toFixed(3)}-${item.end_time_s.toFixed(3)}`;
-    if (!unique.has(key)) unique.set(key, item);
+    const existing = unique.get(key);
+    const itemRank = item.priority ? priorityRank[item.priority] : 4;
+    const existingRank = existing?.priority ? priorityRank[existing.priority] : 4;
+    if (!existing || itemRank < existingRank) unique.set(key, item);
   }
   return [...unique.values()].sort((first, second) => first.start_time_s - second.start_time_s);
 }
@@ -145,17 +218,21 @@ function getCategoryAssessment(category: PresentationBodyCategory) {
   const positiveCount = observations.filter((item) => observationKind(item) === "positive").length;
   const negativeCount = observations.filter((item) => observationKind(item) === "negative").length;
   const hasUntyped = observations.length > positiveCount + negativeCount;
-  const observationCount = `${observations.length} ${observations.length === 1 ? "observation" : "observations"}`;
   const label = observations.length === 0
-    ? category.limitations.length > 0 ? "Insufficient evidence" : "No findings detected"
-    : positiveCount > 0 && negativeCount > 0 ? `Mixed evidence · ${observationCount}`
-    : positiveCount > 0 && !hasUntyped ? `Positive evidence · ${observationCount}`
-    : negativeCount > 0 && !hasUntyped ? `Negative findings · ${observationCount}`
-    : observationCount;
-  const tone = negativeCount > 0 ? "is-negative" : positiveCount > 0 ? "is-positive" : "is-neutral";
+    ? category.limitations.length > 0 ? "Not enough data" : "No findings"
+    : positiveCount > 0 && negativeCount > 0 ? "Mixed"
+    : positiveCount > 0 && !hasUntyped ? "Positive"
+    : negativeCount > 0 && !hasUntyped ? "Needs attention"
+    : "Observed";
+  const tone = positiveCount > 0 && negativeCount > 0
+    ? "is-mixed"
+    : negativeCount > 0 ? "is-negative" : positiveCount > 0 ? "is-positive" : "is-neutral";
 
   return { observations, label, tone };
 }
+
+const GENERIC_BODY_LANGUAGE_SUMMARY =
+  "The analysis identified a few evidence-backed patterns to review across posture, gestures, body movement, and head movement.";
 
 function CategoryDetails({
   categoryKey,
@@ -172,13 +249,71 @@ function CategoryDetails({
 }) {
   const { observations, label, tone } = getCategoryAssessment(category);
   const videoEvidence = getCategoryEvidence(category, observations);
+  const visibleObservations = observations.slice(0, 3);
+  const additionalObservations = observations.slice(3);
+  const importantVideoEvidence = videoEvidence
+    .filter((item) => getPriorityRank(item.priority) < 4)
+    .sort((first, second) => {
+      const priorityDifference = getPriorityRank(first.priority) - getPriorityRank(second.priority);
+      if (priorityDifference !== 0) return priorityDifference;
+      const durationDifference =
+        (second.end_time_s - second.start_time_s) - (first.end_time_s - first.start_time_s);
+      return durationDifference || first.start_time_s - second.start_time_s;
+    })
+    .slice(0, 3);
+
+  const renderObservations = (items: unknown[], startIndex = 0) => (
+    <ul className="presentation-body-observations">
+      {items.map((observation, index) => {
+        const text = getText(observation);
+        const kind = observationKind(observation);
+        if (!text) return null;
+        return (
+          <li key={`${text}-${startIndex + index}`}>
+            <span className={`presentation-observation-indicator ${kind ? `is-${kind}` : ""}`} />
+            <ConciseText text={text} maxLength={105} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  const renderVideoEvidence = (items: PresentationBodyEvidence[], startIndex = 0) => (
+    <ul>
+      {items.map((item, index) => {
+        const range = item.start_timestamp && item.end_timestamp
+          ? `${item.start_timestamp} – ${item.end_timestamp}`
+          : `${formatTime(item.start_time_s)} – ${formatTime(item.end_time_s)}`;
+        return (
+          <li key={`${item.start_time_s}-${item.end_time_s}-${startIndex + index}`}>
+            <div>
+              <span className="presentation-category-evidence-time">{range}</span>
+              <ConciseText text={item.text} maxLength={105} />
+            </div>
+            <button
+              type="button"
+              disabled={!videoAvailable}
+              className={activeEvidenceId === getEvidenceId(categoryKey, item) ? "is-active" : ""}
+              title={videoAvailable ? `Play from ${range}` : "The presentation video is unavailable."}
+              onClick={() => onPlayEvidence(categoryKey, item)}
+            >
+              <Play size={12} fill="currentColor" />
+              Watch
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   return (
     <section
+      key={categoryKey}
       className={`presentation-body-category-details is-${categoryKey.toLowerCase().replaceAll(" ", "_")}`}
       id="body-language-category-panel"
       role="tabpanel"
       aria-labelledby={`body-language-tab-${categoryKey}`}
+      tabIndex={0}
     >
       <header className="presentation-body-category-detail-heading">
         <span className="presentation-body-category-icon">
@@ -192,21 +327,20 @@ function CategoryDetails({
       </header>
       <div className="presentation-body-category-content">
         <section className="presentation-body-observation-section">
-          <h4>Observed patterns</h4>
+          <h4>
+            Key findings
+            <span className="presentation-body-count">{observations.length}</span>
+          </h4>
           {observations.length > 0 ? (
-            <ul className="presentation-body-observations">
-              {observations.map((observation, index) => {
-                const text = getText(observation);
-                const kind = observationKind(observation);
-                if (!text) return null;
-                return (
-                  <li key={`${text}-${index}`}>
-                    <span className={`presentation-observation-indicator ${kind ? `is-${kind}` : ""}`} />
-                    <span>{text}</span>
-                  </li>
-                );
-              })}
-            </ul>
+            <>
+              {renderObservations(visibleObservations)}
+              {additionalObservations.length > 0 && (
+                <details className="presentation-body-more-findings">
+                  <summary>Show {additionalObservations.length} more</summary>
+                  {renderObservations(additionalObservations, visibleObservations.length)}
+                </details>
+              )}
+            </>
           ) : (
             <p className="presentation-body-no-findings">
               {category.limitations.length > 0
@@ -216,43 +350,22 @@ function CategoryDetails({
           )}
         </section>
         <section className="presentation-category-video-evidence">
-          <h4>Video evidence <span>{videoEvidence.length}</span></h4>
-          {videoEvidence.length > 0 ? (
-            <ul>
-              {videoEvidence.map((item, index) => {
-                const range = item.start_timestamp && item.end_timestamp
-                  ? `${item.start_timestamp} – ${item.end_timestamp}`
-                  : `${formatTime(item.start_time_s)} – ${formatTime(item.end_time_s)}`;
-                return (
-                  <li key={`${item.start_time_s}-${item.end_time_s}-${index}`}>
-                    <div>
-                      <span className="presentation-category-evidence-time">{range}</span>
-                      <p>{item.text}</p>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={!videoAvailable}
-                      className={activeEvidenceId === getEvidenceId(categoryKey, item) ? "is-active" : ""}
-                      title={videoAvailable ? `Play from ${range}` : "The presentation video is unavailable."}
-                      onClick={() => onPlayEvidence(categoryKey, item)}
-                    >
-                      <Play size={12} fill="currentColor" />
-                      Watch
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+          <h4>Important moments <span>{importantVideoEvidence.length}</span></h4>
+          {importantVideoEvidence.length > 0 ? (
+            renderVideoEvidence(importantVideoEvidence)
           ) : (
               <p className="presentation-category-no-video-evidence">
-                No timestamped video evidence is available for this category.
+                No important or critical moments were flagged in this category.
               </p>
           )}
         </section>
         {category.limitations.length > 0 && (
-          <ul className="presentation-body-limitations">
-            {category.limitations.map((limitation, index) => <li key={`${limitation}-${index}`}>{limitation}</li>)}
-          </ul>
+          <details className="presentation-body-category-limitations">
+            <summary>Analysis notes ({category.limitations.length})</summary>
+            <ul className="presentation-body-limitations">
+              {category.limitations.map((limitation, index) => <li key={`${limitation}-${index}`}>{limitation}</li>)}
+            </ul>
+          </details>
         )}
       </div>
     </section>
@@ -263,6 +376,11 @@ export const BodyLanguageReportView: React.FC<BodyLanguageReportViewProps> = ({
   bodyLanguage,
   videoFile,
 }) => {
+  const summaryText = bodyLanguage.analysis_observation?.trim();
+  const showSummary = Boolean(
+    summaryText
+    && summaryText.replace(/\s+/g, " ").toLowerCase() !== GENERIC_BODY_LANGUAGE_SUMMARY.toLowerCase()
+  );
   const [selectedCategoryKey, setSelectedCategoryKey] = useState<string | null>(null);
   const [videoCurrentTime, setVideoCurrentTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(0);
@@ -325,11 +443,22 @@ export const BodyLanguageReportView: React.FC<BodyLanguageReportViewProps> = ({
 
   return (
     <div className="presentation-tab-panel presentation-body-language-panel">
+      {showSummary && summaryText && (
+        <section className="presentation-body-summary">
+          <span className="presentation-body-summary-icon" aria-hidden="true">
+            <Sparkles size={17} />
+          </span>
+          <div>
+            <h3>Quick summary</h3>
+            <ConciseText text={summaryText} maxLength={160} />
+          </div>
+        </section>
+      )}
       <section className="presentation-body-breakdown">
         <div className="presentation-tab-panel-intro">
           <div>
-            <h3>Performance by Category</h3>
-            <p>Select a category to review its observations and video evidence.</p>
+            <h3>Body language at a glance</h3>
+            <p>Choose an area for key findings and video moments.</p>
           </div>
         </div>
         {hasCategoryData ? (
@@ -372,7 +501,7 @@ export const BodyLanguageReportView: React.FC<BodyLanguageReportViewProps> = ({
             </section>
             <aside className="presentation-body-video-column">
               <header>
-                <h3>Presentation video</h3>
+                <h3>Video review</h3>
                 {videoFile && (
                   <span>{formatTime(videoCurrentTime)} / {formatTime(videoDuration)}</span>
                 )}
@@ -397,7 +526,7 @@ export const BodyLanguageReportView: React.FC<BodyLanguageReportViewProps> = ({
                 </div>
               )}
               <p className="presentation-body-video-hint">
-                Choose a timestamped item to play that moment here.
+                Choose a time above to watch that moment.
               </p>
             </aside>
           </div>
@@ -415,7 +544,7 @@ export const BodyLanguageReportView: React.FC<BodyLanguageReportViewProps> = ({
       {(bodyLanguage.not_assessed.length > 0 || bodyLanguage.limitations.length > 0) && (
         <details className="presentation-body-not-assessed">
           <summary>
-            <span>Evidence limitations and unassessed areas</span>
+            <span>About this analysis</span>
             <ChevronDown size={16} />
           </summary>
           {bodyLanguage.not_assessed.length > 0 && (

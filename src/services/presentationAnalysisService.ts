@@ -6,6 +6,7 @@ export interface PresentationBodyEvidence {
   start_timestamp?: string;
   end_timestamp?: string;
   text: string;
+  priority?: "critical" | "high" | "medium" | "low" | "important";
 }
 
 export interface PresentationBodyCategory {

@@ -16,6 +16,7 @@ import {
   MicOff,
   Plus,
   Save,
+  ShieldCheck,
   Sparkles,
   Trash2,
   Video,
@@ -98,6 +99,12 @@ function formatDate(value: string): string {
   return Number.isNaN(date.getTime())
     ? 'Date unavailable'
     : date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function scrollToLatest(element: HTMLDivElement | null): void {
+  if (!element) return;
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  element.scrollTo({ top: element.scrollHeight, behavior });
 }
 
 function summarizeVideoSamples(samples: VideoFrameMetrics[]): RolePlayVideoMetrics | undefined {
@@ -201,9 +208,19 @@ export function FreeRolePlay() {
   const [cameraEnabled, setCameraEnabled] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const setupInputRef = useRef<HTMLTextAreaElement>(null);
+  const setupConversationRef = useRef<HTMLDivElement>(null);
+  const conversationRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const videoSamplesRef = useRef<VideoFrameMetrics[]>([]);
   const cameraEnabledRef = useRef(true);
+  const progressStep = step === 'describe'
+    ? 0
+    : step === 'review' || step === 'guidance'
+      ? 1
+      : step === 'session'
+        ? 2
+        : 3;
 
   const refreshLibrary = async () => {
     try {
@@ -225,6 +242,14 @@ export function FreeRolePlay() {
   useEffect(() => {
     if (videoRef.current && mediaStream) videoRef.current.srcObject = mediaStream;
   }, [mediaStream, step]);
+
+  useEffect(() => {
+    scrollToLatest(setupConversationRef.current);
+  }, [setupConversation]);
+
+  useEffect(() => {
+    scrollToLatest(conversationRef.current);
+  }, [transcript]);
 
   useEffect(() => {
     if (step !== 'session' || format !== 'video' || !mediaStream) return;
@@ -588,17 +613,20 @@ export function FreeRolePlay() {
               <h1>Free Role Play</h1>
               <p>Practice a real conversation, explore your approach, and review evidence-based feedback.</p>
             </div>
-            {step !== 'session' && (
+            {step !== 'session'
+              && !(pageView === 'setup' && step === 'describe' && !setupConversation.length && !setupInput.trim())
+              && (
               <button className="role-play-secondary-btn" type="button" onClick={startNew}>
                 <Plus size={16} /> New scenario
               </button>
-            )}
+              )}
           </header>
 
           <nav className="role-play-tabs" aria-label="Free Role Play views">
             <button
               type="button"
               className={pageView === 'setup' ? 'active' : ''}
+              aria-current={pageView === 'setup' ? 'page' : undefined}
               onClick={() => setPageView('setup')}
             >
               <Sparkles size={16} /> Setup new role-play
@@ -606,6 +634,7 @@ export function FreeRolePlay() {
             <button
               type="button"
               className={pageView === 'library' ? 'active' : ''}
+              aria-current={pageView === 'library' ? 'page' : undefined}
               onClick={() => {
                 setPageView('library');
                 setStep('describe');
@@ -616,6 +645,29 @@ export function FreeRolePlay() {
               <span>{scenarios.length + sessions.length}</span>
             </button>
           </nav>
+
+          {pageView === 'setup' && (
+            <nav className="role-play-progress" aria-label="Role-play progress">
+              <ol>
+                {['Describe', 'Review', 'Practice'].map((label, index) => {
+                  const isComplete = step === 'report' || index < progressStep;
+                  const isCurrent = step !== 'report' && index === progressStep;
+                  return (
+                    <li
+                      className={`role-play-progress-step${isComplete ? ' is-complete' : ''}${isCurrent ? ' is-current' : ''}`}
+                      key={label}
+                      aria-current={isCurrent ? 'step' : undefined}
+                    >
+                      <span className="role-play-progress-marker" aria-hidden="true">
+                        {isComplete ? <Check size={13} /> : index + 1}
+                      </span>
+                      <span>{label}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
+          )}
 
           {error && <div className="role-play-error" role="alert">{error}</div>}
 
@@ -704,7 +756,7 @@ export function FreeRolePlay() {
               </section>
             </div>
           ) : step === 'describe' ? (
-            <section className="role-play-setup-card">
+            <section className="role-play-setup-card role-play-setup-card-describe">
               <div className="role-play-step-heading">
                 <span className="role-play-step-icon"><CircleHelp size={21} /></span>
                 <div>
@@ -713,7 +765,7 @@ export function FreeRolePlay() {
                   <p>Describe the situation in your own words. Commio will ask only for context it needs to shape a realistic scenario.</p>
                 </div>
               </div>
-              <div className="role-play-chat-history" aria-live="polite">
+              <div className="role-play-chat-history" ref={setupConversationRef} aria-live="polite">
                 {setupConversation.map((turn, index) => (
                   <div className={`role-play-chat-bubble ${turn.role}`} key={`${index}-${turn.role}`}>
                     <span>{turn.role === 'user' ? 'You' : 'Commio'}</span>
@@ -722,13 +774,24 @@ export function FreeRolePlay() {
                 ))}
                 {!setupConversation.length && (
                   <div className="role-play-example-prompts">
-                    <span>Try one of these:</span>
+                    <span>QUICK START</span>
+                    <strong>Choose a situation</strong>
+                    <p>Pick an example to get started. You can edit it before continuing.</p>
                     {[
                       'I need to discuss my workload with my manager.',
                       'I want to practice handling an upset customer.',
                       'I need to disagree with a colleague without creating conflict.',
                     ].map((example) => (
-                      <button key={example} type="button" onClick={() => setSetupInput(example)}>{example}</button>
+                      <button
+                        key={example}
+                        type="button"
+                        onClick={() => {
+                          setSetupInput(example);
+                          setupInputRef.current?.focus();
+                        }}
+                      >
+                        {example}
+                      </button>
                     ))}
                   </div>
                 )}
@@ -740,24 +803,36 @@ export function FreeRolePlay() {
                   void submitSetup();
                 }}
               >
+                <label className="role-play-composer-label" htmlFor="role-play-setup-input">
+                  <strong>Your situation</strong>
+                  <span>Who is involved, and what would you like to achieve?</span>
+                </label>
                 <textarea
+                  ref={setupInputRef}
+                  id="role-play-setup-input"
                   value={setupInput}
                   onChange={(event) => setSetupInput(event.target.value)}
-                  placeholder="Describe the conversation, who you'll speak to, and what makes it challenging..."
+                  placeholder="For example: I need to discuss my workload with my manager..."
                   rows={3}
                   maxLength={8000}
                   disabled={loading}
-                  aria-label="Describe a conversation to practice"
+                  aria-describedby="role-play-setup-hint role-play-setup-count"
                 />
-                <div>
-                  <span>{setupInput.length}/8,000</span>
+                <p className="role-play-composer-hint" id="role-play-setup-hint">
+                  A sentence or two is enough. You can refine the scenario in the next step.
+                </p>
+                <div className="role-play-composer-footer">
+                  <span id="role-play-setup-count">{setupInput.length.toLocaleString()} / 8,000 characters</span>
                   <button type="submit" className="role-play-primary-btn" disabled={loading || !setupInput.trim()}>
                     {loading ? <LoaderCircle className="role-play-spin" size={16} /> : <Sparkles size={16} />}
-                    {loading ? 'Thinking…' : setupConversation.length ? 'Continue setup' : 'Build my scenario'}
+                    {loading ? 'Building scenario…' : setupConversation.length ? 'Continue setup' : 'Build my scenario'}
                   </button>
                 </div>
               </form>
-              <p className="role-play-privacy-note">Your setup is sent to Commio AI to create a scenario. Saved scenarios and reports are stored in this browser on this device.</p>
+              <p className="role-play-privacy-note">
+                <ShieldCheck size={15} aria-hidden="true" />
+                <span>Your description is sent to Commio AI. Saved scenarios and reports stay in this browser on this device.</span>
+              </p>
             </section>
           ) : step === 'review' && scenario ? (
             <section className="role-play-setup-card">
@@ -942,7 +1017,7 @@ export function FreeRolePlay() {
                   </div>
                 )}
                 <div className="role-play-conversation-panel">
-                  <div className="role-play-conversation" aria-live="polite">
+                  <div className="role-play-conversation" ref={conversationRef} aria-live="polite">
                     {transcript.map((turn, index) => (
                       <article className={`role-play-turn ${turn.role}`} key={`${index}-${turn.role}`}>
                         <span>{turn.role === 'user' ? 'You' : scenario.simulatedPersonRole}</span>

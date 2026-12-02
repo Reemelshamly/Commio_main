@@ -192,6 +192,16 @@ export const PresentationPage: React.FC = () => {
         : analysisType.contentSlides
           ? "content_slides"
           : null;
+  const needsSlides = selectedAnalysisType === "content_slides" || selectedAnalysisType === "both";
+  const isReadyToAnalyze = Boolean(videoFile && selectedAnalysisType && (!needsSlides || slidesFile));
+
+  const setupStatus = !selectedAnalysisType
+    ? "Choose at least one focus area to continue."
+    : !videoFile
+      ? "Add a presentation video to continue."
+      : needsSlides && !slidesFile
+        ? "Add your slides PDF to continue with Content & Slides analysis."
+        : "Everything is ready. Start your analysis when you’re ready.";
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -244,12 +254,12 @@ export const PresentationPage: React.FC = () => {
 
       <main className="main presentation-main">
         <div className="content presentation-page">
-          <nav className="presentation-top-nav" aria-label="Presentation setup navigation">
+          <nav className="presentation-top-nav" aria-label="Presentation Analysis navigation">
             <div className="presentation-brand">COMMIO · PRESENTATION COACH</div>
             <div className="presentation-nav-links">
               <Link to="/dashboard">Dashboard</Link>
               <Link to="/personal-interview">Interviews</Link>
-              <span aria-current="page">Presentation Setup</span>
+              <span aria-current="page">Presentation Analysis</span>
               <span className="presentation-avatar" aria-label="User profile">
                 <UserRound size={16} />
               </span>
@@ -257,9 +267,11 @@ export const PresentationPage: React.FC = () => {
           </nav>
 
           <header className="presentation-hero">
-            <h1>Presentation Setup</h1>
+            <h1>{isAnalyzing ? "Analyzing your presentation" : "Presentation Analysis"}</h1>
             <p className="presentation-tagline">
-              Provide the video and set optional criteria to start behavioral and content analysis.
+              {isAnalyzing
+                ? "Your files are being processed. Timing depends on the video length and selected analysis."
+                : "Choose what to review, upload your presentation video, and add context for more tailored feedback. Slides are needed for Content & Slides analysis."}
             </p>
           </header>
           {report ? (
@@ -272,6 +284,62 @@ export const PresentationPage: React.FC = () => {
                   onAnalyzeAnother={handleAnalyzeAnother}
                   onEditContext={() => setReport(null)}
                 />
+          ) : isAnalyzing ? (
+            <section
+              className="presentation-analyzing-page"
+              aria-labelledby="presentation-analyzing-heading"
+              aria-busy="true"
+            >
+              <div className="presentation-analyzing-card">
+                <div className="presentation-analyzing-icon" aria-hidden="true">
+                  <LoaderCircle className="presentation-spinner" size={30} />
+                </div>
+                <span className="presentation-analyzing-label">Analysis in progress</span>
+                <h2 id="presentation-analyzing-heading">We’re reviewing your presentation</h2>
+                <p className="presentation-analyzing-description">
+                  Keep this page open while Commio reviews your recording. You’ll see your feedback here as soon as it’s ready.
+                </p>
+
+                <div
+                  className="presentation-analysis-progress"
+                  role="progressbar"
+                  aria-label="Presentation analysis"
+                  aria-valuetext="Analysis in progress"
+                >
+                  <span />
+                </div>
+
+                <div className="presentation-analyzing-focus">
+                  <span>Included in this review</span>
+                  <div>
+                    {analysisType.bodyLanguage && <span>Body Language</span>}
+                    {analysisType.contentSlides && <span>Content &amp; Slides</span>}
+                    {isDryRun && <span>Practice mode</span>}
+                  </div>
+                </div>
+
+                <div className="presentation-analyzing-files" aria-label="Files being analyzed">
+                  {videoFile && (
+                    <div className="presentation-analyzing-file">
+                      <Film size={18} aria-hidden="true" />
+                      <span>
+                        <small>Presentation video</small>
+                        <strong title={videoFile.name}>{videoFile.name}</strong>
+                      </span>
+                    </div>
+                  )}
+                  {slidesFile && (
+                    <div className="presentation-analyzing-file">
+                      <FileText size={18} aria-hidden="true" />
+                      <span>
+                        <small>Slides PDF</small>
+                        <strong title={slidesFile.name}>{slidesFile.name}</strong>
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
           ) : (
             <form
               ref={formRef}
@@ -283,7 +351,7 @@ export const PresentationPage: React.FC = () => {
                 <section className="presentation-details-panel" aria-labelledby="focus-context-heading">
                   <div className="presentation-panel-header">
                     <h2 id="focus-context-heading">1. Focus &amp; Context</h2>
-                    <span>Card Panel</span>
+                    <span>Choose your focus</span>
                   </div>
 
                   <fieldset className="presentation-focus-group">
@@ -364,7 +432,7 @@ export const PresentationPage: React.FC = () => {
                 <section className="presentation-media-panel" aria-labelledby="media-heading">
                   <div className="presentation-panel-header">
                     <h2 id="media-heading">2. Presentation Video &amp; Slides</h2>
-                    <span>Card Panel</span>
+                    <span>Upload your files</span>
                   </div>
 
                   <div
@@ -388,6 +456,7 @@ export const PresentationPage: React.FC = () => {
                       className="presentation-file-input"
                       type="file"
                       accept=".mp4,.mov,.avi,.mkv,video/mp4,video/quicktime,video/x-msvideo"
+                      aria-label="Choose presentation video"
                       onChange={(event) => setValidatedVideo(event.target.files?.[0] ?? null)}
                     />
                     {videoFile ? (
@@ -434,6 +503,7 @@ export const PresentationPage: React.FC = () => {
                       className="presentation-file-input"
                       type="file"
                       accept=".pdf,application/pdf"
+                      aria-label="Choose presentation slides PDF"
                       onChange={(event) => setValidatedSlides(event.target.files?.[0] ?? null)}
                     />
                     {slidesFile ? (
@@ -449,8 +519,8 @@ export const PresentationPage: React.FC = () => {
                     ) : (
                       <>
                         <FolderOpen size={28} />
-                        <strong>Slides PDF (Optional)</strong>
-                        <span>Drag &amp; drop your slides (PDF, up to 200 MB)</span>
+                        <strong>Slides PDF <span className="presentation-required-label">Required</span></strong>
+                        <span>Needed for Content &amp; Slides analysis · PDF up to 200 MB</span>
                         <label className="presentation-media-button" htmlFor="presentation-slides">Choose PDF</label>
                       </>
                     )}
@@ -490,23 +560,15 @@ export const PresentationPage: React.FC = () => {
               )}
 
               <div className="presentation-submit-row">
-                <p>
-                  {selectedAnalysisType === "both"
-                    ? "Body Language and Content & Slides analysis are selected."
-                    : selectedAnalysisType === "body_language"
-                      ? "Body Language analysis is selected."
-                      : selectedAnalysisType === "content_slides"
-                        ? "Content & Slides analysis is selected."
-                        : "Select at least one analysis type."}
+                <p aria-live="polite">
+                  <span className={`presentation-readiness-dot${isReadyToAnalyze ? " is-ready" : ""}`} aria-hidden="true" />
+                  {setupStatus}
                 </p>
                 <button
                   className="presentation-submit-button"
                   type="submit"
                   disabled={
-                    !videoFile ||
-                    !selectedAnalysisType ||
-                    ((selectedAnalysisType === "content_slides" || selectedAnalysisType === "both") && !slidesFile) ||
-                    isAnalyzing
+                    !isReadyToAnalyze || isAnalyzing
                   }
                 >
                   {isAnalyzing ? (

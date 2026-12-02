@@ -77,6 +77,15 @@ function formatTime(seconds: number): string {
   return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
 }
 
+function getShortSentence(text: string, maxLength = 140): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  const sentence = normalized.split(/(?<=[.!?])\s+/)[0] || normalized;
+  if (sentence.length <= maxLength) return sentence;
+  const excerpt = sentence.slice(0, maxLength - 1);
+  const lastSpace = excerpt.lastIndexOf(" ");
+  return `${excerpt.slice(0, lastSpace > maxLength / 2 ? lastSpace : excerpt.length).trimEnd()}…`;
+}
+
 export const PresentationReport: React.FC<PresentationReportProps> = ({
   report: rawReport,
   videoFile,
@@ -102,8 +111,8 @@ export const PresentationReport: React.FC<PresentationReportProps> = ({
   }));
   const areasToImprove = (report.areas_to_improve || []).map((item) => ({
     title: getText(item, ["title", "text", "name"]) || "Area to refine",
-    detail: getText(item, ["description", "recommendation", "rationale", "improvement"]),
-    why: getFieldText(item, ["why", "rationale", "impact"]),
+    detail: getText(item, ["description", "detail", "recommendation", "rationale", "improvement"]),
+    why: getFieldText(item, ["why_it_matters", "why", "rationale", "impact"]),
     action: getFieldText(item, ["action", "what_to_practice", "practice"]),
     exercise: getFieldText(item, ["exercise", "suggested_exercise"]),
     seconds: getEvidenceSeconds(item),
@@ -111,40 +120,50 @@ export const PresentationReport: React.FC<PresentationReportProps> = ({
   const recommendations = (report.recommendations || []).map((item) => ({
     title: typeof item === "string" ? item : getText(item, ["title", "area", "recommendation", "description", "text", "improvement", "rationale"]),
     detail: getFieldText(item, ["description", "what_to_change", "change"]),
-    why: getFieldText(item, ["why", "rationale", "impact"]),
+    why: getFieldText(item, ["why_it_matters", "why", "rationale", "impact"]),
     action: getFieldText(item, ["action", "what_to_practice", "practice"]),
     exercise: getFieldText(item, ["exercise", "suggested_exercise"]),
     seconds: getEvidenceSeconds(item),
-  })).filter((item) => {
-    if (!item.title) return false;
-    const normalize = (text: string) => text.trim().toLowerCase();
-    return !areasToImprove.some((area) =>
-      [area.title, area.detail].some((value) => value && normalize(value) === normalize(item.title))
-    );
+  })).filter((item) => item.title);
+  const coachingItems = areasToImprove.map((item, index) => {
+    const recommendation = recommendations[index];
+    const practiceSteps = [
+      item.action || recommendation?.action || recommendation?.title,
+      item.exercise || recommendation?.exercise,
+    ].filter((step, stepIndex, steps): step is string =>
+      Boolean(step) && steps.indexOf(step) === stepIndex
+    ).slice(0, 2);
+    return {
+      ...item,
+      why: getShortSentence(
+        item.why || item.detail || recommendation?.why || recommendation?.detail
+          || "This focus was flagged in your analysis."
+      ),
+      practice: practiceSteps.length > 0
+        ? practiceSteps
+        : ["Choose one small adjustment related to this focus and try it in your next rehearsal."],
+    };
   });
-  const coachingItems = [
-    ...areasToImprove.map((item) => ({
-      title: item.title,
-      detail: item.detail,
-      why: item.why,
-      action: item.action,
-      exercise: item.exercise,
-      seconds: item.seconds,
-    })),
-    ...recommendations.map((item) => ({ ...item })),
-  ];
   const additionalPriorityIssues = (report.body_language?.priority_issues || [])
     .map((issue) => getText(issue, ["description", "text", "summary", "title", "code"]))
-    .filter((text) => text && !coachingItems.some((item) => item.title.toLowerCase() === text.toLowerCase()));
-  coachingItems.push(...additionalPriorityIssues.map((title) => ({
-    title,
-    detail: "",
-    why: "",
-    action: "",
-    exercise: "",
-    seconds: null,
-  })));
-  const focusItem = coachingItems[0];
+    .filter((text) =>
+      text
+      && ![...coachingItems, ...recommendations]
+        .some((item) => item.title.toLowerCase() === text.toLowerCase())
+    );
+  coachingItems.push(
+    ...additionalPriorityIssues.map((title) => ({
+      title,
+      detail: "",
+      why: "This behavior was flagged as a priority in your body-language analysis.",
+      action: "",
+      practice: ["Choose one adjustment related to this focus and apply it in your next rehearsal."],
+      exercise: "",
+      seconds: null,
+    })),
+  );
+  const coachingFocusAreas = coachingItems.slice(0, 2);
+  const focusItem = coachingFocusAreas[0];
   const overviewHighlights = [...areasToImprove, ...strengths]
     .filter((item) => item.title !== focusItem?.title)
     .slice(0, 2);
@@ -409,30 +428,64 @@ export const PresentationReport: React.FC<PresentationReportProps> = ({
             <div className="presentation-tab-panel-intro">
               <div>
                 <h3>Coaching Plan</h3>
-                <p>Practical next steps grounded in this analysis.</p>
+                <p>
+                  {coachingFocusAreas.length > 1
+                    ? "Start with the primary focus, then work on one supporting area."
+                    : "Start with your primary focus and use the practice steps in your next rehearsal."}
+                </p>
               </div>
             </div>
-            {coachingItems.length > 0 ? (
-              <ol className="presentation-coaching-list">
-                {coachingItems.map((item, index) => (
-                  <li className="presentation-coaching-item" key={`${item.title}-${index}`}>
-                    <span className="presentation-coaching-priority">Priority {index + 1}</span>
-                    <h4>{item.title}</h4>
-                    {item.detail && <p>{item.detail}</p>}
-                    {!item.detail && <p>Use this analysis focus to guide your next rehearsal.</p>}
-                    {item.why && <p><strong>Why it matters:</strong> {item.why}</p>}
-                    {item.action && <p><strong>Try:</strong> {item.action}</p>}
-                    {item.exercise && <p><strong>Exercise:</strong> {item.exercise}</p>}
+            {coachingFocusAreas.length > 0 ? (
+              <ol className="presentation-coaching-list" aria-label="Top coaching focus areas">
+                {coachingFocusAreas.map((item, index) => (
+                  <li
+                    className={`presentation-coaching-item ${index === 0 ? "is-primary" : ""}`}
+                    key={`${item.title}-${index}`}
+                  >
+                    <div className="presentation-coaching-item-topline">
+                      <span className="presentation-coaching-step-number" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className={`presentation-coaching-priority ${index === 0 ? "is-first" : ""}`}>
+                        {index === 0 ? "Primary focus" : "Supporting focus"}
+                      </span>
+                    </div>
+                    <section className="presentation-coaching-question">
+                      <span>What to improve</span>
+                      <h4>{item.title}</h4>
+                    </section>
+                    <section className="presentation-coaching-why">
+                      <span>Why it matters</span>
+                      <p>{item.why}</p>
+                    </section>
+                    <section className="presentation-coaching-action">
+                      <span>What to practice</span>
+                      <ol className="presentation-coaching-practice-list">
+                        {item.practice.map((step, stepIndex) => (
+                          <li key={`${step}-${stepIndex}`}>{step}</li>
+                        ))}
+                      </ol>
+                    </section>
                     {item.seconds !== null && (
-                      <button type="button" className="presentation-coaching-evidence" onClick={() => seekTo(item.seconds!)}>
-                        Review evidence at {formatTime(item.seconds)} <ArrowRight size={14} />
+                      <button
+                        type="button"
+                        className="presentation-coaching-evidence"
+                        onClick={() => seekTo(item.seconds!)}
+                      >
+                        Watch example at {formatTime(item.seconds)} <ArrowRight size={14} />
                       </button>
                     )}
                   </li>
                 ))}
               </ol>
             ) : (
-              <p className="presentation-coaching-empty">No coaching recommendations were returned for this analysis.</p>
+              <section className="presentation-coaching-empty">
+                <Lightbulb size={20} aria-hidden="true" />
+                <div>
+                  <h4>No practice steps yet</h4>
+                  <p>No specific coaching recommendations were returned for this analysis.</p>
+                </div>
+              </section>
             )}
           </div>
         )}
@@ -440,11 +493,11 @@ export const PresentationReport: React.FC<PresentationReportProps> = ({
 
       <footer className="presentation-report-footer-banner">
         <div>
-          <h4>Ready to put this feedback into practice?</h4>
-          <p>Rehearse with targeted adjustments and compare your growth.</p>
+          <h4>Ready to reassess your progress?</h4>
+          <p>Practice these focus areas, record a new take, and run another analysis to review the change.</p>
         </div>
         <button type="button" className="presentation-btn-primary" onClick={onAnalyzeAnother}>
-          <span>Analyze Another Presentation</span>
+          <span>Set Up Reassessment</span>
           <ArrowRight size={16} />
         </button>
       </footer>

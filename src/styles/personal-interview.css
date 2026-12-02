@@ -106,15 +106,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .upload-heading h2 { margin: 0; color: #214653; font: 700 15px Manrope, sans-serif; }
 .upload-heading p { margin: 4px 0 0; color: #80929a; font-size: 11px; }
 .upload-heading > span { padding: 5px 9px; border-radius: 20px; color: #278e88; background: #e9f8f4; font-size: 10px; font-weight: 700; }
-.upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.job-description-input { min-width: 0; }
+.upload-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.cv-context-control, .job-description-input { width: 100%; min-width: 0; }
 .jd-input-toggle { display: flex; gap: 6px; margin-bottom: 8px; }
 .jd-input-toggle button { padding: 6px 10px; border: 1px solid #dce7e8; border-radius: 8px; color: #52717b; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
 .jd-input-toggle button.selected { border-color: #35b8ae; color: #187f79; background: #effaf8; }
 .jd-input-toggle button:disabled { cursor: wait; opacity: .6; }
-.jd-text-entry { display: flex; flex-direction: column; gap: 6px; color: #315260; font-size: 12px; font-weight: 700; }
-.jd-text-entry textarea { width: 100%; min-height: 145px; padding: 12px; resize: vertical; outline: none; border: 1px solid #dce7e8; border-radius: 10px; color: #244653; background: #fff; font-size: 13px; font-weight: 400; line-height: 1.5; }
+.jd-text-entry { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; color: #315260; font-size: 12px; font-weight: 700; }
+.jd-text-entry textarea { width: 100%; min-height: 160px; padding: 13px 14px; resize: vertical; outline: none; border: 1px solid #dce7e8; border-radius: 10px; color: #244653; background: #fff; font-size: 13px; font-weight: 400; line-height: 1.55; transition: border-color .16s ease, box-shadow .16s ease; }
 .jd-text-entry textarea:focus { border-color: #2db2a8; box-shadow: 0 0 0 3px rgba(45,178,168,.13); }
+.jd-text-entry:focus-within > span { color: #187f79; }
 .jd-text-entry small { color: #87979e; font-size: 10px; font-weight: 400; text-align: right; }
 .document-picker, .video-picker { position: relative; min-height: 68px; display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px dashed #cbdedd; border-radius: 11px; background: #fbfdfd; cursor: pointer; }
 .document-picker:hover, .video-picker:hover { border-color: #32b4aa; background: #f5fcfa; }

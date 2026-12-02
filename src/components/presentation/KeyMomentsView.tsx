@@ -21,12 +21,24 @@ function formatTime(seconds: number | null | undefined): string {
   return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
 }
 
-function getMomentTitle(text: string): string {
-  const firstSentence = text.split(/(?<=[.!?])\s/)[0] || text;
-  if (firstSentence.length <= 46) return firstSentence;
-  const shortTitle = firstSentence.slice(0, 43);
+function getMomentTitle(text: string, maxLength = 46): string {
+  const firstSentence = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s/)[0] || text;
+  if (firstSentence.length <= maxLength) return firstSentence;
+  const shortTitle = firstSentence.slice(0, maxLength - 1);
   const lastSpace = shortTitle.lastIndexOf(" ");
-  return `${shortTitle.slice(0, lastSpace > 20 ? lastSpace : shortTitle.length).trimEnd()}…`;
+  return `${shortTitle.slice(0, lastSpace > maxLength / 2 ? lastSpace : shortTitle.length).trimEnd()}…`;
+}
+
+function getMarkerDescription(text: string): string {
+  const firstSentence = text.replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s/)[0] || text;
+  const directDescription = firstSentence.replace(/^(?:the\s+)?(?:speaker|presenter)\s+/i, "");
+  const capitalizedDescription = directDescription
+    ? `${directDescription.charAt(0).toUpperCase()}${directDescription.slice(1)}`
+    : firstSentence;
+  return getMomentTitle(capitalizedDescription, 42).replace(
+    /\s+(?:(?:a|an|and|as|at|but|by|for|from|in|into|of|on|or|the|to|with)\s*)+…$/i,
+    "…"
+  );
 }
 
 export const KeyMomentsView: React.FC<KeyMomentsViewProps> = ({
@@ -106,14 +118,16 @@ export const KeyMomentsView: React.FC<KeyMomentsViewProps> = ({
                 const left = timelineDuration > 0
                   ? Math.max(0, Math.min(100, (moment.start_time_s / timelineDuration) * 100))
                   : 0;
+                const timestamp = moment.timestamp || formatTime(moment.start_time_s);
+                const markerSummary = getMarkerDescription(moment.text);
                 return (
                   <button
                     type="button"
                     key={`${moment.start_time_s}-${index}`}
                     className={`presentation-timeline-marker is-${moment.kind} ${selectedIndex === index ? "is-selected" : ""}`}
                     style={{ left: `${left}%` }}
-                    title={`${moment.timestamp || formatTime(moment.start_time_s)} · ${moment.text}`}
-                    aria-label={`Jump to ${moment.timestamp || formatTime(moment.start_time_s)}: ${moment.text}`}
+                    title={`${timestamp} · ${markerSummary}`}
+                    aria-label={`${moment.kind === "strength" ? "Positive moment" : "Area to refine"} at ${timestamp}: ${markerSummary}`}
                     aria-pressed={selectedIndex === index}
                     onClick={(event) => {
                       event.stopPropagation();
@@ -128,14 +142,20 @@ export const KeyMomentsView: React.FC<KeyMomentsViewProps> = ({
             <span><i className="is-strength" /> Positive moment</span>
             <span><i className="is-improvement" /> Area to refine</span>
           </div>
+          <p className="presentation-timeline-help">
+            Select a marker to jump to that moment. Hover or focus to preview a short note.
+          </p>
         </section>
 
-        <section className="presentation-critical-moments" aria-label="Critical moments">
+        <section className="presentation-critical-moments" aria-label="Key moments and timestamps">
           <div className="presentation-critical-heading">
             <div>
-              <h3>Critical Moments</h3>
-              <p>What happened, and when? {moments.length} detected {moments.length === 1 ? "moment" : "moments"}.</p>
+              <h3>Key moments</h3>
+              <p>Select a moment to jump to that part of the video.</p>
             </div>
+            <span className="presentation-moment-count">
+              {moments.length} {moments.length === 1 ? "moment" : "moments"}
+            </span>
           </div>
           {moments.length > 0 ? (
             <div className="presentation-moment-list">
@@ -170,7 +190,7 @@ export const KeyMomentsView: React.FC<KeyMomentsViewProps> = ({
             </div>
           ) : (
             <p className="presentation-moments-empty">
-              No critical moments were returned for this recording.
+              No key moments were detected. You can still use the video controls to review the presentation.
             </p>
           )}
         </section>
