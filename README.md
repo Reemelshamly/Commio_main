@@ -20,9 +20,10 @@ Prerequisites: Node.js, npm, Python 3.12 or 3.13, `uv`, and FFmpeg on `PATH`.
 
 3. Create and synchronize the Python environment for both backend services:
 
-   ```powershell
-   npm run setup:backend
-   ```
+    ```powershell
+    npm run setup:backend
+    uv pip install --python .\backend\.venv\Scripts\python.exe -r .\backend-tips\requirements.txt
+    ```
 
 4. Start the frontend, API gateway, interview backend, and TIPS backend together:
 
@@ -68,4 +69,5 @@ Set `VITE_COMMIO_API_BASE` at build time to the public origin of the deployed AP
 ```powershell
 npm run build
 npm run lint
+npm run dev:cpu
 ```
