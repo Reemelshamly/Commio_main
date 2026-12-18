@@ -26,6 +26,44 @@ multimodal:
 
 ## Model
 
+## ASR engine choices
+
+Commio supports three ASR engines:
+
+- `whisper`: the existing PyTorch/Transformers Arabic-English fine-tune, with chunking and overlap merge.
+- `faster-whisper`: the existing independent faster-whisper model configured by `COMMIO_FASTER_WHISPER_*`.
+- `faster-whisper-commio`: the Arabic-English fine-tune converted to CTranslate2 and run through batched faster-whisper.
+
+Use `whisper` for the established baseline, `faster-whisper` for the existing faster-whisper baseline, and `faster-whisper-commio` to benchmark the fine-tune through CTranslate2 batched inference.
+
+Convert the fine-tune once and keep separate output directories for each quantization:
+
+```bash
+cd commio/backend
+python scripts/convert_commio_ct2.py --output-dir models/commio-whisper-medium-ct2-fp16 --quantization float16
+python scripts/convert_commio_ct2.py --output-dir models/commio-whisper-medium-ct2-int8fp16 --quantization int8_float16
+```
+
+Configure the converted engine with optional `COMMIO_CT2_*` variables:
+
+```env
+COMMIO_CT2_MODEL=models/commio-whisper-medium-ct2
+COMMIO_CT2_DEVICE=cuda
+COMMIO_CT2_COMPUTE_TYPE=float16
+COMMIO_CT2_BATCH_SIZE=8
+COMMIO_CT2_BEAM_SIZE=2
+COMMIO_CT2_WORD_TIMESTAMPS=false
+COMMIO_CT2_LANGUAGE=auto
+```
+
+Select it per transcription/analyze request with `"asr_engine": "faster-whisper-commio"`; uploaded recorded interviews may send `asr_engine` as a multipart field. The default remains `whisper`.
+
+Run the benchmark from the backend directory:
+
+```bash
+python scripts/benchmark_asr_engines.py --audio-dir test-recordings --references-dir references --repeat 2 --output benchmark_results.json
+```
+
 `Seif-Eldeen-Sameh/whisper-medium-arabic-codeswitched`
 
 A Whisper Medium fine-tune for Arabic-English code-switching, used for uploaded

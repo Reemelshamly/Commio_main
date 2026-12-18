@@ -590,7 +590,7 @@ export const Coaching: React.FC = () => {
                   {personalizedBrief.overallScore !== null && (
                     <div className="personalized-brief-score">
                       <strong>{personalizedBrief.overallScore}</strong>
-                      <span>/10 overall</span>
+                      <span>/100 overall</span>
                     </div>
                   )}
                 </div>

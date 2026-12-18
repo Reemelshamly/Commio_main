@@ -338,6 +338,7 @@ def run_unified_analysis(
     *,
     audio_path: Optional[str] = None,
     include_speech: bool = True,
+    asr_engine: str = "whisper",
 ) -> Dict[str, Any]:
     """Produce one unified analysis object for a completed interview session.
 
@@ -358,7 +359,11 @@ def run_unified_analysis(
     findings: List[Dict[str, Any]] = []
 
     if include_speech:
-        speech = analyze_candidate_audio(session_id, audio_path=audio_path)
+        speech = analyze_candidate_audio(
+            session_id,
+            audio_path=audio_path,
+            asr_engine=asr_engine,
+        )
         analysis["speech"] = {"available": True, **speech}
         findings.extend(speech.get("findings", []))
 

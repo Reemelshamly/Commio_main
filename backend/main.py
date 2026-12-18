@@ -110,6 +110,7 @@ if AgentLauncher and create_agent and join_call and not agent_launcher:
 class TranscribeRequest(BaseModel):
     audio_path: Optional[str] = None
     include_speech_metrics: bool = True
+    asr_engine: str = "whisper"
 
 
 async def _save_upload(upload, destination, maximum: int, label: str) -> None:
@@ -515,8 +516,10 @@ async def asr_status():
     try:
         from faster_whisper import WhisperModel  # noqa: F401
         engines["faster-whisper"] = {"available": True, "model": None, "device": None, "loaded": False}
+        engines["faster-whisper-commio"] = {"available": True, "model": None, "device": None, "loaded": False}
     except ImportError:
         engines["faster-whisper"] = {"available": False}
+        engines["faster-whisper-commio"] = {"available": False}
 
     try:
         processor = get_speech_processor()
@@ -666,7 +669,11 @@ async def transcribe_interview(session_id: str, request: TranscribeRequest | Non
     request = request or TranscribeRequest()
 
     try:
-        analysis = analyze_candidate_audio(session_id, audio_path=request.audio_path)
+        analysis = analyze_candidate_audio(
+            session_id,
+            audio_path=request.audio_path,
+            asr_engine=request.asr_engine,
+        )
     except ValueError as exc:
         return JSONResponse(
             status_code=400,
@@ -700,6 +707,7 @@ async def analyze_interview(session_id: str, request: TranscribeRequest | None =
             session_id,
             audio_path=request.audio_path,
             include_speech=request.include_speech_metrics,
+            asr_engine=request.asr_engine,
         )
     except ValueError as exc:
         return JSONResponse(

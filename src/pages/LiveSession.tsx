@@ -487,6 +487,7 @@ export function LiveSession() {
   const organizationBackHref = getOrganizationSetupHref(orgSession);
   const [attempt, setAttempt] = useState(0);
   const [roomState, setRoomState] = useState<RoomState>({ status: 'starting' });
+  const [isFocusMode, setIsFocusMode] = useState(false);
   const recordingUrlRef = useRef<string | undefined>(undefined);
   const isPersonalSessionRef = useRef(false);
 
@@ -681,12 +682,12 @@ export function LiveSession() {
   return (
     <div className={organizationSession ? undefined : 'app live-session-app'}>
       {!organizationSession && <BackgroundWaves />}
-      {!organizationSession && <Sidebar />}
+      {!organizationSession && (roomState.status !== 'live' || !isFocusMode) && <Sidebar />}
       <main
         className={`live-session-root${organizationSession ? ' org-live-session-root' : ' min-w-0 flex-1'}`}
       >
         <Toaster richColors position="top-center" />
-        {!organizationSession && (
+        {!organizationSession && roomState.status !== 'live' && (
           <div className="live-session-mobile-nav">
             <button
               type="button"
@@ -734,6 +735,12 @@ export function LiveSession() {
         <LiveInterviewPanel
           practice={roomState.practice}
           streamCredentials={roomState.credentials}
+          isFocusMode={isFocusMode}
+          onToggleFocusMode={
+            organizationSession
+              ? undefined
+              : () => setIsFocusMode((focusMode) => !focusMode)
+          }
           onEnd={(recordingUrl, telemetry) =>
             startAnalysis(roomState.practice, telemetry, recordingUrl || undefined)
           }

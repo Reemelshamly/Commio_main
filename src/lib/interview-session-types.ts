@@ -17,11 +17,12 @@ export type InterviewFocus =
 
 export type AIState = 'listening' | 'transcribing' | 'processing' | 'preparing_followup';
 
-export type AsrEngine = 'whisper' | 'faster-whisper' | 'elevenlabs';
+export type AsrEngine = 'whisper' | 'faster-whisper' | 'faster-whisper-commio' | 'elevenlabs';
 
 export const ASR_ENGINE_LABELS: Record<AsrEngine, string> = {
   whisper: 'Local Whisper',
   'faster-whisper': 'Faster Whisper (CTranslate2)',
+  'faster-whisper-commio': 'Commio fine-tune (Batched CTranslate2)',
   elevenlabs: 'ElevenLabs Cloud',
 };
 
@@ -29,22 +30,26 @@ export const ASR_ENGINE_DESCRIPTIONS: Record<AsrEngine, string> = {
   whisper: 'Runs locally with the Arabic-English code-switched Whisper model.',
   'faster-whisper':
     'CTranslate2 int8 build of the same fine-tune. Faster on CPU and lower VRAM.',
+  'faster-whisper-commio':
+    'Arabic-English fine-tune converted to CTranslate2 and run with batched inference.',
   elevenlabs:
     'ElevenLabs Scribe v2 Realtime. Cloud-hosted, low-latency transcription with VAD. Requires an ElevenLabs API key.',
 };
 
-export const UPLOAD_ASR_ENGINES: AsrEngine[] = ['whisper', 'faster-whisper'];
+export const UPLOAD_ASR_ENGINES: AsrEngine[] = ['whisper', 'faster-whisper', 'faster-whisper-commio'];
 
 export const LIVE_ASR_ENGINES: AsrEngine[] = ['elevenlabs'];
 
-export type BackendAsrEngine = 'whisper' | 'faster-whisper' | 'elevenlabs';
+export type BackendAsrEngine = 'whisper' | 'faster-whisper' | 'faster-whisper-commio' | 'elevenlabs';
 
 export function toBackendAsrEngine(engine: AsrEngine | undefined): BackendAsrEngine {
   return engine === 'elevenlabs'
     ? 'elevenlabs'
     : engine === 'faster-whisper'
       ? 'faster-whisper'
-      : 'whisper';
+      : engine === 'faster-whisper-commio'
+        ? 'faster-whisper-commio'
+        : 'whisper';
 }
 
 export interface UploadedDocument {

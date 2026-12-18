@@ -318,7 +318,7 @@ export const Dashboard: React.FC = () => {
               </div>
 
               <div
-                className="practice-card practice-card-active"
+                className="practice-card practice-card-active practice-card-role-play"
                 onClick={() => navigate("/free-role-play")}
                 role="button"
                 tabIndex={0}

@@ -267,7 +267,7 @@
 
             gap: 11px;
 
-            padding: 3px 11px 28px;
+            
 
             color: #173445;
 
@@ -1925,6 +1925,14 @@
     justify-content: space-between;
 }
 
+.practice-card-role-play .practice-card-header {
+    justify-content: space-between;
+}
+
+.practice-card-role-play .practice-card-body {
+    text-align: center;
+}
+
 .practice-icon-wrapper {
     width: 44px;
     height: 44px;
@@ -2167,6 +2175,338 @@
     }
     .skills-compact-grid {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DASHBOARD REFINEMENTS
+========================================================= */
+
+.app,
+.app > .main,
+.app > .main > .content,
+.dashboard-hero,
+.hero-welcome,
+.practice-card,
+.skill-compact-card,
+.focus-inline-strip {
+    min-width: 0;
+}
+
+.hero-pills-row {
+    flex-wrap: wrap;
+}
+
+.main {
+    overflow-x: clip;
+}
+
+.main::before {
+    right: 0;
+    width: min(520px, 100%);
+}
+
+.hero-welcome h1,
+.hero-welcome p,
+.practice-card-body h3,
+.practice-card-body p,
+.focus-inline-text {
+    overflow-wrap: anywhere;
+}
+
+.mobile-sidebar-trigger {
+    display: none;
+}
+
+.app.sidebar-collapsed #sidebar .sidebar-toggle-btn,
+body.sidebar-collapsed #sidebar .sidebar-toggle-btn {
+    display: none !important;
+}
+
+@media (max-width: 1100px) {
+    .main {
+        padding: 32px clamp(22px, 3.5vw, 36px) 48px;
+    }
+
+    .dashboard-hero {
+        gap: 24px;
+        padding: clamp(22px, 3vw, 30px) clamp(22px, 3.5vw, 36px);
+    }
+
+    .skills-compact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .main {
+        padding: 26px clamp(18px, 3vw, 26px) 44px;
+    }
+
+    .practice-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-hero {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .focus-inline-strip {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .focus-inline-left {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 700px) {
+    .skills-compact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        width: 100%;
+        min-width: 0 !important;
+    }
+
+    #root,
+    .app {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .app > .mobile-sidebar-trigger {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        left: max(12px, env(safe-area-inset-left));
+        z-index: 1001;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        color: #315260;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #dce9ee;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(38, 78, 96, 0.12);
+    }
+
+    body.sidebar-open .app > .mobile-sidebar-trigger {
+        display: none;
+    }
+
+    .app > .main {
+        width: 100%;
+        padding: 68px 16px max(36px, env(safe-area-inset-bottom));
+        overflow-x: clip;
+    }
+
+    .main::before {
+        right: 0;
+        width: min(520px, 100%);
+    }
+
+    .header {
+        margin-bottom: 22px;
+    }
+
+    .header h1 {
+        font-size: clamp(22px, 6vw, 27px);
+        letter-spacing: -0.7px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .dashboard-hero {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 16px;
+        padding: 22px 18px;
+        margin-bottom: 24px;
+        border-radius: 20px;
+    }
+
+    .hero-welcome {
+        text-align: center;
+    }
+
+    .hero-welcome p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-pills-row {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .hero-badge {
+        min-height: 40px;
+        justify-content: center;
+    }
+
+    .hero-score-box {
+        padding: 0;
+        border: 0;
+    }
+
+    .practice-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .practice-card {
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .skills-compact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .skill-compact-card {
+        padding: 13px;
+    }
+
+    .focus-inline-strip {
+        padding: 14px;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .focus-inline-left {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        align-items: center;
+        gap: 9px;
+    }
+
+    .focus-inline-text {
+        min-width: 0;
+        width: 100%;
+        white-space: normal;
+        line-height: 1.5;
+    }
+
+    .focus-inline-edit-btn {
+        grid-column: 2;
+        justify-self: start;
+        margin-left: 0;
+        min-height: 36px;
+    }
+
+    .focus-inline-plan-btn {
+        min-height: 42px;
+        justify-content: center;
+    }
+
+    .score-card {
+        gap: 10px;
+        padding: 18px 12px;
+        border-radius: 22px;
+    }
+
+    .score-action {
+        min-height: 40px;
+        flex: 1 1 110px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .modal-overlay {
+        align-items: flex-end;
+        padding:
+            max(12px, env(safe-area-inset-top))
+            max(12px, env(safe-area-inset-right))
+            max(12px, env(safe-area-inset-bottom))
+            max(12px, env(safe-area-inset-left));
+    }
+
+    .modal {
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: clamp(18px, 5vw, 24px);
+        border-radius: 22px;
+    }
+
+    .modal-title {
+        font-size: clamp(18px, 5vw, 21px);
+    }
+
+    .selection-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .focus-pill {
+        min-height: 44px;
+        line-height: 1.4;
+    }
+
+    .detail-item {
+        align-items: flex-start;
+    }
+
+    .toast {
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+        max-width: calc(100vw - 24px);
+        line-height: 1.45;
+    }
+}
+
+@media (max-width: 380px) {
+    .app > .main {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .dashboard-hero {
+        padding: 18px 14px;
+    }
+
+    .hero-pills-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .skills-compact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-overlay {
+        padding: 8px;
+    }
+
+    .modal {
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .modal-overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    .modal {
+        max-height: none;
     }
     .focus-inline-strip {
         flex-direction: column;

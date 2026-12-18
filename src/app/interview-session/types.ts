@@ -31,28 +31,31 @@ export type AIState = 'listening' | 'transcribing' | 'processing' | 'preparing_f
  * - `faster-whisper` — the CTranslate2 int8 build of the same fine-tune.
  * - `elevenlabs` — ElevenLabs Scribe v2 Realtime, live-only.
  */
-export type AsrEngine = 'whisper' | 'faster-whisper' | 'elevenlabs';
+export type AsrEngine = 'whisper' | 'faster-whisper' | 'faster-whisper-commio' | 'elevenlabs';
 
 export const ASR_ENGINE_LABELS: Record<AsrEngine, string> = {
   whisper: 'Local Whisper',
   'faster-whisper': 'Faster Whisper (CTranslate2)',
+  'faster-whisper-commio': 'Commio fine-tune (Batched CTranslate2)',
   elevenlabs: 'ElevenLabs Cloud',
 };
 
 export const ASR_ENGINE_DESCRIPTIONS: Record<AsrEngine, string> = {
   whisper: 'Runs locally with the Arabic-English code-switched Whisper model.',
   'faster-whisper': 'CTranslate2 int8 build of the same fine-tune. Faster on CPU and lower VRAM.',
+  'faster-whisper-commio':
+    'Arabic-English fine-tune converted to CTranslate2 and run with batched inference.',
   elevenlabs:
     'ElevenLabs Scribe v2 Realtime. Cloud-hosted, low-latency transcription with VAD. Requires an ElevenLabs API key.',
 };
 
 /** Engines available for uploaded recorded interviews. */
-export const UPLOAD_ASR_ENGINES: AsrEngine[] = ['whisper', 'faster-whisper'];
+export const UPLOAD_ASR_ENGINES: AsrEngine[] = ['whisper', 'faster-whisper', 'faster-whisper-commio'];
 /** Engines available for live sessions. */
 export const LIVE_ASR_ENGINES: AsrEngine[] = ['elevenlabs'];
 
 /** Engine ids the FastAPI backend understands. */
-export type BackendAsrEngine = 'whisper' | 'faster-whisper' | 'elevenlabs';
+export type BackendAsrEngine = 'whisper' | 'faster-whisper' | 'faster-whisper-commio' | 'elevenlabs';
 
 /**
  * Map a UI engine choice onto the backend's engine id.
@@ -65,7 +68,9 @@ export function toBackendAsrEngine(engine: AsrEngine | undefined): BackendAsrEng
     ? 'elevenlabs'
     : engine === 'faster-whisper'
       ? 'faster-whisper'
-      : 'whisper';
+      : engine === 'faster-whisper-commio'
+        ? 'faster-whisper-commio'
+        : 'whisper';
 }
 
 export interface UploadedDocument {

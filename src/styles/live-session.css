@@ -32,12 +32,51 @@
 
 .live-session-root {
   min-height: 100vh;
-  padding: clamp(12px, 2.5vw, 32px);
+  padding: clamp(10px, 1vw, 16px);
   color: var(--foreground);
   background-color: #f8fafc;
   background-image:
     radial-gradient(ellipse at 50% -10%, rgba(21, 156, 148, 0.14), transparent 55%),
     radial-gradient(circle at 90% 20%, rgba(40, 115, 141, 0.05), transparent 40%);
+}
+
+.live-session-root .live-interview-layout-container {
+  container: live-interview-layout / inline-size;
+}
+
+.live-session-root .live-interview-layout {
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 16px;
+  padding-top: 16px;
+}
+
+.live-session-root .live-interview-layout .live-camera-preview-stage {
+  aspect-ratio: 16 / 9;
+}
+
+@container live-interview-layout (min-width: 800px) {
+  .live-session-root .live-interview-layout.is-focus-mode {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    padding-top: 24px;
+  }
+
+  .live-session-root .live-interview-layout.is-focus-mode .live-camera-preview-stage {
+    aspect-ratio: 1.12 / 1;
+  }
+}
+
+@container live-interview-layout (min-width: 800px) {
+  .live-session-root .live-interview-layout:not(.is-focus-mode) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    padding-top: 24px;
+  }
+
+  .live-session-root .live-interview-layout:not(.is-focus-mode) .live-camera-preview-stage {
+    aspect-ratio: 1.12 / 1;
+  }
 }
 
 .live-session-app > .live-session-root {
@@ -50,6 +89,10 @@
 }
 
 @media (max-width: 600px) {
+  .live-session-root {
+    padding: 10px;
+  }
+
   .live-session-mobile-nav {
     display: flex;
     margin-bottom: 12px;
@@ -142,32 +185,6 @@
 .live-session-root .font-mono-data {
   font-variant-numeric: tabular-nums;
   font-family: ui-monospace, monospace;
-}
-
-.live-interview-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
-  grid-template-areas: "camera panel";
-  align-items: start;
-  gap: 20px;
-}
-
-.live-interview-camera {
-  grid-area: camera;
-}
-
-.live-interview-side-panel {
-  grid-area: panel;
-  min-width: 0;
-}
-
-@media (max-width: 720px) {
-  .live-interview-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "camera"
-      "panel";
-  }
 }
 
 .live-room-message {

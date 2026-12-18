@@ -739,7 +739,7 @@ export default function InterviewSessionScreen({
             <h1>{activeView === 'setup' ? 'Set up your next interview' : 'History & Reports'}</h1>
             <p>
               {activeView === 'setup'
-                ? 'Practice role-specific questions with a live AI interviewer or upload a recording to get personalized feedback.'
+                ? 'Practice role-specific questions with a live AI interviewer and get personalized feedback.'
                 : 'Review previous interview sessions, scores, recordings, and detailed AI analysis.'}
             </p>
           </div>
@@ -873,34 +873,24 @@ export default function InterviewSessionScreen({
           ) : (
             <div className="launchpad-layout">
               <div className="setup-card launchpad-form">
-                <div
-                  className="mode-switch"
-                  role="tablist"
-                  aria-label="Interview mode"
-                >
+                <div className="mode-switch" role="group" aria-label="Interview mode">
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={mode === 'live'}
+                    aria-pressed={mode === 'live'}
                     className={mode === 'live' ? 'selected' : ''}
-                    onClick={() => {
-                      setMode('live');
-                      setError('');
-                    }}
+                    onClick={() => setMode('live')}
                   >
-                    <Video size={16} /> Live AI Interview
+                    <Video size={16} />
+                    Live AI Interview
                   </button>
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={mode === 'recorded'}
+                    aria-pressed={mode === 'recorded'}
                     className={mode === 'recorded' ? 'selected' : ''}
-                    onClick={() => {
-                      setMode('recorded');
-                      setError('');
-                    }}
+                    onClick={() => setMode('recorded')}
                   >
-                    <ArrowUp size={16} /> Upload Video
+                    <ArrowUp size={16} />
+                    Upload Video
                   </button>
                 </div>
                 <div className="form-grid">

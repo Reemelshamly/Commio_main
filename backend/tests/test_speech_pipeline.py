@@ -26,12 +26,17 @@ from agents.speech_processor import (
     SpeechConfig,
     SpeechError,
     SpeechProcessor,
+    TranscriptionResult,
     _clamp_to_duration,
     _drop_degenerate_repeats,
     _drop_repeated_prefix,
     _normalize_for_match,
     _resolve_language,
     _transcribe_faster_whisper,
+    CommioCT2Config,
+    analyze_candidate_audio,
+    _transcribe_faster_whisper_commio,
+    reset_commio_ct2_engine,
 )
 from utils.audio_utils import (
     AudioError,
@@ -212,6 +217,176 @@ class TestFasterWhisperAdapter:
         assert result.duration_seconds == 2.0
         assert result.language == "en"
         assert [segment["start"] for segment in result.segments] == [0.0, 1.0]
+
+
+class TestCommioCT2Engine:
+    def test_dispatch_for_all_three_engines(self, tmp_path, monkeypatch):
+        import agents.speech_processor as speech_processor
+        import utils.speech_metrics as speech_metrics
+
+        source = tmp_path / "audio.wav"
+        source.write_bytes(b"RIFF")
+        calls = []
+
+        def fake_result(engine):
+            return TranscriptionResult(
+                model=engine,
+                device="cpu",
+                dtype="float32",
+                text="hello",
+                segments=[{"start": 0.0, "end": 1.0, "text": "hello", "timestamp_source": engine}],
+                duration_seconds=1.0,
+                language="en",
+                chunk_count=1,
+                word_count=1,
+                timestamp_source=engine,
+            )
+
+        monkeypatch.setattr(speech_processor, "_transcribe_faster_whisper_commio", lambda _sid, _src: calls.append("ct2") or fake_result("ct2"))
+        monkeypatch.setattr(speech_processor, "_transcribe_faster_whisper", lambda _sid, _src: calls.append("fw") or fake_result("fw"))
+        monkeypatch.setattr(speech_processor, "_normalized_copy", lambda _src: _src)
+        monkeypatch.setattr(speech_processor, "load_audio_array", lambda _prepared: np.zeros(16000, dtype=np.float32))
+        monkeypatch.setattr(speech_processor, "cleanup_prepared_audio", lambda _prepared: None)
+        monkeypatch.setattr(speech_metrics, "build_speech_metrics", lambda **_kwargs: {
+            "basic": {
+                "words_per_minute": 60,
+                "spoken_duration_seconds": 1,
+                "duration_seconds": 1,
+                "word_count": 1,
+            },
+            "pauses": {"pause_count": 0, "longest_pause_seconds": 0},
+            "fillers": {"filler_count": 0},
+            "repetitions": {"repetition_count": 0},
+            "language_usage": {},
+            "code_switch_events": [],
+        })
+        monkeypatch.setattr(speech_metrics, "build_speech_timeline", lambda _metrics: {})
+        monkeypatch.setattr(speech_metrics, "build_speech_findings", lambda _metrics: [])
+
+        processor = type("FakeProcessor", (), {"transcribe": lambda self, _src: calls.append("whisper") or fake_result("whisper")})()
+        analyze_candidate_audio("session", audio_path=str(source), processor=processor, write_outputs=False, asr_engine="faster-whisper-commio")
+        analyze_candidate_audio("session", audio_path=str(source), processor=processor, write_outputs=False, asr_engine="faster-whisper")
+        analyze_candidate_audio("session", audio_path=str(source), processor=processor, write_outputs=False, asr_engine="whisper")
+        assert calls == ["ct2", "fw", "whisper"]
+
+    def test_missing_model_dir(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("COMMIO_CT2_MODEL", str(tmp_path / "missing"))
+        monkeypatch.setenv("COMMIO_CT2_DEVICE", "cpu")
+        reset_commio_ct2_engine()
+        with pytest.raises(SpeechError) as exc:
+            _transcribe_faster_whisper_commio("session-id", tmp_path / "audio.wav")
+        assert exc.value.code == "ASR_CT2_MODEL_NOT_FOUND"
+
+    def test_repeated_phrase_loop_is_dropped(self):
+        segments = [
+            {"start": float(i), "end": float(i + 1), "text": "loop phrase"}
+            for i in range(4)
+        ]
+        assert _drop_degenerate_repeats(segments) == []
+
+    def test_segments_past_duration_are_clamped(self):
+        segments = [
+            {"start": 9.0, "end": 12.0, "text": "late"},
+            {"start": 12.0, "end": 13.0, "text": "past"},
+        ]
+        clamped = _clamp_to_duration(segments, 10.0)
+        assert clamped == [{"start": 9.0, "end": 10.0, "text": "late"}]
+
+    def test_empty_transcript(self, tmp_path, monkeypatch):
+        model_dir = tmp_path / "ct2"
+        model_dir.mkdir()
+
+        class FakeWhisperModel:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        class FakePipeline:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def transcribe(self, *_args, **_kwargs):
+                return iter([{"start": 0.0, "end": 1.0, "text": "  "}]), {
+                    "duration": 1.0,
+                    "language": "ar",
+                }
+
+        import faster_whisper
+
+        monkeypatch.setattr(faster_whisper, "WhisperModel", FakeWhisperModel)
+        monkeypatch.setattr(faster_whisper, "BatchedInferencePipeline", FakePipeline)
+        monkeypatch.setenv("COMMIO_CT2_MODEL", str(model_dir))
+        monkeypatch.setenv("COMMIO_CT2_DEVICE", "cpu")
+        reset_commio_ct2_engine()
+
+        with pytest.raises(SpeechError) as exc:
+            _transcribe_faster_whisper_commio("session-id", tmp_path / "audio.wav")
+        assert exc.value.code == "ASR_EMPTY_TRANSCRIPT"
+
+    def test_numeric_collapse(self, tmp_path, monkeypatch):
+        model_dir = tmp_path / "ct2"
+        model_dir.mkdir()
+
+        class FakeWhisperModel:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+        class FakePipeline:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def transcribe(self, *_args, **_kwargs):
+                return iter([{"start": 0.0, "end": 1.0, "text": "!!!!!!!!!!"}]), {
+                    "duration": 1.0,
+                    "language": "ar",
+                }
+
+        import faster_whisper
+
+        monkeypatch.setattr(faster_whisper, "WhisperModel", FakeWhisperModel)
+        monkeypatch.setattr(faster_whisper, "BatchedInferencePipeline", FakePipeline)
+        monkeypatch.setenv("COMMIO_CT2_MODEL", str(model_dir))
+        monkeypatch.setenv("COMMIO_CT2_DEVICE", "cpu")
+        reset_commio_ct2_engine()
+
+        with pytest.raises(SpeechError) as exc:
+            _transcribe_faster_whisper_commio("session-id", tmp_path / "audio.wav")
+        assert exc.value.code == "ASR_NUMERIC_COLLAPSE"
+
+    def test_cache_reuses_model_for_same_config(self, tmp_path, monkeypatch):
+        model_dir = tmp_path / "ct2"
+        model_dir.mkdir()
+        constructed = {"count": 0}
+
+        class FakeWhisperModel:
+            def __init__(self, *_args, **_kwargs):
+                constructed["count"] += 1
+
+        class FakePipeline:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def transcribe(self, *_args, **_kwargs):
+                return iter([{"start": 0.0, "end": 1.0, "text": "hello"}]), {
+                    "duration": 1.0,
+                    "language": "en",
+                }
+
+        import faster_whisper
+
+        monkeypatch.setattr(faster_whisper, "WhisperModel", FakeWhisperModel)
+        monkeypatch.setattr(faster_whisper, "BatchedInferencePipeline", FakePipeline)
+        monkeypatch.setenv("COMMIO_CT2_MODEL", str(model_dir))
+        monkeypatch.setenv("COMMIO_CT2_DEVICE", "cpu")
+        reset_commio_ct2_engine()
+
+        _transcribe_faster_whisper_commio("session-id", tmp_path / "audio.wav")
+        _transcribe_faster_whisper_commio("session-id", tmp_path / "audio.wav")
+        assert constructed["count"] == 1
+
+    def test_invalid_batch_size_uses_default(self, monkeypatch):
+        monkeypatch.setenv("COMMIO_CT2_BATCH_SIZE", "not-a-number")
+        monkeypatch.setenv("COMMIO_CT2_DEVICE", "cpu")
+        assert CommioCT2Config.from_env().batch_size == 8
 
 
 # ─── Audio normalization ──────────────────────────────────────────────────

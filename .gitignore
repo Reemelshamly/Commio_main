@@ -25,6 +25,7 @@ backend-tips/backend/__pycache__
 backend-tips/backend/output
 backend-tips/backend/results
 .tips-cache
+backend/models/commio-whisper-medium-ct2/model.bin
 
 # Python artifacts
 __pycache__/

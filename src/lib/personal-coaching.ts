@@ -249,8 +249,7 @@ export function derivePersonalizedCoachingBrief(
     .slice(0, 3);
 
   return {
-    overallScore:
-      typeof report.overallScore === "number" ? report.overallScore : null,
+    overallScore: normalizeScore(report.overallScore),
     summary: report.summary || report.scoreDescription || "",
     strengths: report.strengths.slice(0, 3),
     improvements: report.improvements.slice(0, 4),

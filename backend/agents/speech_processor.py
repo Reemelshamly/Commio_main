@@ -14,6 +14,7 @@ checkpoint is loaded once per backend process instead of once per request.
 from __future__ import annotations
 
 import json
+import gc
 import logging
 import os
 import re
@@ -50,6 +51,8 @@ __all__ = [
     "TranscriptionResult",
     "get_speech_processor",
     "reset_speech_processor",
+    "reset_commio_ct2_engine",
+    "_transcribe_faster_whisper_commio",
     "analyze_candidate_audio",
 ]
 
@@ -901,7 +904,9 @@ def analyze_candidate_audio(
 
     logger.info("[Commio ASR] Session: %s", session_id)
 
-    if asr_engine == "faster-whisper":
+    if asr_engine == "faster-whisper-commio":
+        result = _transcribe_faster_whisper_commio(session_id, source)
+    elif asr_engine == "faster-whisper":
         result = _transcribe_faster_whisper(session_id, source)
     else:
         result = processor.transcribe(source)
@@ -997,6 +1002,331 @@ def analyze_candidate_audio(
             "speech_timeline": str(speech_timeline_path(session_id)),
         },
     }
+
+
+@dataclass(frozen=True)
+class CommioCT2Config:
+    model_path: str = "models/commio-whisper-medium-ct2"
+    device: str = "cuda"
+    compute_type: str = "float16"
+    batch_size: int = 8
+    beam_size: int = 2
+    word_timestamps: bool = False
+    language: Optional[str] = None
+
+    @classmethod
+    def from_env(cls) -> "CommioCT2Config":
+        model_path = os.getenv(
+            "COMMIO_CT2_MODEL", "models/commio-whisper-medium-ct2"
+        ).strip() or "models/commio-whisper-medium-ct2"
+
+        device = os.getenv("COMMIO_CT2_DEVICE", "cuda").strip().lower() or "cuda"
+        if device not in {"cuda", "cpu", "auto"}:
+            logger.warning(
+                "[Commio ASR] Unknown COMMIO_CT2_DEVICE=%r; falling back to 'cuda'",
+                device,
+            )
+            device = "cuda"
+
+        compute_type = (
+            os.getenv("COMMIO_CT2_COMPUTE_TYPE", "float16").strip().lower()
+            or "float16"
+        )
+        if compute_type not in {"float16", "int8_float16", "int8", "float32"}:
+            logger.warning(
+                "[Commio ASR] Unknown COMMIO_CT2_COMPUTE_TYPE=%r; "
+                "falling back to 'float16'",
+                compute_type,
+            )
+            compute_type = "float16"
+
+        batch_size = _env_int("COMMIO_CT2_BATCH_SIZE", 8)
+        if batch_size < 1:
+            logger.warning(
+                "[Commio ASR] COMMIO_CT2_BATCH_SIZE=%d is invalid; using 8",
+                batch_size,
+            )
+            batch_size = 8
+
+        beam_size = _env_int("COMMIO_CT2_BEAM_SIZE", 2)
+        if beam_size < 1:
+            logger.warning(
+                "[Commio ASR] COMMIO_CT2_BEAM_SIZE=%d is invalid; using 2",
+                beam_size,
+            )
+            beam_size = 2
+
+        word_timestamps = os.getenv(
+            "COMMIO_CT2_WORD_TIMESTAMPS", "false"
+        ).strip().lower() in {"1", "true", "yes", "on"}
+
+        raw_language = os.getenv("COMMIO_CT2_LANGUAGE", "").strip()
+        language = raw_language.casefold() if raw_language.casefold() not in AUTO_LANGUAGE_ALIASES else None
+        if language is not None:
+            from transformers.models.whisper.tokenization_whisper import TO_LANGUAGE_CODE
+
+            if language not in TO_LANGUAGE_CODE and language not in set(
+                TO_LANGUAGE_CODE.values()
+            ):
+                logger.warning(
+                    "[Commio ASR] Unknown COMMIO_CT2_LANGUAGE=%r; "
+                    "auto-detecting instead",
+                    raw_language,
+                )
+                language = None
+
+        try:
+            import torch
+
+            cuda_available = bool(torch.cuda.is_available())
+        except Exception:
+            cuda_available = False
+
+        if device == "cuda" and not cuda_available:
+            logger.warning(
+                "[Commio ASR] CUDA is unavailable; falling back COMMIO_CT2_DEVICE "
+                "to 'cpu'"
+            )
+            device = "cpu"
+            compute_type = "int8" if compute_type == "int8" else "float32"
+        elif device == "auto":
+            device = "cuda" if cuda_available else "cpu"
+            if device == "cpu" and compute_type not in {"int8"}:
+                compute_type = "float32"
+        elif device == "cpu" and compute_type not in {"int8"}:
+            compute_type = "float32"
+
+        return cls(
+            model_path=model_path,
+            device=device,
+            compute_type=compute_type,
+            batch_size=batch_size,
+            beam_size=beam_size,
+            word_timestamps=word_timestamps,
+            language=language,
+        )
+
+
+_commio_ct2_cache: Dict[Tuple[str, str, str], Tuple[Any, Any]] = {}
+_commio_ct2_lock = threading.Lock()
+_commio_ct2_inference_lock = threading.Lock()
+
+
+def reset_commio_ct2_engine() -> None:
+    """Clear the converted CTranslate2 cache and release accelerator memory."""
+    global _commio_ct2_cache
+
+    with _commio_ct2_lock:
+        _commio_ct2_cache = {}
+    gc.collect()
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
+def _get_commio_ct2_pipeline(config: CommioCT2Config) -> Any:
+    model_path = Path(config.model_path)
+    if not model_path.is_absolute():
+        model_path = Path(__file__).resolve().parents[1] / model_path
+
+    if not model_path.exists():
+        raise SpeechError(
+            "ASR_CT2_MODEL_NOT_FOUND",
+            "The converted CTranslate2 model was not found.",
+            details=(
+                "Run scripts/convert_commio_ct2.py first. "
+                f"Expected: {model_path}"
+            ),
+        )
+
+    key = (str(model_path), config.device, config.compute_type)
+    with _commio_ct2_lock:
+        cached = _commio_ct2_cache.get(key)
+        if cached is not None:
+            return cached[1]
+
+        try:
+            from faster_whisper import BatchedInferencePipeline, WhisperModel
+
+            model = WhisperModel(
+                str(model_path),
+                device=config.device,
+                compute_type=config.compute_type,
+            )
+            pipeline = BatchedInferencePipeline(model)
+        except Exception as exc:
+            raise SpeechError(
+                "ASR_MODEL_LOAD_FAILED",
+                "Could not load the converted CTranslate2 model.",
+                details=str(exc),
+            ) from exc
+
+        _commio_ct2_cache[key] = (model, pipeline)
+        return pipeline
+
+
+def _transcribe_faster_whisper_commio(
+    session_id: str, source: Path
+) -> TranscriptionResult:
+    """Transcribe with the converted Arabic-English fine-tune via batched CTranslate2."""
+    del session_id
+    config = CommioCT2Config.from_env()
+    pipeline = _get_commio_ct2_pipeline(config)
+
+    logger.info(
+        "[Commio ASR] model: %s, device: %s, compute: %s, batch: %d, beam: %d",
+        config.model_path,
+        config.device,
+        config.compute_type,
+        config.batch_size,
+        config.beam_size,
+    )
+
+    started = time.perf_counter()
+    segments: List[Dict[str, Any]] = []
+    text_parts: List[str] = []
+    try:
+        with _commio_ct2_inference_lock:
+            segments_iter, info = pipeline.transcribe(
+                str(source),
+                batch_size=config.batch_size,
+                beam_size=config.beam_size,
+                language=config.language,
+                task="transcribe",
+                word_timestamps=config.word_timestamps,
+                vad_filter=True,
+                condition_on_previous_text=False,
+                # TODO: tune min_silence_duration_ms for Arabic code-switching.
+            )
+            for seg in segments_iter:
+                if isinstance(seg, dict):
+                    start_value = seg.get("start", seg.get("start_sec"))
+                    end_value = seg.get("end", seg.get("end_sec"))
+                    segment_text = seg.get("text")
+                else:
+                    start_value = getattr(seg, "start", None)
+                    end_value = getattr(seg, "end", None)
+                    segment_text = getattr(seg, "text", None)
+
+                try:
+                    start = float(start_value)
+                    end = float(end_value)
+                except (TypeError, ValueError, OverflowError) as exc:
+                    raise SpeechError(
+                        "ASR_INVALID_SEGMENT",
+                        "Commio CT2 returned a segment with invalid timestamps.",
+                        details=f"Segment type: {type(seg).__name__}",
+                    ) from exc
+                if not isinstance(segment_text, str):
+                    raise SpeechError(
+                        "ASR_INVALID_SEGMENT",
+                        "Commio CT2 returned a segment with invalid text.",
+                        details=f"Segment type: {type(seg).__name__}",
+                    )
+
+                text = segment_text.strip()
+                segments.append(
+                    {
+                        "start": round(start, 3),
+                        "end": round(end, 3),
+                        "text": text,
+                        "timestamp_source": "faster_whisper_commio",
+                    }
+                )
+                if text:
+                    text_parts.append(text)
+    except SpeechError:
+        raise
+    except Exception as exc:
+        message = str(exc).lower()
+        if "out of memory" in message or "oom" in message:
+            raise SpeechError(
+                "ASR_OUT_OF_MEMORY",
+                "The converted CTranslate2 model ran out of memory.",
+                details="Retry with a lower COMMIO_CT2_BATCH_SIZE.",
+            ) from exc
+        raise SpeechError(
+            "ASR_GENERATION_FAILED",
+            "The converted CTranslate2 engine could not generate a transcript.",
+            details=str(exc),
+        ) from exc
+
+    if isinstance(info, dict):
+        duration_value = info.get("duration")
+        language = info.get("language")
+    else:
+        duration_value = getattr(info, "duration", None)
+        language = getattr(info, "language", None)
+    duration = float(duration_value) if duration_value else 0.0
+
+    segments = [segment for segment in segments if segment["text"].strip()]
+    segments = _drop_degenerate_repeats(segments)
+    segments.sort(key=lambda segment: (segment["start"], segment["end"]))
+    if duration <= 0 and segments:
+        duration = float(segments[-1]["end"])
+    if duration <= 0:
+        prepared = None
+        try:
+            prepared = prepare_audio(source)
+            samples = load_audio_array(prepared)
+            duration = float(len(samples) / DEFAULT_SAMPLE_RATE)
+        except AudioError as exc:
+            raise SpeechError(exc.code, exc.message, exc.details) from exc
+        finally:
+            if prepared is not None:
+                cleanup_prepared_audio(prepared)
+    segments = _clamp_to_duration(segments, duration)
+    for index, segment in enumerate(segments):
+        segment["id"] = index
+
+    text = " ".join(segment["text"] for segment in segments).strip()
+    normalized_tokens = _normalize_for_match(text)
+
+    numeric_text = text.strip()
+    distinct_tokens = set(normalized_tokens)
+    if (
+        (len(numeric_text) >= 5 and not normalized_tokens)
+        or (len(numeric_text) >= 20 and len(distinct_tokens) <= 2)
+    ):
+        raise SpeechError(
+            "ASR_NUMERIC_COLLAPSE",
+            "The transcript appears to be a numeric or repeated-character collapse.",
+            details=(
+                "Retry with COMMIO_CT2_COMPUTE_TYPE=int8_float16 or "
+                "COMMIO_CT2_COMPUTE_TYPE=float32."
+            ),
+        )
+
+    if not normalized_tokens:
+        raise SpeechError(
+            "ASR_EMPTY_TRANSCRIPT",
+            "No speech was recognised in the candidate audio track.",
+        )
+
+    word_count = len(normalized_tokens)
+    elapsed = time.perf_counter() - started
+    logger.info(
+        "[Commio ASR] %d words, %.1f seconds",
+        word_count,
+        elapsed,
+    )
+
+    return TranscriptionResult(
+        model=config.model_path,
+        device=config.device,
+        dtype=config.compute_type,
+        text=text,
+        segments=segments,
+        duration_seconds=duration,
+        language=language or "ar-en",
+        chunk_count=len(segments),
+        word_count=word_count,
+        timestamp_source="faster_whisper_commio",
+    )
 
 
 def _transcribe_faster_whisper(session_id: str, source: Path) -> TranscriptionResult:

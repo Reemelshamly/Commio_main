@@ -167,7 +167,10 @@ export const LandingPage: React.FC = () => {
           <img src="/logo.png" alt="Commio" className="site-logo" />
         </Link>
 
-        <nav className={`nav-center${mobileMenuOpen ? " mobile-open" : ""}`}>
+        <nav
+          id="landing-navigation"
+          className={`nav-center${mobileMenuOpen ? " mobile-open" : ""}`}
+        >
           <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>
             How it works
           </a>
@@ -193,7 +196,10 @@ export const LandingPage: React.FC = () => {
           <button
             className={`mobile-menu${mobileMenuOpen ? " is-active" : ""}`}
             id="mobileMenu"
-            aria-label="Open menu"
+            type="button"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-controls="landing-navigation"
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
           >
             <span></span>

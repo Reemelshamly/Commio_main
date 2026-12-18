@@ -1238,6 +1238,7 @@ body {
 
 .org-modal-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 9px;
     padding-top: 14px;
@@ -2154,7 +2155,7 @@ body.dark-mode .candidate-filter-count {
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 850px) {
     .org-app { display: block; }
 
     .org-sidebar {
@@ -2173,6 +2174,7 @@ body.dark-mode .candidate-filter-count {
     .org-nav-section { display: none; }
     .org-nav-links {
         display: flex;
+        flex-direction: row;
         gap: 5px;
         overflow-x: auto;
         padding-bottom: 2px;
